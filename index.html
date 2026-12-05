@@ -1,0 +1,1841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Couplr Atlas — Launch · The OCIAML3 Proteomics Atlas</title>
+<meta name="description" content="Couplr Atlas launch presentation: 7,021 proteins from OCIAML3 DIA proteomics, a human cysteine cross-link reference network, and the closed COP9 signalosome at its center.">
+<meta name="theme-color" content="#05080F">
+<meta property="og:title" content="Couplr Atlas — Launch">
+<meta property="og:description" content="One cell line. 7,021 proteins. Every connection in view.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2305080F'/%3E%3Cg stroke='%23F5B840' stroke-width='1.4'%3E%3Cpath d='M16 6 25 11v10l-9 5-9-5V11z' fill='none'/%3E%3C/g%3E%3Ccircle cx='16' cy='6' r='2.4' fill='%23F5B840'/%3E%3Ccircle cx='25' cy='21' r='2.4' fill='%233BE8CD'/%3E%3Ccircle cx='7' cy='21' r='2.4' fill='%23FF5C9E'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:300 900;font-display:swap;src:url('assets/fonts/fraunces-normal-300900.woff2') format('woff2')}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:300 900;font-display:swap;src:url('assets/fonts/fraunces-italic-300900.woff2') format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url('assets/fonts/inter-normal-100900.woff2') format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url('assets/fonts/ibm-plex-mono-normal-400.woff2') format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url('assets/fonts/ibm-plex-mono-normal-500.woff2') format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:600;font-display:swap;src:url('assets/fonts/ibm-plex-mono-normal-600.woff2') format('woff2')}
+
+:root{
+  --ink:#05080F; --ink2:#080D18; --surface:#0D1424; --surface2:#121B30; --overlay:#16203A;
+  --line:rgba(148,170,205,.14); --line2:rgba(148,170,205,.26);
+  --text:#EAF0FA; --muted:#9AA8BF; --faint:#7A8AA3;
+  --amber:#F5B840; --amber2:#FFD37A; --cyan:#3BE8CD; --magenta:#FF5C9E;
+  --violet:#8F7BFF; --blue:#4DA3FF; --green:#7DE38B;
+  --acc:var(--amber);
+  --nav-h:64px;
+  --disp:'Fraunces',Georgia,serif;
+  --body:'Inter',system-ui,-apple-system,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  background:var(--ink); color:var(--text); font-family:var(--body);
+  font-size:16px; line-height:1.65; -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+::selection{background:rgba(245,184,64,.32); color:#fff}
+*{scrollbar-width:thin;scrollbar-color:#2A3A5C var(--ink)}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--ink)}
+::-webkit-scrollbar-thumb{background:#22304E;border-radius:6px;border:2px solid var(--ink)}
+::-webkit-scrollbar-thumb:hover{background:var(--amber)}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+img{max-width:100%;display:block}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:4px}
+.skip{position:fixed;left:16px;top:-60px;z-index:200;background:var(--amber);color:var(--ink);padding:10px 16px;border-radius:8px;font-weight:600;transition:top .2s}
+.skip:focus{top:12px}
+
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E")}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:100;
+  display:flex;align-items:center;gap:28px;padding:0 clamp(16px,3vw,40px);
+  background:rgba(5,8,15,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--line)}
+.nav-progress{position:absolute;left:0;bottom:-1px;height:2px;width:0;
+  background:linear-gradient(90deg,var(--amber),var(--magenta),var(--cyan));transition:width .1s linear}
+.brand{display:flex;align-items:center;gap:11px;flex-shrink:0}
+.brand svg{width:27px;height:27px}
+.brand-name{font-family:var(--disp);font-weight:600;font-size:18.5px;letter-spacing:.01em}
+.brand-tag{font-family:var(--mono);font-size:9px;font-weight:600;letter-spacing:.16em;color:var(--amber);
+  border:1px solid rgba(245,184,64,.4);border-radius:4px;padding:2.5px 6px;margin-left:2px}
+.nav-links{display:flex;gap:4px;margin-left:auto}
+.nav-links a{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--muted);
+  padding:7px 11px;border-radius:7px;position:relative;transition:color .2s,background .2s}
+.nav-links a:hover{color:var(--text);background:rgba(148,170,205,.08)}
+.nav-links a.on{color:var(--amber2)}
+.nav-links a.on::before{content:'';position:absolute;left:11px;right:11px;bottom:2px;height:1.5px;background:var(--amber);border-radius:2px}
+.nav-cta{flex-shrink:0}
+.menu-btn{display:none;margin-left:auto;background:none;border:1px solid var(--line2);border-radius:9px;
+  width:42px;height:38px;color:var(--text);align-items:center;justify-content:center}
+.menu-btn svg{width:18px;height:18px}
+.mobile-menu{position:fixed;inset:0;z-index:99;background:rgba(5,8,15,.97);backdrop-filter:blur(20px);
+  display:flex;flex-direction:column;justify-content:center;padding:80px 32px 40px;gap:6px;
+  opacity:0;pointer-events:none;transition:opacity .25s}
+.mobile-menu.open{opacity:1;pointer-events:auto}
+.mobile-menu a{font-family:var(--disp);font-size:clamp(28px,7vw,40px);font-weight:500;color:var(--muted);
+  padding:8px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;transition:color .2s,padding-left .2s}
+.mobile-menu a:hover,.mobile-menu a.on{color:var(--amber2);padding-left:8px}
+.mobile-menu a span{font-family:var(--mono);font-size:11px;color:var(--faint)}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--amber);color:#0A101C;
+  font-weight:650;font-size:14.5px;padding:13px 22px;border-radius:11px;border:1px solid transparent;
+  transition:transform .18s,box-shadow .18s,background .18s;letter-spacing:.01em}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(245,184,64,.35);background:var(--amber2)}
+.btn:active{transform:translateY(0)}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--line2)}
+.btn-ghost:hover{border-color:var(--amber);color:var(--amber2);box-shadow:0 8px 26px rgba(245,184,64,.12);background:rgba(245,184,64,.05)}
+.btn-sm{padding:9px 16px;font-size:13px;border-radius:9px}
+.btn .ar{font-family:var(--mono);font-weight:500}
+
+/* ---------- layout ---------- */
+main{position:relative;z-index:2}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,44px)}
+.chapter{padding:clamp(84px,10vw,140px) 0;position:relative;scroll-margin-top:calc(var(--nav-h) + 12px)}
+.chapter::before{content:'';position:absolute;top:0;right:0;width:55%;height:420px;pointer-events:none;
+  background:radial-gradient(ellipse at top right,color-mix(in srgb,var(--acc) 7%,transparent),transparent 68%)}
+.chapter + .chapter{border-top:1px solid var(--line)}
+.ch-head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,3vw,40px);margin-bottom:clamp(36px,5vw,60px);align-items:start}
+.ch-num{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--acc);letter-spacing:.1em;
+  display:flex;align-items:center;gap:14px;padding-top:14px}
+.ch-num::after{content:'';width:clamp(28px,4vw,64px);height:1px;background:linear-gradient(90deg,var(--acc),transparent)}
+.ch-eyebrow{font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.22em;color:var(--acc);text-transform:uppercase;margin-bottom:14px}
+.ch-title{font-family:var(--disp);font-weight:560;font-size:clamp(34px,4.6vw,58px);line-height:1.06;letter-spacing:-.015em;
+  font-variation-settings:'opsz' 100}
+.ch-title em{font-style:italic;font-weight:480;color:var(--acc)}
+.ch-lede{margin-top:18px;color:var(--muted);font-size:clamp(15.5px,1.4vw,17.5px);max-width:66ch}
+.ch-lede strong{color:var(--text);font-weight:600}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,2.4vw,28px);position:relative}
+.papers>*,.pipeline>*,.dep-facts>*,.sig-facts>*,.bg-stats>*,.evidence-compare>*,.foot-grid>*,.atlas-mini>*,.xl-grid>*,.dep-grid>*,.bg-net>*,.bg-proof>*,.sig-grid>*,.csn7>*,.xl-side>*{min-width:0}
+.card-t{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);margin-bottom:14px;display:flex;align-items:center;gap:9px}
+.card-t::before{content:'';width:7px;height:7px;border-radius:2px;background:var(--acc);flex-shrink:0}
+.mono{font-family:var(--mono)}
+.note{font-size:13px;color:var(--faint);line-height:1.6}
+.stat-big{font-family:var(--disp);font-weight:600;font-size:clamp(38px,4.4vw,60px);line-height:1;letter-spacing:-.02em;font-variation-settings:'opsz' 120}
+.stat-lab{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-top:9px}
+
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.6,.2,1),transform .8s cubic-bezier(.2,.6,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+
+/* ---------- hero ---------- */
+.hero{min-height:100svh;display:flex;align-items:center;position:relative;overflow:hidden;
+  padding:calc(var(--nav-h) + 44px) 0 64px;
+  background:radial-gradient(1100px 620px at 82% 18%,rgba(59,232,205,.07),transparent 62%),
+             radial-gradient(900px 600px at 12% 88%,rgba(245,184,64,.075),transparent 60%),
+             radial-gradient(700px 500px at 55% 50%,rgba(143,123,255,.05),transparent 65%)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(28px,4vw,64px);align-items:center;width:100%}
+.hero-eyebrow{font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.24em;color:var(--amber);
+  display:flex;align-items:center;gap:12px;margin-bottom:26px}
+.hero-eyebrow::before{content:'';width:34px;height:1px;background:var(--amber)}
+.hero h1{font-family:var(--disp);font-weight:580;font-size:clamp(58px,8.4vw,118px);line-height:.98;letter-spacing:-.025em;
+  font-variation-settings:'opsz' 144}
+.hero h1 .l2{display:block;font-style:italic;font-weight:460;
+  background:linear-gradient(100deg,var(--amber2) 8%,var(--amber) 38%,var(--magenta) 88%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 .dot{color:var(--cyan);-webkit-text-fill-color:var(--cyan)}
+.hero-lede{margin-top:26px;font-size:clamp(16px,1.55vw,19px);color:var(--muted);max-width:54ch}
+.hero-lede strong{color:var(--text);font-weight:600}
+.hero-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.chip{font-family:var(--mono);font-size:12px;color:var(--muted);border:1px solid var(--line);
+  background:rgba(13,20,36,.7);padding:8px 13px;border-radius:9px;display:flex;gap:8px;align-items:baseline}
+.chip b{color:var(--amber2);font-weight:600;font-size:14px}
+.hero-ctas{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+.hero-viz{position:relative;height:min(70vh,620px);min-height:420px;display:flex;flex-direction:column}
+.hero-viz canvas{width:100%;flex:1;min-height:0;display:block}
+.viz-cap{text-align:center;font-family:var(--mono);
+  font-size:10.5px;letter-spacing:.1em;color:var(--faint);text-transform:uppercase;margin-top:10px}
+.viz-cap b{color:var(--cyan);font-weight:500}
+.scroll-cue{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;
+  font-family:var(--mono);font-size:10px;letter-spacing:.24em;color:var(--faint)}
+.scroll-cue .line{width:1px;height:38px;background:linear-gradient(var(--amber),transparent);position:relative;overflow:hidden}
+.scroll-cue .line::after{content:'';position:absolute;top:-12px;left:0;width:1px;height:12px;background:var(--cyan);animation:cue 2s ease-in-out infinite}
+@keyframes cue{to{top:40px}}
+@media (prefers-reduced-motion:reduce){.scroll-cue .line::after{animation:none}}
+
+/* ---------- atlas ---------- */
+.atlas-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,2.6vw,32px);align-items:stretch}
+.metric-cards{display:grid;gap:16px}
+.metric-card h3{font-family:var(--disp);font-size:21px;font-weight:600;margin-bottom:8px}
+.metric-card p{font-size:14.5px;color:var(--muted)}
+.metric-card .tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;padding:3px 8px;border-radius:5px;margin-bottom:12px;display:inline-block}
+.tag-cyan{color:var(--cyan);background:rgba(59,232,205,.1);border:1px solid rgba(59,232,205,.3)}
+.tag-mag{color:var(--magenta);background:rgba(255,92,158,.1);border:1px solid rgba(255,92,158,.3)}
+.dir-bar{margin-top:20px}
+.dir-track{display:flex;height:38px;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.dir-hi{background:linear-gradient(120deg,#D63D7E,var(--magenta));width:0;transition:width 1.4s cubic-bezier(.2,.7,.2,1);display:flex;align-items:center;padding-left:14px;min-width:0}
+.dir-lo{background:linear-gradient(120deg,#1FBFA6,var(--cyan));width:0;transition:width 1.4s cubic-bezier(.2,.7,.2,1) .15s;display:flex;align-items:center;justify-content:flex-end;padding-right:14px;color:#04231E}
+.dir-hi span{color:#fff;font-family:var(--mono);font-size:12px;font-weight:600;white-space:nowrap}
+.dir-lo span{font-family:var(--mono);font-size:12px;font-weight:600;white-space:nowrap}
+.dir-legend{display:flex;justify-content:space-between;margin-top:10px;font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.dir-legend b{font-weight:600}
+.atlas-mini{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.mini-stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.mini-stat .n{font-family:var(--disp);font-size:32px;font-weight:600;color:var(--acc)}
+.mini-stat .l{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--faint);text-transform:uppercase;margin-top:5px;line-height:1.5}
+.hist-panel{display:flex;flex-direction:column}
+.hist-wrap{position:relative;flex:1;min-height:320px}
+.hist-wrap canvas{width:100%;height:100%;display:block}
+.hist-foot{display:flex;justify-content:space-between;gap:12px;margin-top:14px;flex-wrap:wrap}
+
+/* ---------- gps1 ---------- */
+.gps-stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,2.4vw,28px);margin-bottom:28px}
+.fc-card{padding:clamp(24px,3vw,36px);overflow:hidden}
+.fc-card .fc-label{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
+.fc-card .fc-num{font-family:var(--disp);font-weight:620;font-size:clamp(56px,7vw,96px);line-height:1.05;letter-spacing:-.02em;margin:10px 0 4px;font-variation-settings:'opsz' 144}
+.fc-calm .fc-num{color:var(--cyan)}
+.fc-hot .fc-num{color:var(--magenta)}
+.fc-hot{border-color:rgba(255,92,158,.35);background:linear-gradient(160deg,rgba(255,92,158,.07),var(--surface) 55%)}
+.fc-calm{border-color:rgba(59,232,205,.28);background:linear-gradient(160deg,rgba(59,232,205,.05),var(--surface) 55%)}
+.fc-sub{font-size:13.5px;color:var(--muted)}
+.fc-track{height:8px;background:rgba(148,170,205,.1);border-radius:5px;margin-top:20px;overflow:hidden}
+.fc-fill{height:100%;width:0;border-radius:5px;transition:width 1.5s cubic-bezier(.2,.7,.2,1)}
+.fc-calm .fc-fill{background:var(--cyan)}
+.fc-hot .fc-fill{background:linear-gradient(90deg,var(--amber),var(--magenta))}
+.fc-scale{font-family:var(--mono);font-size:10px;color:var(--faint);margin-top:8px;letter-spacing:.06em}
+.frac-chip{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:12px;color:var(--amber2);
+  border:1px solid rgba(245,184,64,.4);background:rgba(245,184,64,.08);padding:5px 11px;border-radius:7px;margin-top:14px}
+.gps-id{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center;padding:20px clamp(20px,2.4vw,28px);margin-bottom:28px}
+.gps-id .gene{font-family:var(--disp);font-size:30px;font-weight:640}
+.gps-id .kv{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.gps-id .kv b{color:var(--text);font-weight:500}
+.gps-bridge{font-family:var(--disp);font-style:italic;font-size:clamp(20px,2.4vw,27px);font-weight:480;color:var(--text);
+  max-width:52ch;line-height:1.4}
+.gps-bridge b{color:var(--amber2);font-weight:560}
+.partner-tease{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.pt-chip{font-family:var(--mono);font-size:12.5px;border:1px solid var(--line2);border-radius:9px;padding:8px 13px;color:var(--muted);background:var(--surface)}
+.pt-chip b{color:var(--cyan);font-weight:600}
+
+/* ---------- signalosome ---------- */
+.sig-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:clamp(18px,2.4vw,28px);align-items:stretch}
+.sig-panel{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.sig-controls{display:flex;flex-wrap:wrap;gap:9px 8px;align-items:center;padding:14px;border-bottom:1px solid var(--line);background:rgba(8,13,24,.6)}
+.seg{display:flex;border:1px solid var(--line2);border-radius:9px;overflow:hidden}
+.seg button{background:transparent;border:none;color:var(--muted);font-family:var(--mono);font-size:11.5px;font-weight:500;
+  letter-spacing:.05em;padding:8px 14px;transition:background .2s,color .2s}
+.seg button.on{background:var(--amber);color:#0A101C;font-weight:600}
+.ctl-toggle{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;color:var(--muted);
+  background:none;border:1px solid var(--line2);border-radius:9px;padding:7px 10px;transition:border-color .2s,color .2s}
+.ctl-toggle .sw{width:26px;height:15px;border-radius:8px;background:#22304E;position:relative;transition:background .2s;flex-shrink:0}
+.ctl-toggle .sw::after{content:'';position:absolute;top:2px;left:2px;width:11px;height:11px;border-radius:50%;background:var(--faint);transition:transform .2s,background .2s}
+.ctl-toggle[aria-pressed="true"]{color:var(--text);border-color:rgba(245,184,64,.45)}
+.ctl-toggle[aria-pressed="true"] .sw{background:rgba(245,184,64,.35)}
+.ctl-toggle[aria-pressed="true"] .sw::after{transform:translateX(11px);background:var(--amber)}
+.ctl-slider{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.ctl-slider input{appearance:none;-webkit-appearance:none;width:78px;height:4px;border-radius:3px;background:#22304E;outline-offset:6px}
+.ctl-slider input::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:15px;height:15px;border-radius:50%;background:var(--amber);border:2px solid #0A101C;box-shadow:0 0 0 1px var(--amber);cursor:pointer}
+.ctl-slider input::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:var(--amber);border:2px solid #0A101C;cursor:pointer}
+.ctl-slider output{color:var(--amber2);font-weight:600;min-width:16px}
+.ctl-reset{background:none;border:1px solid var(--line2);border-radius:9px;color:var(--muted);font-family:var(--mono);font-size:11px;padding:7px 12px;transition:color .2s,border-color .2s}
+.ctl-reset:hover{color:var(--amber2);border-color:rgba(245,184,64,.45)}
+.sig-stage{position:relative;flex:1;min-height:440px}
+.sig-stage svg{width:100%;height:100%;display:block;position:absolute;inset:0}
+.sig-layer{transition:opacity .3s}
+.sig-readout{display:flex;flex-direction:column;gap:16px}
+.ro-card{flex:1}
+.ro-gene{font-family:var(--disp);font-size:34px;font-weight:640;line-height:1.1}
+.ro-acc{font-family:var(--mono);font-size:12px;color:var(--faint);margin-top:3px}
+.ro-big{font-family:var(--disp);font-size:52px;font-weight:620;color:var(--acc);line-height:1;margin:14px 0 2px}
+.ro-big-l{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.ro-rows{margin-top:16px;display:grid;gap:7px}
+.ro-row{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:12.5px;
+  padding:7px 11px;background:rgba(148,170,205,.05);border-radius:8px;border:1px solid transparent}
+.ro-row .g{color:var(--text);font-weight:500}
+.ro-row .c{color:var(--acc);font-weight:600}
+.ro-hint{font-size:12.5px;color:var(--faint);margin-top:14px;line-height:1.55}
+.ro-studies{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.study-chip{font-family:var(--mono);font-size:10.5px;padding:4px 9px;border-radius:6px;border:1px solid var(--line2);color:var(--muted)}
+.study-chip.bmso{color:var(--amber2);border-color:rgba(245,184,64,.4)}
+.study-chip.dbraso{color:var(--cyan);border-color:rgba(59,232,205,.4)}
+.sig-facts{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:26px}
+.sig-fact{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.sig-fact .n{font-family:var(--disp);font-size:clamp(30px,3.2vw,42px);font-weight:620;color:var(--amber2)}
+.sig-fact .n small{font-size:.5em;color:var(--faint);font-weight:500}
+.sig-fact .l{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-top:6px;line-height:1.5}
+.sig-note{margin-top:22px;font-size:14px;color:var(--muted);max-width:80ch}
+.sig-note b{color:var(--text)}
+
+/* ---------- crosslinks ---------- */
+.xl-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(18px,2.4vw,28px);align-items:start}
+.xl-list{display:grid;gap:9px}
+.xl-item{display:flex;align-items:center;gap:13px;width:100%;text-align:left;background:var(--surface);
+  border:1px solid var(--line);border-left:3px solid transparent;border-radius:12px;padding:14px 17px;
+  color:var(--text);transition:border-color .2s,background .2s,transform .15s}
+.xl-item:hover{background:var(--surface2);transform:translateX(3px)}
+.xl-item.on{border-left-color:var(--cyan);background:var(--surface2);border-color:rgba(59,232,205,.3)}
+.xl-item .g{font-family:var(--disp);font-size:19px;font-weight:620}
+.xl-item .a{font-family:var(--mono);font-size:10.5px;color:var(--faint);display:block;margin-top:1px}
+.xl-item .n{margin-left:auto;font-family:var(--mono);font-size:13px;font-weight:600;color:var(--cyan);
+  background:rgba(59,232,205,.09);border:1px solid rgba(59,232,205,.28);border-radius:8px;padding:5px 10px;white-space:nowrap}
+.xl-detail{padding:0;overflow:hidden}
+.xl-head{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline}
+.xl-head .t{font-family:var(--disp);font-size:22px;font-weight:620}
+.xl-head .t span{color:var(--cyan)}
+.xl-head .m{font-family:var(--mono);font-size:11.5px;color:var(--faint)}
+.xl-sites{padding:14px 22px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.xl-sites .lab{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-right:4px}
+.site-chip{font-family:var(--mono);font-size:11.5px;color:var(--amber2);background:rgba(245,184,64,.08);
+  border:1px solid rgba(245,184,64,.3);border-radius:6px;padding:3px 8px}
+.xl-table-wrap{max-height:392px;overflow-y:auto;overflow-x:auto}
+.xl-table{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:12.5px}
+.xl-table th{position:sticky;top:0;background:var(--surface2);color:var(--faint);font-weight:500;font-size:10px;
+  letter-spacing:.16em;text-transform:uppercase;text-align:left;padding:10px 22px;border-bottom:1px solid var(--line);z-index:1}
+.xl-table td{padding:8.5px 22px;border-bottom:1px solid rgba(148,170,205,.07);color:var(--muted)}
+.xl-table tr:hover td{background:rgba(59,232,205,.045)}
+.xl-table .sA{color:var(--amber2);font-weight:500}
+.xl-table .sB{color:var(--cyan);font-weight:500}
+.xl-table .bond{color:var(--faint)}
+.xl-table .idx{color:var(--faint);font-size:10.5px}
+.xl-side{display:grid;gap:16px;margin-top:26px;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
+.evidence-compare{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ev-card h4{font-family:var(--disp);font-size:18px;font-weight:620;margin-bottom:8px}
+.ev-card p{font-size:13px;color:var(--muted)}
+.ev-card .k{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:10px;display:inline-block;padding:3px 8px;border-radius:5px}
+.ev-cys .k{color:var(--cyan);background:rgba(59,232,205,.09);border:1px solid rgba(59,232,205,.3)}
+.ev-bg .k{color:var(--green);background:rgba(125,227,139,.09);border:1px solid rgba(125,227,139,.3)}
+.capture-slim{padding:14px}
+.capture-slim img{border-radius:9px;border:1px solid var(--line)}
+.capture-slim .cap{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--faint);text-transform:uppercase;margin-top:10px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.capture-slim .cap b{color:var(--amber);font-weight:500}
+
+/* ---------- evidence convergence ---------- */
+.conv-stage{position:relative;padding:clamp(18px,2.4vw,30px)}
+.conv-cols{display:grid;grid-template-columns:minmax(0,1fr) 120px minmax(0,1fr);gap:0;align-items:stretch;position:relative}
+.conv-col{display:grid;gap:12px;align-content:start}
+.conv-col-h{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin-bottom:6px;line-height:1.6}
+.conv-col-h b{display:block;font-size:12px;color:var(--text);letter-spacing:.08em}
+.conv-pill{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--surface2);
+  border:1px solid var(--line2);border-radius:11px;padding:12px 16px;font-family:var(--mono);position:relative;z-index:2}
+.conv-pill .g{font-weight:600;font-size:14.5px;color:var(--text)}
+.conv-pill .v{font-size:12px;color:var(--muted)}
+.conv-pill.match{border-color:rgba(245,184,64,.5);box-shadow:0 0 22px rgba(245,184,64,.09)}
+.conv-pill.match .v{color:var(--amber2)}
+.conv-pill.dim{opacity:.48}
+.conv-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:visible}
+.conv-svg path{fill:none;stroke-width:2.2;stroke-linecap:round}
+.conv-mobile{display:none}
+.conv-stat{display:flex;align-items:center;gap:clamp(18px,3vw,36px);margin-top:26px;flex-wrap:wrap}
+.conv-stat .big{font-family:var(--disp);font-size:clamp(52px,6vw,84px);font-weight:640;line-height:1;
+  background:linear-gradient(100deg,var(--amber),var(--magenta));-webkit-background-clip:text;background-clip:text;color:transparent}
+.conv-stat p{color:var(--muted);font-size:15px;max-width:52ch}
+.conv-stat p b{color:var(--text)}
+.disclaimer{margin-top:28px;border:1px solid rgba(245,184,64,.45);border-radius:16px;padding:clamp(20px,2.6vw,30px);
+  background:linear-gradient(150deg,rgba(245,184,64,.08),rgba(13,20,36,.6) 60%);display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px}
+.disclaimer .ic{width:38px;height:38px;border-radius:10px;background:rgba(245,184,64,.14);border:1px solid rgba(245,184,64,.4);
+  display:flex;align-items:center;justify-content:center;color:var(--amber);font-family:var(--disp);font-size:20px;font-weight:700;font-style:italic}
+.disclaimer h4{font-family:var(--disp);font-size:19px;font-weight:620;margin-bottom:7px;color:var(--amber2)}
+.disclaimer p{font-size:14px;color:var(--muted)}
+.disclaimer p b{color:var(--text)}
+
+/* ---------- capture frames ---------- */
+.dep-grid{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:clamp(20px,2.6vw,32px);align-items:start;margin-bottom:30px}
+.gateway{padding:16px;position:relative}
+.gw-img{position:relative}
+.gw-img img{border-radius:10px;border:1px solid var(--line)}
+.gateway .ring{position:absolute;border:2px solid var(--amber);border-radius:9px;pointer-events:none;
+  box-shadow:0 0 0 4px rgba(245,184,64,.15),0 0 24px rgba(245,184,64,.3);animation:ringpulse 2.6s ease-in-out infinite}
+@keyframes ringpulse{50%{box-shadow:0 0 0 7px rgba(245,184,64,.07),0 0 30px rgba(245,184,64,.4)}}
+@media (prefers-reduced-motion:reduce){.gateway .ring{animation:none}}
+.gateway .cap{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--faint);text-transform:uppercase;margin-top:11px}
+.gateway .cap b{color:var(--amber);font-weight:500}
+.gateway .arrow-note{font-size:13px;color:var(--muted);margin-top:10px;line-height:1.55}
+.frame{border:1px solid var(--line2);border-radius:15px;overflow:hidden;background:var(--surface);box-shadow:0 24px 70px rgba(0,0,0,.5);min-width:0}
+.frame-bar{display:flex;align-items:center;gap:12px;padding:11px 15px;background:var(--surface2);border-bottom:1px solid var(--line)}
+.frame-dots{display:flex;gap:6px;flex-shrink:0}
+.frame-dots i{width:10px;height:10px;border-radius:50%;background:#2A3A5C}
+.frame-dots i:nth-child(1){background:rgba(255,92,158,.65)}
+.frame-dots i:nth-child(2){background:rgba(245,184,64,.65)}
+.frame-dots i:nth-child(3){background:rgba(59,232,205,.65)}
+.frame-url{flex:1;font-family:var(--mono);font-size:11px;color:var(--muted);background:rgba(5,8,15,.6);
+  border:1px solid var(--line);border-radius:7px;padding:6px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.frame-url .lock{color:var(--green);margin-right:7px}
+.frame-badge{font-family:var(--mono);font-size:9px;font-weight:600;letter-spacing:.14em;color:var(--amber);
+  border:1px solid rgba(245,184,64,.45);border-radius:5px;padding:4px 8px;white-space:nowrap;flex-shrink:0}
+.frame-stage{position:relative;background:#fff;min-width:0}
+.frame-stage img{width:100%;height:auto;position:absolute;inset:0;opacity:0;transition:opacity .45s}
+.frame-stage img.on{opacity:1;position:relative}
+.frame-cap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid var(--line);flex-wrap:wrap}
+.frame-cap .t{font-size:12.5px;color:var(--muted)}
+.frame-cap a{font-family:var(--mono);font-size:11px;color:var(--cyan);white-space:nowrap}
+.frame-cap a:hover{color:var(--amber2)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{background:var(--surface);border:1px solid var(--line);color:var(--muted);font-family:var(--mono);
+  font-size:11.5px;font-weight:500;padding:9px 15px;border-radius:9px;transition:all .2s}
+.tabs button:hover{color:var(--text);border-color:var(--line2)}
+.tabs button[aria-selected="true"]{background:rgba(77,163,255,.12);border-color:rgba(77,163,255,.55);color:var(--blue);font-weight:600}
+.dep-facts{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:26px}
+.dep-fact h4{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--blue);margin-bottom:13px}
+.dep-fact .row{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;padding:6.5px 0;border-bottom:1px solid rgba(148,170,205,.08)}
+.dep-fact .row:last-child{border-bottom:none}
+.dep-fact .row .k{color:var(--faint);font-family:var(--mono);font-size:11px}
+.dep-fact .row .v{color:var(--text);font-family:var(--mono);font-size:11.5px;text-align:right;font-weight:500}
+.dep-fact .row .v.yes{color:var(--green)}
+.dep-fact .row .v.no{color:var(--faint)}
+.badge-ess{display:inline-block;font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.1em;
+  color:var(--magenta);border:1px solid rgba(255,92,158,.45);background:rgba(255,92,158,.09);border-radius:5px;padding:2.5px 7px;margin-top:4px}
+.inspect-chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px}
+.inspect-chips span{font-family:var(--mono);font-size:11.5px;color:var(--muted);border:1px solid var(--line2);border-radius:8px;padding:7px 12px;background:var(--surface)}
+.module-cta{display:flex;gap:14px;align-items:center;margin-top:26px;flex-wrap:wrap}
+.module-cta .note{max-width:46ch}
+
+/* ---------- biogrid ---------- */
+.bg-proof{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,2.4vw,28px);align-items:start;margin-bottom:26px}
+.bg-header-img{position:relative;padding:14px}
+.bg-header-img .gw-img img{border-radius:9px}
+.bg-header-img .ring{position:absolute;border:2px solid var(--green);border-radius:8px;pointer-events:none;
+  box-shadow:0 0 0 4px rgba(125,227,139,.12),0 0 22px rgba(125,227,139,.28)}
+.bg-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.bg-stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;text-align:left}
+.bg-stat .n{font-family:var(--disp);font-size:clamp(30px,3vw,40px);font-weight:620;color:var(--green)}
+.bg-stat .l{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-top:5px;line-height:1.5}
+.bg-evi{margin-top:16px}
+.evi-row{display:grid;grid-template-columns:minmax(120px,220px) minmax(0,1fr) 52px;gap:14px;align-items:center;padding:7px 0}
+.evi-row .lab{font-family:var(--mono);font-size:11.5px;color:var(--muted);text-align:right}
+.evi-track{height:16px;background:rgba(148,170,205,.07);border-radius:5px;overflow:hidden}
+.evi-fill{height:100%;width:0;border-radius:5px;transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.evi-row .n{font-family:var(--mono);font-size:12.5px;font-weight:600;color:var(--text)}
+.bg-net{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(18px,2.4vw,28px);align-items:start;margin-top:26px}
+.bg-net-facts .row{display:flex;justify-content:space-between;font-family:var(--mono);font-size:12px;padding:8px 0;border-bottom:1px solid rgba(148,170,205,.08)}
+.bg-net-facts .row .k{color:var(--faint)}
+.bg-net-facts .row .v{color:var(--text);font-weight:500}
+
+/* ---------- sources ---------- */
+.papers{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,2.4vw,28px);margin-bottom:30px}
+.paper{display:flex;flex-direction:column;gap:13px}
+.paper .jr{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--violet)}
+.paper h3{font-family:var(--disp);font-size:clamp(18px,1.8vw,22px);font-weight:560;line-height:1.32;font-style:italic}
+.paper .auth{font-size:13px;color:var(--muted)}
+.paper .cite{font-family:var(--mono);font-size:11.5px;color:var(--faint);line-height:1.7}
+.paper .ds{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+.paper .ds span{font-family:var(--mono);font-size:11px;border:1px solid var(--line2);border-radius:7px;padding:5px 10px;color:var(--muted)}
+.paper .ds span b{color:var(--amber2);font-weight:600}
+.paper .doi{align-self:flex-start;margin-top:4px}
+.pipeline{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;position:relative;margin-bottom:26px}
+.pipe-step{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;position:relative}
+.pipe-step .pn{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--violet);letter-spacing:.14em;margin-bottom:11px;display:flex;align-items:center;gap:9px}
+.pipe-step .pn svg{width:17px;height:17px;stroke:var(--violet)}
+.pipe-step h4{font-family:var(--disp);font-size:17.5px;font-weight:620;margin-bottom:7px}
+.pipe-step p{font-size:12.5px;color:var(--muted);line-height:1.6}
+.pipe-step p b{color:var(--text);font-weight:600}
+.csn7{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,2.4vw,28px);align-items:center}
+.csn7-bar{display:flex;height:44px;border-radius:10px;overflow:hidden;border:1px solid var(--line);margin:14px 0 10px}
+.csn7-ok{background:linear-gradient(120deg,#D99A26,var(--amber));width:87.65%;display:flex;align-items:center;padding-left:14px;color:#0A101C;font-family:var(--mono);font-size:12px;font-weight:600}
+.csn7-amb{background:repeating-linear-gradient(45deg,#22304E,#22304E 5px,#16203A 5px,#16203A 10px);flex:1;display:flex;align-items:center;justify-content:center;color:var(--muted);font-family:var(--mono);font-size:11px}
+.honesty{margin-top:28px;border:1px solid rgba(59,232,205,.4);border-radius:16px;padding:clamp(20px,2.6vw,28px);
+  background:linear-gradient(150deg,rgba(59,232,205,.07),rgba(13,20,36,.6) 60%);display:flex;gap:18px;align-items:flex-start}
+.honesty .ic{width:38px;height:38px;flex-shrink:0;border-radius:10px;background:rgba(59,232,205,.12);border:1px solid rgba(59,232,205,.4);
+  display:flex;align-items:center;justify-content:center;color:var(--cyan)}
+.honesty h4{font-family:var(--disp);font-size:19px;font-weight:620;color:var(--cyan);margin-bottom:6px}
+.honesty p{font-size:14px;color:var(--muted)}
+.honesty p b{color:var(--text)}
+
+/* ---------- closing ---------- */
+.open{ text-align:center;padding:clamp(100px,13vw,170px) 0 clamp(70px,8vw,110px);position:relative;overflow:hidden;
+  background:radial-gradient(800px 480px at 50% 0%,rgba(245,184,64,.09),transparent 65%),
+             radial-gradient(700px 420px at 20% 100%,rgba(59,232,205,.06),transparent 60%),
+             radial-gradient(700px 420px at 80% 100%,rgba(255,92,158,.06),transparent 60%)}
+.open h2{font-family:var(--disp);font-weight:560;font-size:clamp(44px,7vw,92px);line-height:1.04;letter-spacing:-.02em;font-variation-settings:'opsz' 144}
+.open h2 em{font-style:italic;font-weight:460;background:linear-gradient(100deg,var(--amber2),var(--amber) 45%,var(--cyan));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.open .sub{margin:22px auto 0;color:var(--muted);font-size:clamp(15px,1.5vw,18px);max-width:58ch}
+.open .sub b{color:var(--text)}
+.open-ctas{display:flex;gap:14px;justify-content:center;margin-top:38px;flex-wrap:wrap}
+.open-stats{display:flex;gap:clamp(20px,4vw,54px);justify-content:center;margin-top:52px;flex-wrap:wrap}
+.open-stats .os .n{font-family:var(--disp);font-size:clamp(26px,3vw,38px);font-weight:620;color:var(--amber2)}
+.open-stats .os .l{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-top:4px}
+footer{border-top:1px solid var(--line);padding:44px 0 34px;position:relative;z-index:2;background:var(--ink2)}
+.foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:32px}
+.foot-grid h5{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);margin-bottom:13px}
+.foot-grid p,.foot-grid a{font-size:12.5px;color:var(--muted);line-height:1.9}
+.foot-grid a{display:block;transition:color .2s}
+.foot-grid a:hover{color:var(--amber2)}
+.foot-grid .mono-line{font-family:var(--mono);font-size:10.5px;color:var(--faint);line-height:1.9}
+.foot-base{display:flex;justify-content:space-between;gap:14px;margin-top:36px;padding-top:20px;border-top:1px solid var(--line);flex-wrap:wrap;
+  font-family:var(--mono);font-size:10.5px;color:var(--faint);letter-spacing:.05em}
+kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-bottom-width:2px;border-radius:5px;padding:1.5px 6px;color:var(--muted)}
+
+/* ---------- side rail ---------- */
+.rail{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:90;display:flex;flex-direction:column;gap:13px}
+.rail a{width:9px;height:9px;border-radius:50%;background:#2A3A5C;position:relative;transition:background .25s,transform .25s;display:block}
+.rail a:hover{background:var(--muted);transform:scale(1.3)}
+.rail a.on{background:var(--amber);transform:scale(1.35);box-shadow:0 0 12px rgba(245,184,64,.5)}
+.rail a::after{content:attr(data-l);position:absolute;right:20px;top:50%;transform:translateY(-50%);white-space:nowrap;
+  font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--muted);background:var(--surface2);
+  border:1px solid var(--line);border-radius:6px;padding:4px 9px;opacity:0;pointer-events:none;transition:opacity .2s}
+.rail a:hover::after{opacity:1}
+
+/* ---------- tooltip ---------- */
+.tip{position:fixed;z-index:150;pointer-events:none;background:rgba(13,20,36,.96);border:1px solid var(--line2);
+  border-radius:9px;padding:9px 12px;font-family:var(--mono);font-size:11px;color:var(--text);line-height:1.6;
+  box-shadow:0 12px 34px rgba(0,0,0,.5);opacity:0;transition:opacity .12s;max-width:260px}
+.tip.on{opacity:1}
+.tip .t1{color:var(--amber2);font-weight:600}
+.tip .t2{color:var(--muted)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1180px){.rail{display:none}.nav-links{display:none}.menu-btn{display:flex}}
+@media (max-width:1020px){
+  .hero-grid{grid-template-columns:minmax(0,1fr)}
+  .hero-viz{height:380px;min-height:340px;order:2}
+  .atlas-grid,.gps-stage,.sig-grid,.xl-grid,.dep-grid,.bg-proof,.bg-net,.csn7,.xl-side{grid-template-columns:minmax(0,1fr)}
+  .dep-facts,.sig-facts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .pipeline{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .papers{grid-template-columns:minmax(0,1fr)}
+  .evidence-compare{grid-template-columns:minmax(0,1fr)}
+  .foot-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .gateway{max-width:420px}
+  .atlas-grid>*,.gps-stage>*,.sig-grid>*,.xl-grid>*,.dep-grid>*,.bg-proof>*,.bg-net>*,.csn7>*,.xl-side>*,.papers>*,.pipeline>*,.dep-facts>*,.sig-facts>*,.bg-stats>*,.evidence-compare>*{min-width:0}
+}
+@media (max-width:760px){
+  .conv-cols{display:none}
+  .conv-mobile{display:grid;gap:10px}
+  .conv-m-row{display:flex;align-items:center;gap:12px;background:var(--surface2);border:1px solid var(--line2);border-radius:11px;padding:12px 15px;font-family:var(--mono)}
+  .conv-m-row.match{border-color:rgba(245,184,64,.5)}
+  .conv-m-row .g{font-weight:600;font-size:14px;min-width:64px}
+  .conv-m-row .x{font-size:11px;color:var(--muted);flex:1}
+  .conv-m-row .b{font-size:10px;color:var(--amber2);border:1px solid rgba(245,184,64,.4);border-radius:5px;padding:2px 7px;white-space:nowrap}
+  .conv-m-row.dim{opacity:.5}
+  .evi-row{grid-template-columns:minmax(96px,130px) minmax(0,1fr) 44px;gap:9px}
+  .evi-row .lab{font-size:10px}
+}
+@media (max-width:640px){
+  body{font-size:15px}
+  .ch-head{grid-template-columns:minmax(0,1fr);gap:10px}
+  .ch-num{padding-top:0}
+  .dep-facts,.sig-facts,.pipeline,.foot-grid{grid-template-columns:minmax(0,1fr)}
+  .bg-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+  .bg-stat{padding:13px 12px}
+  .bg-stat .n{font-size:24px}
+  .bg-stat .l{font-size:8.5px}
+  .hero{padding-top:calc(var(--nav-h) + 28px)}
+  .hero-viz{height:320px;min-height:300px}
+  .sig-stage{min-height:340px}
+  .scroll-cue{display:none}
+  .disclaimer,.honesty{grid-template-columns:1fr}
+  .frame-url{font-size:9.5px}
+  .nav-cta{display:none}
+  .xl-table td,.xl-table th{padding-left:14px;padding-right:14px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#atlas">Skip to content</a>
+<div class="grain" aria-hidden="true"></div>
+
+<nav class="nav" aria-label="Primary">
+  <a class="brand" href="#top" aria-label="Couplr Atlas — back to top">
+    <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+      <path d="M16 5 25.5 10.5v11L16 27 6.5 21.5v-11z" stroke="#F5B840" stroke-width="1.3"/>
+      <path d="M16 5v22M6.5 10.5l19 11M25.5 10.5l-19 11" stroke="rgba(148,170,205,.35)" stroke-width=".8"/>
+      <circle cx="16" cy="5" r="2.5" fill="#F5B840"/><circle cx="25.5" cy="21.5" r="2.5" fill="#3BE8CD"/>
+      <circle cx="6.5" cy="21.5" r="2.5" fill="#FF5C9E"/><circle cx="25.5" cy="10.5" r="2" fill="#8F7BFF"/>
+      <circle cx="6.5" cy="10.5" r="2" fill="#4DA3FF"/><circle cx="16" cy="27" r="2" fill="#7DE38B"/>
+    </svg>
+    <span class="brand-name">Couplr Atlas</span>
+    <span class="brand-tag">LAUNCH</span>
+  </a>
+  <div class="nav-links" id="navLinks">
+    <a href="#atlas">Atlas</a><a href="#gps1">GPS1</a><a href="#signalosome">Signalosome</a>
+    <a href="#crosslinks">Cross-links</a><a href="#evidence">Evidence</a>
+    <a href="#depmap">DepMap</a><a href="#biogrid">BioGRID</a><a href="#sources">Sources</a>
+  </div>
+  <a class="btn btn-sm nav-cta" href="http://127.0.0.1:4173/" target="_blank" rel="noopener noreferrer">Open the Atlas <span class="ar">↗</span></a>
+  <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+    <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 4.5h14M2 9h14M2 13.5h14"/></svg>
+  </button>
+  <div class="nav-progress" id="navProgress"></div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#atlas">The Atlas <span>01</span></a><a href="#gps1">GPS1 <span>02</span></a>
+  <a href="#signalosome">Signalosome <span>03</span></a><a href="#crosslinks">Cross-links <span>04</span></a>
+  <a href="#evidence">Evidence <span>05</span></a><a href="#depmap">DepMap <span>06</span></a>
+  <a href="#biogrid">BioGRID <span>07</span></a><a href="#sources">Sources <span>08</span></a>
+  <a href="http://127.0.0.1:4173/" target="_blank" rel="noopener noreferrer">Open Couplr Atlas <span>↗</span></a>
+</div>
+
+<div class="rail" id="rail" aria-label="Section navigation">
+  <a href="#top" data-l="Launch"></a><a href="#atlas" data-l="01 · Atlas"></a><a href="#gps1" data-l="02 · GPS1"></a>
+  <a href="#signalosome" data-l="03 · Signalosome"></a><a href="#crosslinks" data-l="04 · Cross-links"></a>
+  <a href="#evidence" data-l="05 · Evidence"></a><a href="#depmap" data-l="06 · DepMap"></a>
+  <a href="#biogrid" data-l="07 · BioGRID"></a><a href="#sources" data-l="08 · Sources"></a><a href="#open" data-l="Open"></a>
+</div>
+
+<main id="top">
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="hero-eyebrow rv">PRODUCT LAUNCH · DECEMBER 2026 · OCIAML3 EDITION</div>
+      <h1 class="rv" style="--d:.08s">Couplr<span class="l2">Atlas<span class="dot">.</span></span></h1>
+      <p class="hero-lede rv" style="--d:.16s">One cell line, read as a <strong>network of evidence</strong>. Couplr Atlas maps <strong>7,021 proteins</strong> from OCIAML3 DIA proteomics against a human cysteine cross-link reference — so abundance, pathways and physical connections are visible in one place.</p>
+      <div class="hero-chips rv" style="--d:.24s">
+        <span class="chip"><b data-count="7021">0</b> proteins</span>
+        <span class="chip"><b data-count="267">0</b> Reactome pathways</span>
+        <span class="chip"><b data-count="1072">0</b> cross-linked sites</span>
+        <span class="chip"><b data-count="419">0</b> network proteins</span>
+      </div>
+      <div class="hero-ctas rv" style="--d:.32s">
+        <a class="btn" href="#atlas">Begin the launch tour <span class="ar">↓</span></a>
+        <a class="btn btn-ghost" href="http://127.0.0.1:4173/" target="_blank" rel="noopener noreferrer">Open Couplr Atlas <span class="ar">↗</span></a>
+      </div>
+    </div>
+    <div class="hero-viz rv" style="--d:.2s">
+      <canvas id="heroCanvas" aria-label="Animated render of the COP9 signalosome: six subunits connected by fourteen cross-linked pairs"></canvas>
+      <div class="viz-cap"><b>LIVE RENDER</b> · COP9 SIGNALOSOME · 72 REAL SITE CONNECTIONS · HOVER A SUBUNIT</div>
+    </div>
+  </div>
+  <div class="scroll-cue" aria-hidden="true"><span>SCROLL</span><span class="line"></span></div>
+</header>
+
+<!-- ================= 01 ATLAS ================= -->
+<section class="chapter" id="atlas" style="--acc:var(--cyan)">
+  <div class="wrap">
+    <div class="ch-head rv">
+      <div class="ch-num">01</div>
+      <div>
+        <div class="ch-eyebrow">The Atlas</div>
+        <h2 class="ch-title">What the atlas <em>sees</em></h2>
+        <p class="ch-lede">Every protein in the OCIAML3 DIA dataset carries two complementary measurements — a pooled abundance change and a single-fraction extreme. Together they describe <strong>7,021 proteins</strong> across <strong>267 Reactome pathways</strong>, each with a direction and a magnitude.</p>
+      </div>
+    </div>
+    <div class="atlas-grid">
+      <div class="metric-cards">
+        <div class="card metric-card rv">
+          <span class="tag tag-cyan">POOLED · RATIO/EQUAL FC</span>
+          <h3>Abundance, averaged across fractions</h3>
+          <p>Ratio/Equal normalized fold change from the min-imputed workbook. It answers: <em>overall, does this protein go up or down?</em> It carries no fraction-position information.</p>
+        </div>
+        <div class="card metric-card rv" style="--d:.08s">
+          <span class="tag tag-mag">SINGLE FRACTION · INDIVIDUAL MAX FC</span>
+          <h3>The largest move in any one fraction</h3>
+          <p>The strongest individual-fraction fold change, with the fraction where it happens. It answers: <em>does this protein relocate or spike somewhere the average hides?</em></p>
+        </div>
+        <div class="card rv" style="--d:.14s">
+          <div class="card-t">Direction of change · Ratio/Equal FC</div>
+          <div class="dir-bar">
+            <div class="dir-track">
+              <div class="dir-hi" id="dirHi"><span>Higher 5,359</span></div>
+              <div class="dir-lo" id="dirLo"><span>Lower 1,662</span></div>
+            </div>
+            <div class="dir-legend"><span><b style="color:var(--magenta)">76.3%</b> higher</span><span><b style="color:var(--cyan)">23.7%</b> lower</span></div>
+          </div>
+        </div>
+        <div class="atlas-mini">
+          <div class="mini-stat rv" style="--d:.18s"><div class="n" data-count="267">0</div><div class="l">Reactome pathways mapped</div></div>
+          <div class="mini-stat rv" style="--d:.24s"><div class="n" data-count="5613">0</div><div class="l">Proteins with an individual-max measurement</div></div>
+        </div>
+      </div>
+      <div class="card hist-panel rv" style="--d:.1s">
+        <div class="card-t">The shape of the proteome · log2 Ratio/Equal FC</div>
+        <div class="hist-wrap"><canvas id="histCanvas" aria-label="Histogram of log2 fold change across 7,021 proteins"></canvas></div>
+        <div class="hist-foot">
+          <span class="note">7,021 proteins · bin width 0.5 log2 · hover for counts</span>
+          <span class="note mono" style="color:var(--amber2)">▎GPS1 sits at 0.92 — near the center</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 02 GPS1 ================= -->
+<section class="chapter" id="gps1" style="--acc:var(--magenta)">
+  <div class="wrap">
+    <div class="ch-head rv">
+      <div class="ch-num">02</div>
+      <div>
+        <div class="ch-eyebrow">The Reveal</div>
+        <h2 class="ch-title">The protein that looks <em>unchanged</em></h2>
+        <p class="ch-lede">Sorted by pooled abundance, GPS1 is unremarkable — a fold change of 0.92, essentially flat. But the atlas keeps a second measurement beside the first, and it tells a very different story.</p>
+      </div>
+    </div>
+    <div class="gps-stage">
+      <div class="card fc-card fc-calm rv">
+        <div class="fc-label">Ratio / Equal FC · pooled</div>
+        <div class="fc-num" data-count="0.92" data-dec="2">0</div>
+        <div class="fc-sub">Pooled across all fractions, GPS1 barely moves.</div>
+        <div class="fc-track"><div class="fc-fill" id="fcCalm"></div></div>
+        <div class="fc-scale">LINEAR 0–8× · 1.0 = NO CHANGE</div>
+      </div>
+      <div class="card fc-card fc-hot rv" style="--d:.1s">
+        <div class="fc-label">Individual max FC · single fraction</div>
+        <div class="fc-num" data-count="70.39" data-dec="2">0</div>
+        <div class="fc-sub">In one fraction, GPS1 spikes <strong style="color:var(--text)">seventy-fold</strong>.</div>
+        <div class="fc-track"><div class="fc-fill" id="fcHot"></div></div>
+        <div class="fc-scale">LOG 0–128× · SAME PROTEIN, SAME EXPERIMENT</div>
+        <span class="frac-chip">◈ Individual max fraction: <b>&gt;250</b></span>
+      </div>
+    </div>
+    <div class="card gps-id rv">
+      <span class="gene">GPS1</span>
+      <span class="kv">UniProt <b>Q13098</b></span>
+      <span class="kv">Aliases <b>CSN1 · COPS1</b></span>
+      <span class="kv">Role <b>COP9 signalosome subunit 1</b></span>
+      <span class="kv">Locus <b>17q25.3</b></span>
+    </div>
+    <p class="gps-bridge rv">Abundance alone would have missed it. So the atlas asks a different question — not <b>how much</b> GPS1 there is, but <b>what it touches</b>.</p>
+    <div class="partner-tease rv" style="--d:.08s">
+      <span class="pt-chip">COPS2 <b>18</b></span><span class="pt-chip">COPS5 <b>11</b></span>
+      <span class="pt-chip">COPS3 <b>9</b></span><span class="pt-chip">COPS4 <b>7</b></span>
+      <span class="pt-chip">COPS6 <b>3</b></span>
+      <span class="pt-chip" style="border-color:rgba(245,184,64,.4);color:var(--amber2)">48 cross-linked site connections</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 03 SIGNALOSOME ================= -->
+<section class="chapter" id="signalosome" style="--acc:var(--amber)">
+  <div class="wrap">
+    <div class="ch-head rv">
+      <div class="ch-num">03</div>
+      <div>
+        <div class="ch-eyebrow">The Structure</div>
+        <h2 class="ch-title">A <em>closed</em> complex</h2>
+        <p class="ch-lede">GPS1's five cross-link partners are COPS2, COPS3, COPS4, COPS5 and COPS6 — the other subunits of the <strong>COP9 signalosome</strong>. Cross-linking mass spectrometry sees the complex as it physically is: six subunits, nearly every pair connected, and <strong>zero links to anything else</strong> in the network.</p>
+      </div>
+    </div>
+    <div class="sig-grid">
+      <div class="card sig-panel rv">
+        <div class="sig-controls">
+          <div class="seg" role="group" aria-label="Network view">
+            <button id="modeComplex" class="on" aria-pressed="true">Complex</button>
+            <button id="modeAtlas" aria-pressed="false">Full atlas</button>
+          </div>
+          <button class="ctl-toggle" id="tglLabels" aria-pressed="true"><span class="sw"></span>Labels</button>
+          <button class="ctl-toggle" id="tglPulses" aria-pressed="true"><span class="sw"></span>Bond pulses</button>
+          <label class="ctl-slider">Min. connections
+            <input type="range" id="minConn" min="1" max="18" value="1" step="1" aria-label="Minimum site connections per edge">
+            <output id="minConnOut">1</output>
+          </label>
+          <button class="ctl-reset" id="sigReset">Reset</button>
+        </div>
+        <div class="sig-stage" id="sigStage">
+          <svg id="sigSvg" viewBox="0 0 760 620" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Interactive COP9 signalosome cross-link diagram"></svg>
+        </div>
+      </div>
+      <div class="sig-readout">
+        <div class="card ro-card rv" style="--d:.08s" id="readout" aria-live="polite"></div>
+        <div class="card rv" style="--d:.14s">
+          <div class="card-t">Why a hexagon, not a hairball</div>
+          <p class="note" style="font-size:13.5px">The full cross-link network is 419 proteins and 739 pairs — a dense core with a sparse halo. The signalosome is the one structure clean enough to read at a glance: <b style="color:var(--text)">14 of 15 possible pairs cross-linked</b>, only COPS3–COPS4 unobserved. Switch to <b style="color:var(--text)">Full atlas</b> to see it sit alone in the whole network.</p>
+        </div>
+      </div>
+    </div>
+    <div class="sig-facts">
+      <div class="sig-fact rv"><div class="n">6</div><div class="l">Subunits in the complex</div></div>
+      <div class="sig-fact rv" style="--d:.06s"><div class="n">14<small>/15</small></div><div class="l">Possible pairs cross-linked</div></div>
+      <div class="sig-fact rv" style="--d:.12s"><div class="n" data-count="72">0</div><div class="l">Internal site connections</div></div>
+      <div class="sig-fact rv" style="--d:.18s"><div class="n">0</div><div class="l">Links to the rest of the network</div></div>
+    </div>
+    <p class="sig-note rv">Edge thickness is the number of distinct cysteine–cysteine site connections observed for that pair. <b>71 of the 72</b> come from PXD014673 (BMSO chemistry); one COPS4–COPS6 connection comes from PXD037443 (DBrASO). The dashed COPS3–COPS4 edge marks the only pair with no observed cross-link.</p>
+  </div>
+</section>
+
+<!-- ================= 04 CROSS-LINKS ================= -->
+<section class="chapter" id="crosslinks" style="--acc:var(--cyan)">
+  <div class="wrap">
+    <div class="ch-head rv">
+      <div class="ch-num">04</div>
+      <div>
+        <div class="ch-eyebrow">Cys Interaction Evidence</div>
+        <h2 class="ch-title">Evidence at <em>residue</em> resolution</h2>
+        <p class="ch-lede">A Cys–Cys record is two cysteine residues — one from each protein — caught by a cross-linker. It is physical proximity pinned to exact positions in the sequence. Select a partner to read every GPS1 site pair, with its study and chemistry.</p>
+      </div>
+    </div>
+    <div class="xl-grid">
+      <div>
+        <div class="card-t" style="margin-bottom:12px">GPS1 cross-link partners · 48 site connections</div>
+        <div class="xl-list" id="xlList" role="tablist" aria-label="GPS1 cross-link partners"></div>
+        <div class="honesty rv" style="margin-top:18px">
+          <div class="ic"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="9" r="7.2"/><path d="M9 5.4v4.2M9 12.4v.2"/></svg></div>
+          <div>
+            <h4>Reference evidence — not a measurement</h4>
+            <p>These cross-links come from published <b>human</b> XL-MS studies. They are a reference layer beside the OCIAML3 data — <b>not measurements of the OCIAML3 experiment itself</b>.</p>
+          </div>
+        </div>
+      </div>
+      <div class="card xl-detail rv" style="--d:.08s">
+        <div class="xl-head" id="xlHead"></div>
+        <div class="xl-sites" id="xlSites"></div>
+        <div class="xl-table-wrap">
+          <table class="xl-table">
+            <thead><tr><th>#</th><th>GPS1 site</th><th></th><th>Partner site</th><th>Chemistry</th><th>Study</th></tr></thead>
+            <tbody id="xlBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="xl-side">
+      <div class="evidence-compare">
+        <div class="card ev-card ev-cys rv">
+          <span class="k">Cys XL-MS reference</span>
+          <h4>Residue-level proximity</h4>
+          <p>1,072 site connections from two human cross-linking studies. Physical contact evidence at cysteine resolution — the layer that reveals the closed signalosome.</p>
+        </div>
+        <div class="card ev-card ev-bg rv" style="--d:.07s">
+          <span class="k">BioGRID curated record</span>
+          <h4>Gene-level interactions</h4>
+          <p>For GPS1: 266 interactors across 161 publications, physical and genetic. Curated from the literature — a different evidence type, kept separate and labeled in the atlas.</p>
+        </div>
+      </div>
+      <div class="card capture-slim rv" style="--d:.12s">
+        <img src="assets/img/product-partners.webp" alt="Page capture of the Couplr Atlas protein detail panel listing GPS1 cross-link partners COPS2, COPS5, COPS3 and COPS4 with their cysteine site pairs" loading="lazy">
+        <div class="cap"><span><b>PAGE CAPTURE</b> · COUPLR ATLAS PROTEIN PANEL</span><a href="assets/full/product-partners-source.png" target="_blank" rel="noopener">FULL RES ↗</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 05 EVIDENCE ================= -->
+<section class="chapter" id="evidence" style="--acc:var(--violet)">
+  <div class="wrap">
+    <div class="ch-head rv">
+      <div class="ch-num">05</div>
+      <div>
+        <div class="ch-eyebrow">Independent Convergence</div>
+        <h2 class="ch-title">Two independent lines, <em>one agreement</em></h2>
+        <p class="ch-lede">DepMap measures something entirely different: how cell lines depend on a gene. Its RNAi co-dependency ranking for GPS1 lists the genes whose fitness profiles track GPS1 across hundreds of cell lines. <strong>Four of GPS1's five cross-link partners appear in that top five.</strong></p>
+      </div>
+    </div>
+    <div class="card conv-stage rv">
+      <div class="conv-cols" id="convCols">
+        <div class="conv-col" id="convLeft">
+          <div class="conv-col-h"><b>XL-MS cross-link partners</b>site connections to GPS1</div>
+        </div>
+        <div></div>
+        <div class="conv-col" id="convRight">
+          <div class="conv-col-h"><b>DepMap RNAi co-dependencies</b>Pearson correlation, top 5</div>
+        </div>
+        <svg class="conv-svg" id="convSvg" aria-hidden="true"></svg>
+      </div>
+      <div class="conv-mobile" id="convMobile"></div>
+      <div class="conv-stat">
+        <div class="big">4<span style="font-size:.5em;color:var(--faint)">/5</span></div>
+        <p><b>COPS2, COPS4, COPS5 and COPS6</b> appear in both lists. COPS3 has cross-links but no top-5 co-dependency; COPS8 co-depends but has no GPS1 cross-link in the reference. The overlap is a lead worth following — not a proof.</p>
+      </div>
+    </div>
+    <div class="disclaimer rv">
+      <div class="ic">!</div>
+      <div>
+        <h4>Co-dependency is not physical binding</h4>
+        <p>DepMap co-dependency is a <b>correlation of gene-effect profiles across cell lines</b> — shared essentiality, not contact. Cross-linking measures <b>physical proximity</b>. The two evidence types are independent: <b>neither proves the other</b>. Couplr Atlas shows them side by side, labeled and separate, so agreement can be seen without being overclaimed.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 06 DEPMAP ================= -->
+<section class="chapter" id="depmap" style="--acc:var(--blue)">
+  <div class="wrap">
+    <div class="ch-head rv">
+      <div class="ch-num">06</div>
+      <div>
+        <div class="ch-eyebrow">External Evidence · DepMap</div>
+        <h2 class="ch-title">The dependency <em>landscape</em></h2>
+        <p class="ch-lede">From the protein detail panel, one click opens the real DepMap gene page for GPS1 — gene identity, cell-line dependencies, co-dependencies, expression, copy number and mutations, all in the live resource.</p>
+      </div>
+    </div>
+    <div class="dep-grid">
+      <div class="card gateway rv">
+        <div class="gw-img">
+          <img src="assets/img/product-panel.webp" alt="Page capture of the Couplr Atlas GPS1 detail panel with the Open DepMap overview button highlighted" loading="lazy">
+          <div class="ring" style="left:8%;top:47.2%;width:50.7%;height:6.8%"></div>
+        </div>
+        <div class="cap"><b>PAGE CAPTURE</b> · COUPLR ATLAS · GPS1 PANEL</div>
+        <p class="arrow-note">The panel keeps both fold changes in view, then hands off to DepMap with the gene symbol — no re-typing, no ambiguity.</p>
+      </div>
+      <div class="rv" style="--d:.08s">
+        <div class="tabs" role="tablist" aria-label="DepMap GPS1 page tabs" id="depTabs">
+          <button role="tab" aria-selected="true" data-tab="overview">Overview</button>
+          <button role="tab" aria-selected="false" data-tab="perturbation">Perturbation Effects</button>
+          <button role="tab" aria-selected="false" data-tab="characterization">Characterization</button>
+          <button role="tab" aria-selected="false" data-tab="predictability">Predictability</button>
+        </div>
+        <div class="frame">
+          <div class="frame-bar">
+            <div class="frame-dots"><i></i><i></i><i></i></div>
+            <div class="frame-url"><span class="lock">●</span><span id="depUrl">depmap.org/portal/gene/GPS1?tab=overview</span></div>
+            <div class="frame-badge">PAGE CAPTURE</div>
+          </div>
+          <div class="frame-stage" id="depStage">
+            <img src="assets/img/depmap-overview.webp" data-tab="overview" class="on" alt="Verified page capture of the DepMap GPS1 overview: dependent cell lines, top co-dependencies, expression and copy number, mutations, predictability and target tractability">
+            <img src="assets/img/depmap-perturbation.webp" data-tab="perturbation" alt="Verified page capture of the DepMap GPS1 Perturbation Effects tab: CRISPR Chronos gene-effect distribution and per-lineage boxplots" loading="lazy">
+            <img src="assets/img/depmap-characterization.webp" data-tab="characterization" alt="Verified page capture of the DepMap GPS1 Characterization tab: expression distribution across cell lines with lineage boxplots" loading="lazy">
+            <img src="assets/img/depmap-predictability.webp" data-tab="predictability" alt="Verified page capture of the DepMap GPS1 Predictability tab: CRISPR and RNAi dependency prediction models with feature importance" loading="lazy">
+          </div>
+          <div class="frame-cap">
+            <span class="t" id="depCap">Overview — dependencies, co-dependencies, expression, copy number, mutations and tractability on one page.</span>
+            <a id="depFull" href="assets/full/depmap-overview.png" target="_blank" rel="noopener">FULL RESOLUTION ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="dep-facts">
+      <div class="card dep-fact rv">
+        <h4>Gene identity</h4>
+        <div class="row"><span class="k">Name</span><span class="v">G protein pathway suppressor 1</span></div>
+        <div class="row"><span class="k">Aliases</span><span class="v">CSN1 · COPS1</span></div>
+        <div class="row"><span class="k">Location</span><span class="v">17q25.3</span></div>
+        <div class="row"><span class="k">Ensembl</span><span class="v">ENSG00000169727</span></div>
+        <div class="row"><span class="k">Entrez</span><span class="v">2873</span></div>
+      </div>
+      <div class="card dep-fact rv" style="--d:.06s">
+        <h4>Cell-line dependency</h4>
+        <div class="row"><span class="k">CRISPR</span><span class="v">1334 / 1361</span></div>
+        <div class="row"><span class="k"></span><span class="v"><span class="badge-ess">COMMON ESSENTIAL</span></span></div>
+        <div class="row"><span class="k">RNAi</span><span class="v">590 / 711</span></div>
+        <div class="row"><span class="k"></span><span class="v"><span class="badge-ess">COMMON ESSENTIAL</span></span></div>
+      </div>
+      <div class="card dep-fact rv" style="--d:.12s">
+        <h4>Predictability</h4>
+        <div class="row"><span class="k">CRISPR</span><span class="v">88.5th percentile</span></div>
+        <div class="row"><span class="k">RNAi</span><span class="v">96.1th percentile</span></div>
+        <div class="row"><span class="k" style="line-height:1.5">Dependency is highly predictable from omics features</span></div>
+      </div>
+      <div class="card dep-fact rv" style="--d:.18s">
+        <h4>Target tractability</h4>
+        <div class="row"><span class="k">Bioactive compounds</span><span class="v no">No</span></div>
+        <div class="row"><span class="k">Druggable structure</span><span class="v yes">Yes</span></div>
+        <div class="row"><span class="k">Ligand-based</span><span class="v no">No</span></div>
+        <div class="row"><span class="k">Enzyme</span><span class="v no">No</span></div>
+      </div>
+    </div>
+    <div class="inspect-chips rv">
+      <span>Gene information</span><span>Cell-line dependencies</span><span>Co-dependencies</span>
+      <span>Expression</span><span>Copy number</span><span>Mutations</span>
+    </div>
+    <div class="module-cta rv">
+      <a class="btn" href="https://depmap.org/portal/gene/GPS1?tab=overview" target="_blank" rel="noopener noreferrer">Open GPS1 on DepMap <span class="ar">↗</span></a>
+      <p class="note">DepMap requires a verified browser session and cannot be embedded live here — the frames above are verified page captures of the real GPS1 pages. Open the live resource for interactive exploration.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 07 BIOGRID ================= -->
+<section class="chapter" id="biogrid" style="--acc:var(--green)">
+  <div class="wrap">
+    <div class="ch-head rv">
+      <div class="ch-num">07</div>
+      <div>
+        <div class="ch-eyebrow">External Evidence · BioGRID</div>
+        <h2 class="ch-title">The curated <em>interaction record</em></h2>
+        <p class="ch-lede">The second handoff opens BioGRID — and it opens the <strong>human</strong> result page for GPS1, scoped to <strong>Homo sapiens</strong> (taxon 9606). Not a generic search, not another organism: the curated interaction record for this exact gene.</p>
+      </div>
+    </div>
+    <div class="bg-proof">
+      <div class="card gateway rv">
+        <div class="gw-img">
+          <img src="assets/img/product-panel.webp" alt="Page capture of the Couplr Atlas GPS1 detail panel with the View human interactions button highlighted" loading="lazy">
+          <div class="ring" style="left:8%;top:56.3%;width:52.3%;height:6.8%"></div>
+        </div>
+        <div class="cap"><b>PAGE CAPTURE</b> · COUPLR ATLAS · GPS1 PANEL</div>
+        <p class="arrow-note">The outbound link is restricted to Homo sapiens before it leaves the atlas.</p>
+      </div>
+      <div class="card bg-header-img rv" style="--d:.07s">
+        <div class="gw-img">
+          <img src="assets/img/biogrid-header.webp" alt="Cropped page capture of the BioGRID result header showing GPS1, aliases COPS1 and CSN1, and the species label Homo sapiens" loading="lazy">
+          <div class="ring" style="left:84.5%;top:9%;width:15%;height:14%"></div>
+        </div>
+        <div class="cap"><b>PAGE CAPTURE</b> · BIOGRID RESULT HEADER · SPECIES VERIFIED</div>
+        <p class="arrow-note">The result page itself confirms the species: <b style="color:var(--green)">Homo sapiens</b>, top right of the GPS1 card.</p>
+      </div>
+    </div>
+    <div class="rv">
+      <div class="frame">
+        <div class="frame-bar">
+          <div class="frame-dots"><i></i><i></i><i></i></div>
+          <div class="frame-url"><span class="lock">●</span>thebiogrid.org/109131/summary/homo-sapiens/gps1.html</div>
+          <div class="frame-badge">PAGE CAPTURE</div>
+        </div>
+        <div class="frame-stage"><img src="assets/img/biogrid-summary.webp" class="on" alt="Verified page capture of the BioGRID GPS1 Homo sapiens result summary: 266 proteins and genes, 161 publications, interactor statistics and the interactor table listing COPS2, COPS3, COPS5, COPS8, COPS4 and COPS6" loading="lazy"></div>
+        <div class="frame-cap">
+          <span class="t">GPS1 result summary — Homo sapiens. Interactor statistics, evidence classes and the curated interactor table.</span>
+          <a href="assets/full/biogrid-summary.png" target="_blank" rel="noopener">FULL RESOLUTION ↗</a>
+        </div>
+      </div>
+    </div>
+    <div class="bg-stats" style="margin-top:26px">
+      <div class="bg-stat rv"><div class="n" data-count="266">0</div><div class="l">Proteins / genes</div></div>
+      <div class="bg-stat rv" style="--d:.06s"><div class="n" data-count="161">0</div><div class="l">Publications</div></div>
+      <div class="bg-stat rv" style="--d:.12s"><div class="n" data-count="476">0</div><div class="l">Curated interactions</div></div>
+    </div>
+    <div class="card bg-evi rv" style="margin-top:16px">
+      <div class="card-t">Interactors by evidence class · as reported on the GPS1 summary page</div>
+      <div id="eviBars"></div>
+    </div>
+    <div class="bg-net">
+      <div class="rv">
+        <div class="frame">
+          <div class="frame-bar">
+            <div class="frame-dots"><i></i><i></i><i></i></div>
+            <div class="frame-url"><span class="lock">●</span>thebiogrid.org/109131/network/homo-sapiens/gps1.html</div>
+            <div class="frame-badge">PAGE CAPTURE</div>
+          </div>
+          <div class="frame-stage"><img src="assets/img/biogrid-network.webp" class="on" alt="Verified page capture of the BioGRID GPS1 interaction network view: 266 nodes and 1,873 edges with GPS1 highlighted at the center" loading="lazy"></div>
+          <div class="frame-cap">
+            <span class="t">Network view — GPS1 at the center of its curated human interaction neighborhood.</span>
+            <a href="assets/full/biogrid-network.png" target="_blank" rel="noopener">FULL RESOLUTION ↗</a>
+          </div>
+        </div>
+      </div>
+      <div class="card bg-net-facts rv" style="--d:.08s">
+        <div class="card-t">Network statistics</div>
+        <div class="row"><span class="k">Total nodes</span><span class="v">266</span></div>
+        <div class="row"><span class="k">Total edges</span><span class="v">1,873</span></div>
+        <div class="row"><span class="k">Physical edges</span><span class="v" style="color:var(--amber2)">1,803</span></div>
+        <div class="row"><span class="k">Genetic edges</span><span class="v" style="color:var(--green)">8</span></div>
+        <div class="row"><span class="k">Physical / genetic</span><span class="v" style="color:var(--magenta)">62</span></div>
+        <p class="note" style="margin-top:16px">BioGRID curates <b style="color:var(--text)">gene-level</b> interactions from the literature — physical and genetic. The Cys reference is <b style="color:var(--text)">residue-level</b> proximity from two XL-MS studies. The atlas keeps the two evidence types labeled and separate.</p>
+        <p class="note" style="margin-top:10px">BioGRID blocks cross-origin embedding (X-Frame-Options), so the real pages are shown as verified captures.</p>
+      </div>
+    </div>
+    <div class="module-cta rv">
+      <a class="btn" href="https://thebiogrid.org/109131/summary/homo-sapiens/gps1.html" target="_blank" rel="noopener noreferrer">Open GPS1 on BioGRID <span class="ar">↗</span></a>
+      <p class="note">Direct link to the exact Homo sapiens result page shown above.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 08 SOURCES ================= -->
+<section class="chapter" id="sources" style="--acc:var(--violet)">
+  <div class="wrap">
+    <div class="ch-head rv">
+      <div class="ch-num">08</div>
+      <div>
+        <div class="ch-eyebrow">Cys Data Provenance</div>
+        <h2 class="ch-title">Where the cross-links <em>come from</em></h2>
+        <p class="ch-lede">The Cys layer is built from two published human cross-linking mass spectrometry studies and their ProteomeXchange datasets — extracted, mapped by exact accession, and aggregated into one reference network.</p>
+      </div>
+    </div>
+    <div class="papers">
+      <div class="card paper rv">
+        <span class="jr">PNAS · 2020 · PXD014673</span>
+        <h3>Structural dynamics of the human COP9 signalosome revealed by cross-linking mass spectrometry and integrative modeling</h3>
+        <p class="auth">Gutierrez et al.</p>
+        <p class="cite">PNAS 117(8): 4088–4098<br>DOI 10.1073/pnas.1915542117</p>
+        <div class="ds"><span><b>81</b> source records</span><span><b>71</b> mapped</span><span>BMSO chemistry</span><span>10 ambiguous · see below</span></div>
+        <a class="btn btn-ghost btn-sm doi" href="https://doi.org/10.1073/pnas.1915542117" target="_blank" rel="noopener noreferrer">Read the paper <span class="ar">↗</span></a>
+      </div>
+      <div class="card paper rv" style="--d:.08s">
+        <span class="jr">Analytical Chemistry · 2023 · PXD037443</span>
+        <h3>Exploring an Alternative Cysteine-Reactive Chemistry to Enable Proteome-Wide PPI Analysis by Cross-Linking Mass Spectrometry</h3>
+        <p class="auth">Jiao et al.</p>
+        <p class="cite">Analytical Chemistry 95(4): 2532–2539<br>DOI 10.1021/acs.analchem.2c04986</p>
+        <div class="ds"><span><b>1,001</b> source records</span><span><b>1,001</b> mapped</span><span>DBrASO chemistry</span></div>
+        <a class="btn btn-ghost btn-sm doi" href="https://doi.org/10.1021/acs.analchem.2c04986" target="_blank" rel="noopener noreferrer">Read the paper <span class="ar">↗</span></a>
+      </div>
+    </div>
+    <div class="pipeline">
+      <div class="pipe-step rv">
+        <div class="pn"><svg viewBox="0 0 18 18" fill="none" stroke-width="1.5"><ellipse cx="9" cy="4.5" rx="6.5" ry="2.5"/><path d="M2.5 4.5v9c0 1.4 2.9 2.5 6.5 2.5s6.5-1.1 6.5-2.5v-9M2.5 9c0 1.4 2.9 2.5 6.5 2.5s6.5-1.1 6.5-2.5"/></svg>STEP 1</div>
+        <h4>Source datasets</h4>
+        <p>Two ProteomeXchange deposits of <b>human</b> XL-MS: PXD014673 (BMSO) and PXD037443 (DBrASO).</p>
+      </div>
+      <div class="pipe-step rv" style="--d:.06s">
+        <div class="pn"><svg viewBox="0 0 18 18" fill="none" stroke-width="1.5"><path d="M3 2.5h12M5 2.5v5l-2.5 6a1.6 1.6 0 0 0 1.5 2.2h10a1.6 1.6 0 0 0 1.5-2.2l-2.5-6v-5"/></svg>STEP 2</div>
+        <h4>Extraction</h4>
+        <p>Cysteine–cysteine site pairs are extracted with their <b>cross-linker chemistry</b> and source study.</p>
+      </div>
+      <div class="pipe-step rv" style="--d:.12s">
+        <div class="pn"><svg viewBox="0 0 18 18" fill="none" stroke-width="1.5"><circle cx="9" cy="9" r="6.5"/><circle cx="9" cy="9" r="2.6"/><path d="M9 1v3M9 14v3M1 9h3M14 9h3"/></svg>STEP 3</div>
+        <h4>Protein mapping</h4>
+        <p>Endpoints match by <b>exact human UniProt accession</b> — no isoform merging, no gene-level merging. CSN1–CSN6 labels resolve via the accession table shipped with the data.</p>
+      </div>
+      <div class="pipe-step rv" style="--d:.18s">
+        <div class="pn"><svg viewBox="0 0 18 18" fill="none" stroke-width="1.5"><path d="M14.5 3.5h-11l5 5.5-5 5.5h11"/></svg>STEP 4</div>
+        <h4>Aggregation</h4>
+        <p><b>71 + 1,001 = 1,072</b> site connections · <b>739</b> protein pairs · <b>419</b> uniquely mapped human proteins.</p>
+      </div>
+    </div>
+    <div class="csn7">
+      <div class="card rv">
+        <div class="card-t">The CSN7 ambiguity · kept honest</div>
+        <p style="font-size:14px;color:var(--muted)">Of the 81 PXD014673 source records, <b style="color:var(--text)">10 carry an unresolved <span class="mono">COPS7A|COPS7B</span> label</b>. They stay in the source table — but they are <b style="color:var(--text)">not drawn as confirmed network edges</b>.</p>
+        <div class="csn7-bar"><div class="csn7-ok">71 mapped</div><div class="csn7-amb">10</div></div>
+        <p class="note mono">81 SOURCE RECORDS = 71 CONFIRMED + 10 AMBIGUOUS · PXD037443: 1,001 / 1,001 MAPPED</p>
+      </div>
+      <div class="honesty rv" style="--d:.08s;margin-top:0">
+        <div class="ic"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 2 15.5 14.5H2.5z"/><path d="M9 7v3.4M9 12.6v.2"/></svg></div>
+        <div>
+          <h4>A reference layer, clearly labeled</h4>
+          <p>This is <b>literature-derived human cross-link reference data</b>. It is not a direct measurement of the OCIAML3 experiment. The atlas overlays it beside the DIA measurements so physical context is available — without ever being confused with the experiment's own numbers.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= OPEN ================= -->
+<section class="open" id="open">
+  <div class="wrap">
+    <h2 class="rv">The atlas is <em>open.</em></h2>
+    <p class="sub rv" style="--d:.08s">One cell line. <b>7,021 proteins.</b> <b>1,072 cross-linked site connections.</b> Every number on this page comes from the data — and every claim keeps its evidence type labeled.</p>
+    <div class="open-ctas rv" style="--d:.16s">
+      <a class="btn" href="http://127.0.0.1:4173/" target="_blank" rel="noopener noreferrer" style="font-size:16px;padding:16px 30px">Open Couplr Atlas <span class="ar">↗</span></a>
+      <a class="btn btn-ghost" href="https://depmap.org/portal/gene/GPS1?tab=overview" target="_blank" rel="noopener noreferrer">DepMap · GPS1 <span class="ar">↗</span></a>
+      <a class="btn btn-ghost" href="https://thebiogrid.org/109131/summary/homo-sapiens/gps1.html" target="_blank" rel="noopener noreferrer">BioGRID · GPS1 <span class="ar">↗</span></a>
+    </div>
+    <div class="open-stats rv" style="--d:.22s">
+      <div class="os"><div class="n">7,021</div><div class="l">Proteins</div></div>
+      <div class="os"><div class="n">267</div><div class="l">Pathways</div></div>
+      <div class="os"><div class="n">419</div><div class="l">Network proteins</div></div>
+      <div class="os"><div class="n">739</div><div class="l">Cross-linked pairs</div></div>
+      <div class="os"><div class="n">1,072</div><div class="l">Site connections</div></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h5>Provenance</h5>
+        <p class="mono-line">CELL · OCIAML3<br>ASSAY · DIA PROTEOMICS<br>FC METRIC · RATIO/EQUAL NORMALIZED (MIN-IMPUTED WORKBOOK)<br>DATA GENERATED · 2026-12-03<br>CAPTURES VERIFIED · 2026-12-05</p>
+      </div>
+      <div>
+        <h5>Navigate</h5>
+        <a href="#atlas">01 · The Atlas</a><a href="#gps1">02 · GPS1</a><a href="#signalosome">03 · Signalosome</a>
+        <a href="#crosslinks">04 · Cross-links</a><a href="#evidence">05 · Evidence</a>
+      </div>
+      <div>
+        <h5>Resources</h5>
+        <a href="#depmap">06 · DepMap</a><a href="#biogrid">07 · BioGRID</a><a href="#sources">08 · Sources</a>
+        <a href="https://doi.org/10.1073/pnas.1915542117" target="_blank" rel="noopener noreferrer">Gutierrez et al., PNAS 2020 ↗</a>
+        <a href="https://doi.org/10.1021/acs.analchem.2c04986" target="_blank" rel="noopener noreferrer">Jiao et al., Anal. Chem. 2023 ↗</a>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>COUPLR ATLAS · LAUNCH PRESENTATION · DECEMBER 2026</span>
+      <span>PRESENT WITH <kbd>←</kbd> <kbd>→</kbd> BETWEEN SECTIONS</span>
+    </div>
+  </div>
+</footer>
+
+<div class="tip" id="tip" role="status"></div>
+
+<script src="assets/atlas-data.js"></script>
+<script>
+'use strict';
+const D = window.ATLAS_DATA;
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const fmt = n => n.toLocaleString('en-US');
+const HUES = { GPS1:'#F5B840', COPS2:'#3BE8CD', COPS3:'#8F7BFF', COPS4:'#FF5C9E', COPS5:'#4DA3FF', COPS6:'#7DE38B' };
+
+/* ---------- shared ticker ---------- */
+const tickers = new Set();
+let rafId = null, lastT = 0;
+function loop(t){
+  rafId = requestAnimationFrame(loop);
+  const dt = Math.min(0.05, (t - lastT) / 1000 || 0.016); lastT = t;
+  for (const fn of tickers) fn(t / 1000, dt);
+}
+function startLoop(){ if (rafId == null){ lastT = performance.now(); rafId = requestAnimationFrame(loop); } }
+function stopLoop(){ if (rafId != null){ cancelAnimationFrame(rafId); rafId = null; } }
+document.addEventListener('visibilitychange', () => document.hidden ? stopLoop() : startLoop());
+startLoop();
+
+/* ---------- tooltip ---------- */
+const tip = $('#tip');
+function showTip(html, x, y){
+  tip.innerHTML = html; tip.classList.add('on');
+  const r = tip.getBoundingClientRect();
+  let lx = x + 16, ly = y + 14;
+  if (lx + r.width > innerWidth - 10) lx = x - r.width - 14;
+  if (ly + r.height > innerHeight - 10) ly = y - r.height - 12;
+  tip.style.left = lx + 'px'; tip.style.top = ly + 'px';
+}
+function hideTip(){ tip.classList.remove('on'); }
+
+/* ---------- reveal + counters ---------- */
+const counted = new WeakSet();
+function runCounter(el){
+  if (counted.has(el)) return; counted.add(el);
+  const target = parseFloat(el.dataset.count), dec = +(el.dataset.dec || 0);
+  if (RM){ el.textContent = dec ? target.toFixed(dec) : fmt(target); return; }
+  const t0 = performance.now(), dur = 1300;
+  (function step(t){
+    const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(2, -10 * p);
+    const v = target * (p === 1 ? 1 : e);
+    el.textContent = dec ? v.toFixed(dec) : fmt(Math.round(v));
+    if (p < 1) requestAnimationFrame(step);
+  })(t0);
+}
+const io = new IntersectionObserver(es => {
+  for (const e of es) if (e.isIntersecting){
+    e.target.classList.add('in');
+    e.target.querySelectorAll('[data-count]').forEach(runCounter);
+    if (e.target.dataset.count) runCounter(e.target);
+    if (e.target.id === 'atlas' || e.target.querySelector?.('#histCanvas')) drawHist(true);
+    io.unobserve(e.target);
+  }
+}, { threshold: 0.18 });
+$$('.rv').forEach(el => io.observe(el));
+
+/* direction + fc bars trigger */
+const barIO = new IntersectionObserver(es => {
+  for (const e of es) if (e.isIntersecting){
+    $('#dirHi').style.width = (5359 / 7021 * 100) + '%';
+    $('#dirLo').style.width = (1662 / 7021 * 100) + '%';
+    $('#fcCalm').style.width = '11.5%';
+    $('#fcHot').style.width = '87.7%';
+    $$('.evi-fill').forEach(f => f.style.width = f.dataset.w);
+    barIO.unobserve(e.target);
+  }
+}, { threshold: 0.3 });
+['#dirHi', '#fcCalm', '#eviBars'].forEach(s => { const el = $(s); if (el) barIO.observe(el); });
+
+/* ---------- nav / scrollspy / progress ---------- */
+const sections = ['top','atlas','gps1','signalosome','crosslinks','evidence','depmap','biogrid','sources','open'];
+const navA = $$('#navLinks a'), railA = $$('#rail a'), menuA = $$('#mobileMenu a[href^="#"]');
+function setActive(id){
+  navA.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + id));
+  railA.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + id));
+  menuA.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + id));
+}
+const spy = new IntersectionObserver(es => {
+  for (const e of es) if (e.isIntersecting) setActive(e.target.id);
+}, { rootMargin: '-42% 0px -52% 0px' });
+sections.forEach(id => { const el = document.getElementById(id); if (el) spy.observe(el); });
+addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const p = h.scrollTop / (h.scrollHeight - h.clientHeight);
+  $('#navProgress').style.width = (p * 100) + '%';
+}, { passive: true });
+
+const menuBtn = $('#menuBtn'), mobileMenu = $('#mobileMenu');
+function closeMenu(){ mobileMenu.classList.remove('open'); menuBtn.setAttribute('aria-expanded','false'); document.body.style.overflow=''; }
+menuBtn.addEventListener('click', () => {
+  const open = mobileMenu.classList.toggle('open');
+  menuBtn.setAttribute('aria-expanded', open);
+  document.body.style.overflow = open ? 'hidden' : '';
+});
+mobileMenu.addEventListener('click', e => { if (e.target.closest('a')) closeMenu(); });
+
+/* keyboard section navigation */
+addEventListener('keydown', e => {
+  if (e.target.matches('input,textarea,select') || mobileMenu.classList.contains('open')) return;
+  if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+  const y = scrollY + innerHeight * 0.35;
+  let idx = 0;
+  sections.forEach((id, i) => { const el = document.getElementById(id); if (el && el.offsetTop <= y) idx = i; });
+  const next = sections[Math.max(0, Math.min(sections.length - 1, idx + (e.key === 'ArrowRight' ? 1 : -1)))];
+  document.getElementById(next).scrollIntoView({ behavior: RM ? 'auto' : 'smooth' });
+});
+
+/* ---------- hero canvas ---------- */
+(function(){
+  const cv = $('#heroCanvas'), ctx = cv.getContext('2d');
+  let W = 0, H = 0, dpr = 1, visible = true, hover = -1;
+  let px = 0, py = 0, tx = 0, ty = 0;
+  const genes = D.cop9.genes, edges = D.cop9.edges;
+  const pulses = edges.map((e, i) => ({ e, t: Math.random(), sp: 0.10 + (i % 5) * 0.02 }));
+  const dust = Array.from({ length: 42 }, () => ({ x: Math.random(), y: Math.random(), r: 0.6 + Math.random() * 1.5, s: 0.008 + Math.random() * 0.02, o: 0.12 + Math.random() * 0.3 }));
+  const spectrum = Array.from({ length: 96 }, (_, i) => ({ h: Math.pow(Math.random(), 2.4), hue: i % 7 === 0 ? '#F5B840' : (i % 5 === 0 ? '#FF5C9E' : '#3BE8CD') }));
+  function resize(){
+    const r = cv.getBoundingClientRect();
+    dpr = Math.min(2, devicePixelRatio || 1);
+    W = r.width; H = r.height;
+    cv.width = W * dpr; cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  new ResizeObserver(resize).observe(cv); resize();
+  function nodePos(i, t){
+    const cx = W / 2 + px, cy = H / 2 - 10 + py;
+    const R = Math.min(W, H) * 0.32;
+    const ang = -Math.PI / 2 + i * Math.PI / 3 + (RM ? 0 : Math.sin(t * 0.18) * 0.035);
+    return { x: cx + R * Math.cos(ang), y: cy + R * Math.sin(ang) };
+  }
+  function draw(t, dt){
+    if (!visible) return;
+    px += (tx - px) * 0.06; py += (ty - py) * 0.06;
+    ctx.clearRect(0, 0, W, H);
+    // spectrum baseline
+    const baseY = H - 14, sw = W / spectrum.length;
+    for (let i = 0; i < spectrum.length; i++){
+      const s = spectrum[i];
+      const shimmer = RM ? 1 : 0.75 + 0.25 * Math.sin(t * 1.3 + i * 0.7);
+      const h = 4 + s.h * 52 * shimmer;
+      ctx.strokeStyle = s.hue; ctx.globalAlpha = 0.10 + s.h * 0.16;
+      ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(i * sw + sw / 2, baseY); ctx.lineTo(i * sw + sw / 2, baseY - h); ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+    // dust
+    for (const p of dust){
+      if (!RM){ p.y -= p.s * dt * 6; if (p.y < -0.02) p.y = 1.02; }
+      ctx.fillStyle = '#9AA8BF'; ctx.globalAlpha = p.o * 0.5;
+      ctx.beginPath(); ctx.arc(p.x * W, p.y * H, p.r, 0, 7); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    const pos = genes.map((_, i) => nodePos(i, t));
+    // edges
+    for (let k = 0; k < edges.length; k++){
+      const e = edges[k], ia = genes.indexOf(e.a), ib = genes.indexOf(e.b);
+      const A = pos[ia], B = pos[ib];
+      const hot = hover === ia || hover === ib;
+      const grad = ctx.createLinearGradient(A.x, A.y, B.x, B.y);
+      grad.addColorStop(0, HUES[e.a]); grad.addColorStop(1, HUES[e.b]);
+      ctx.strokeStyle = grad;
+      ctx.globalAlpha = hover < 0 ? 0.4 : (hot ? 0.95 : 0.1);
+      ctx.lineWidth = 0.8 + e.count * 0.3;
+      ctx.beginPath(); ctx.moveTo(A.x, A.y); ctx.lineTo(B.x, B.y); ctx.stroke();
+    }
+    // missing edge
+    {
+      const ia = genes.indexOf('COPS3'), ib = genes.indexOf('COPS4');
+      ctx.strokeStyle = '#7A8AA3'; ctx.globalAlpha = hover < 0 ? 0.22 : 0.08;
+      ctx.setLineDash([4, 6]); ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(pos[ia].x, pos[ia].y); ctx.lineTo(pos[ib].x, pos[ib].y); ctx.stroke();
+      ctx.setLineDash([]);
+    }
+    ctx.globalAlpha = 1;
+    // pulses
+    if (!RM) for (const p of pulses){
+      p.t += p.sp * dt; if (p.t > 1) p.t -= 1;
+      const ia = genes.indexOf(p.e.a), ib = genes.indexOf(p.e.b);
+      const A = pos[ia], B = pos[ib];
+      const x = A.x + (B.x - A.x) * p.t, y = A.y + (B.y - A.y) * p.t;
+      const hot = hover === ia || hover === ib;
+      ctx.fillStyle = '#FFF6E0'; ctx.globalAlpha = hover < 0 ? 0.8 : (hot ? 1 : 0.12);
+      ctx.beginPath(); ctx.arc(x, y, hot ? 2.6 : 1.9, 0, 7); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    // nodes
+    genes.forEach((g, i) => {
+      const p = pos[i], hot = hover === i;
+      const r = (hot ? 13 : 9.5) + Math.min(W, H) * 0.006;
+      const glow = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r * 3.6);
+      glow.addColorStop(0, HUES[g] + (hot ? '66' : '38')); glow.addColorStop(1, 'transparent');
+      ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(p.x, p.y, r * 3.6, 0, 7); ctx.fill();
+      ctx.fillStyle = '#0D1424'; ctx.strokeStyle = HUES[g]; ctx.lineWidth = hot ? 2.4 : 1.6;
+      ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, 7); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = HUES[g]; ctx.globalAlpha = hot ? 1 : 0.85;
+      ctx.beginPath(); ctx.arc(p.x, p.y, r * 0.42, 0, 7); ctx.fill();
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = hot ? '#FFFFFF' : '#C6D2E4';
+      ctx.font = `600 ${hot ? 12.5 : 11}px "IBM Plex Mono"`;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(g, p.x, p.y + r + 15);
+      if (hot){
+        ctx.fillStyle = '#9AA8BF'; ctx.font = '500 10px "IBM Plex Mono"';
+        ctx.fillText(D.cop9.accessions[g], p.x, p.y + r + 29);
+      }
+    });
+  }
+  tickers.add(draw);
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { threshold: 0.02 }).observe(cv);
+  cv.addEventListener('pointermove', e => {
+    const r = cv.getBoundingClientRect();
+    const mx = e.clientX - r.left, my = e.clientY - r.top;
+    tx = (mx / r.width - 0.5) * 14; ty = (my / r.height - 0.5) * 10;
+    const t = performance.now() / 1000;
+    let h = -1;
+    genes.forEach((g, i) => { const p = nodePos(i, t); if (Math.hypot(mx - p.x, my - p.y) < 24) h = i; });
+    hover = h;
+    cv.style.cursor = h >= 0 ? 'pointer' : 'default';
+    if (h >= 0){
+      const g = genes[h];
+      const tot = D.cop9.edges.filter(e => e.a === g || e.b === g).reduce((s, e) => s + e.count, 0);
+      showTip(`<span class="t1">${g}</span> · ${D.cop9.accessions[g]}<br><span class="t2">${tot} internal site connections</span>`, e.clientX, e.clientY);
+    } else hideTip();
+  });
+  cv.addEventListener('pointerleave', () => { hover = -1; tx = ty = 0; hideTip(); });
+})();
+
+/* ---------- histogram ---------- */
+let histAnimated = false;
+function drawHist(animate){
+  const cv = $('#histCanvas'); if (!cv) return;
+  const ctx = cv.getContext('2d');
+  const r = cv.parentElement.getBoundingClientRect();
+  const dpr = Math.min(2, devicePixelRatio || 1);
+  const W = r.width, H = Math.max(300, r.height);
+  cv.width = W * dpr; cv.height = H * dpr;
+  cv.style.height = H + 'px';
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const { bin, min, bins } = D.histogram;
+  const max = Math.max(...bins);
+  const padL = 40, padR = 14, padT = 26, padB = 48;
+  const iw = W - padL - padR, ih = H - padT - padB;
+  const bw = iw / bins.length;
+  const t0 = performance.now();
+  function render(prog){
+    ctx.clearRect(0, 0, W, H);
+    ctx.font = '500 10px "IBM Plex Mono"'; ctx.fillStyle = '#7A8AA3'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+    for (let g = 0; g <= 4; g++){
+      const v = max * g / 4, y = padT + ih - (v / max) * ih;
+      ctx.fillText(fmt(Math.round(v)), padL - 8, y);
+      ctx.strokeStyle = 'rgba(148,170,205,.08)'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
+    }
+    bins.forEach((c, i) => {
+      const center = min + (i + 0.5) * bin;
+      const h = (c / max) * ih * prog;
+      const x = padL + i * bw, y = padT + ih - h;
+      const col = center < 0 ? '#3BE8CD' : '#FF5C9E';
+      const grad = ctx.createLinearGradient(0, y, 0, padT + ih);
+      grad.addColorStop(0, col); grad.addColorStop(1, col + '33');
+      ctx.fillStyle = grad;
+      ctx.fillRect(x + 1, y, Math.max(1, bw - 2), h);
+    });
+    // zero axis + GPS1 marker
+    const zx = padL + ((0 - min) / (bin * bins.length)) * iw;
+    ctx.strokeStyle = 'rgba(234,240,250,.4)'; ctx.setLineDash([3, 4]);
+    ctx.beginPath(); ctx.moveTo(zx, padT - 6); ctx.lineTo(zx, padT + ih); ctx.stroke(); ctx.setLineDash([]);
+    const gx = padL + ((D.gps1.log2 - min) / (bin * bins.length)) * iw;
+    ctx.strokeStyle = '#F5B840'; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(gx, padT - 10); ctx.lineTo(gx, padT + ih); ctx.stroke();
+    ctx.fillStyle = '#F5B840'; ctx.textAlign = 'left'; ctx.font = '600 10px "IBM Plex Mono"';
+    ctx.fillText('GPS1 · 0.92', gx + 6, padT - 12);
+    ctx.fillStyle = '#7A8AA3'; ctx.textAlign = 'center'; ctx.font = '500 10px "IBM Plex Mono"';
+    for (let v = -12; v <= 12; v += 4){
+      const x = padL + ((v - min) / (bin * bins.length)) * iw;
+      ctx.fillText((v > 0 ? '+' : '') + v, x, padT + ih + 16);
+    }
+    ctx.fillText('log2 RATIO/EQUAL FC', padL + iw / 2, padT + ih + 34);
+  }
+  if (animate && !RM && !histAnimated){
+    histAnimated = true;
+    (function step(t){
+      const p = Math.min(1, (t - t0) / 1000);
+      render(1 - Math.pow(1 - p, 3));
+      if (p < 1) requestAnimationFrame(step);
+    })(t0);
+  } else render(1);
+  cv.onpointermove = e => {
+    const rect = cv.getBoundingClientRect();
+    const mx = e.clientX - rect.left;
+    const i = Math.floor((mx - padL) / bw);
+    if (i < 0 || i >= bins.length){ hideTip(); return; }
+    const a = min + i * bin, b = a + bin;
+    showTip(`<span class="t1">${fmt(bins[i])} proteins</span><br><span class="t2">log2 FC ${a.toFixed(1)} to ${b.toFixed(1)} · FC ${Math.pow(2, a).toFixed(2)}–${Math.pow(2, b).toFixed(2)}</span>`, e.clientX, e.clientY);
+  };
+  cv.onpointerleave = hideTip;
+}
+let histResizeT;
+new ResizeObserver(() => { clearTimeout(histResizeT); histResizeT = setTimeout(() => drawHist(false), 120); }).observe($('#histCanvas').parentElement);
+
+/* ---------- signalosome ---------- */
+(function(){
+  const svg = $('#sigSvg'), stage = $('#sigStage'), readout = $('#readout');
+  const NS = 'http://www.w3.org/2000/svg';
+  const genes = D.cop9.genes;
+  let mode = 'complex', labels = true, pulsesOn = !RM, minConn = 1, selected = null, hoverEl = null;
+  const CX = 380, CY = 302, R = 208;
+  const order = ['GPS1','COPS2','COPS3','COPS4','COPS6','COPS5'];
+  const cPos = {};
+  order.forEach((g, i) => {
+    const a = -Math.PI / 2 + i * Math.PI / 3;
+    cPos[g] = { x: CX + R * Math.cos(a), y: CY + R * Math.sin(a) };
+  });
+  function el(name, attrs, parent){
+    const n = document.createElementNS(NS, name);
+    for (const k in attrs) n.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+  const defs = el('defs', {}, svg);
+  D.cop9.edges.forEach((e, i) => {
+    const g = el('linearGradient', { id: 'eg' + i, gradientUnits: 'userSpaceOnUse',
+      x1: cPos[e.a].x, y1: cPos[e.a].y, x2: cPos[e.b].x, y2: cPos[e.b].y }, defs);
+    el('stop', { offset: '0%', 'stop-color': HUES[e.a] }, g);
+    el('stop', { offset: '100%', 'stop-color': HUES[e.b] }, g);
+  });
+  const gComplex = el('g', { class: 'sig-layer' }, svg);
+  const gAtlas = el('g', { class: 'sig-layer', opacity: 0 }, svg);
+  const pulseDots = [];
+  // ----- complex layer -----
+  const edgeEls = [];
+  D.cop9.edges.forEach((e, i) => {
+    const A = cPos[e.a], B = cPos[e.b];
+    const line = el('line', { x1: A.x, y1: A.y, x2: B.x, y2: B.y, stroke: `url(#eg${i})`,
+      'stroke-width': 1.1 + e.count * 0.42, 'stroke-linecap': 'round', opacity: 0.5 }, gComplex);
+    line.dataset.a = e.a; line.dataset.b = e.b; line.dataset.count = e.count;
+    const mx = (A.x + B.x) / 2, my = (A.y + B.y) / 2;
+    const badge = el('g', { class: 'edge-badge' }, gComplex);
+    el('rect', { x: mx - 13, y: my - 9, width: 26, height: 18, rx: 6, fill: '#0A101C', stroke: 'rgba(148,170,205,.3)', 'stroke-width': .8 }, badge);
+    const txt = el('text', { x: mx, y: my + 3.5, 'text-anchor': 'middle', 'font-size': 10, 'font-weight': 600, fill: '#EAF0FA', 'font-family': 'IBM Plex Mono' }, badge);
+    txt.textContent = e.count;
+    edgeEls.push({ e, line, badge, mx, my });
+    const dot = el('circle', { r: 2.6, fill: '#FFF6E0', opacity: 0.9 }, gComplex);
+    pulseDots.push({ dot, A, B, t: Math.random(), sp: 0.12 + (i % 4) * 0.025, e });
+    const hit = el('line', { x1: A.x, y1: A.y, x2: B.x, y2: B.y, stroke: 'transparent', 'stroke-width': 18, cursor: 'pointer' }, gComplex);
+    hit.addEventListener('pointerenter', ev => { hoverEl = { type: 'edge', e }; refreshComplex(); roEdge(e); });
+    hit.addEventListener('pointermove', ev => showTip(`<span class="t1">${e.a} — ${e.b}</span><br><span class="t2">${e.count} site connection${e.count > 1 ? 's' : ''}</span>`, ev.clientX, ev.clientY));
+    hit.addEventListener('pointerleave', () => { hoverEl = null; refreshComplex(); roDefault(); hideTip(); });
+  });
+  // missing edge
+  {
+    const A = cPos['COPS3'], B = cPos['COPS4'];
+    el('line', { x1: A.x, y1: A.y, x2: B.x, y2: B.y, stroke: '#7A8AA3', 'stroke-width': 1.2, 'stroke-dasharray': '5 6', opacity: 0.5 }, gComplex);
+    const mx = (A.x + B.x) / 2, my = (A.y + B.y) / 2;
+    const b = el('g', {}, gComplex);
+    el('rect', { x: mx - 13, y: my - 9, width: 26, height: 18, rx: 6, fill: '#0A101C', stroke: 'rgba(122,138,163,.5)', 'stroke-width': .8, 'stroke-dasharray': '3 3' }, b);
+    const t = el('text', { x: mx, y: my + 3.5, 'text-anchor': 'middle', 'font-size': 10, fill: '#7A8AA3', 'font-family': 'IBM Plex Mono' }, b);
+    t.textContent = '0';
+    const hit = el('line', { x1: A.x, y1: A.y, x2: B.x, y2: B.y, stroke: 'transparent', 'stroke-width': 18, cursor: 'pointer' }, gComplex);
+    hit.addEventListener('pointermove', ev => showTip('<span class="t1">COPS3 — COPS4</span><br><span class="t2">No cross-link observed — the only unconnected pair</span>', ev.clientX, ev.clientY));
+    hit.addEventListener('pointerleave', hideTip);
+  }
+  const nodeEls = [];
+  genes.forEach(g => {
+    const p = cPos[g];
+    const grp = el('g', { cursor: 'pointer' }, gComplex);
+    const glow = el('circle', { cx: p.x, cy: p.y, r: 46, fill: HUES[g], opacity: 0.1 }, grp);
+    const c = el('circle', { cx: p.x, cy: p.y, r: 33, fill: '#0D1424', stroke: HUES[g], 'stroke-width': 2 }, grp);
+    const t = el('text', { x: p.x, y: p.y + 1, 'text-anchor': 'middle', 'dominant-baseline': 'middle',
+      'font-size': 14.5, 'font-weight': 600, fill: '#EAF0FA', 'font-family': 'IBM Plex Mono', 'pointer-events': 'none' }, grp);
+    t.textContent = g;
+    const acc = el('text', { x: p.x, y: p.y + 50, 'text-anchor': 'middle', 'font-size': 10, fill: '#7A8AA3', 'font-family': 'IBM Plex Mono', 'pointer-events': 'none', class: 'acc-lab' }, grp);
+    acc.textContent = D.cop9.accessions[g];
+    nodeEls.push({ g, grp, c, glow, t, acc });
+    grp.addEventListener('pointerenter', () => { hoverEl = { type: 'node', g }; refreshComplex(); roNode(g); });
+    grp.addEventListener('pointerleave', () => { hoverEl = null; refreshComplex(); selected ? roNode(selected) : roDefault(); hideTip(); });
+    grp.addEventListener('pointermove', ev => {
+      const tot = D.cop9.edges.filter(e => e.a === g || e.b === g).reduce((s, e) => s + e.count, 0);
+      showTip(`<span class="t1">${g}</span> · ${D.cop9.accessions[g]}<br><span class="t2">${tot} internal site connections · click to pin</span>`, ev.clientX, ev.clientY);
+    });
+    grp.addEventListener('click', () => { selected = selected === g ? null : g; refreshComplex(); selected ? roNode(selected) : roDefault(); });
+  });
+  function refreshComplex(){
+    const focus = hoverEl?.type === 'node' ? hoverEl.g : (hoverEl?.type === 'edge' ? null : selected);
+    const fe = hoverEl?.type === 'edge' ? hoverEl.e : null;
+    edgeEls.forEach(({ e, line, badge }) => {
+      const pass = e.count >= minConn;
+      let op = 0.5;
+      if (fe) op = (e === fe) ? 1 : 0.08;
+      else if (focus) op = (e.a === focus || e.b === focus) ? 0.95 : 0.08;
+      if (!pass) op = Math.min(op, 0.06);
+      line.setAttribute('opacity', op);
+      badge.setAttribute('opacity', labels && pass ? (op < 0.1 ? 0.15 : 1) : 0);
+    });
+    nodeEls.forEach(n => {
+      const isFocus = focus === n.g || (fe && (fe.a === n.g || fe.b === n.g));
+      const dim = (focus || fe) && !isFocus;
+      n.c.setAttribute('r', isFocus ? 37 : 33);
+      n.c.setAttribute('stroke-width', isFocus ? 3 : 2);
+      n.glow.setAttribute('opacity', isFocus ? 0.22 : (dim ? 0.04 : 0.1));
+      n.grp.setAttribute('opacity', dim ? 0.35 : 1);
+      n.acc.setAttribute('opacity', labels ? 1 : 0);
+    });
+    pulseDots.forEach(p => {
+      const pass = p.e.count >= minConn;
+      p.dot.setAttribute('opacity', pulsesOn && pass ? 0.9 : 0);
+    });
+  }
+  // ----- atlas layer -----
+  const atlasNodes = D.network.nodes, atlasEdges = D.network.edges;
+  const aEdgeEls = [];
+  atlasEdges.forEach(([a, b, c]) => {
+    const A = atlasNodes[a], B = atlasNodes[b];
+    const isC = A.c && B.c;
+    const line = el('line', { x1: A.x, y1: A.y, x2: B.x, y2: B.y,
+      stroke: isC ? '#F5B840' : 'rgba(122,150,200,.6)', 'stroke-width': isC ? 1 + c * 0.3 : 0.7,
+      opacity: isC ? 0.8 : 0.2 }, gAtlas);
+    aEdgeEls.push({ line, c, isC });
+  });
+  // COP9 halo
+  const hc = { x: 800, y: 350 };
+  el('circle', { cx: hc.x, cy: hc.y, r: 150, fill: 'rgba(245,184,64,.045)', stroke: 'rgba(245,184,64,.5)', 'stroke-width': 1, 'stroke-dasharray': '4 6' }, gAtlas);
+  const haloT = el('text', { x: hc.x, y: hc.y + 178, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 600, fill: '#F5B840', 'font-family': 'IBM Plex Mono', class: 'halo-lab' }, gAtlas);
+  haloT.textContent = 'COP9 · 0 EXTERNAL EDGES';
+  const aNodeEls = [];
+  const HUB_OFF = { RPL9: [18, -16, 'start'], GAPDH: [0, 28, 'middle'], RPL23: [-16, -2, 'end'], RPL3: [18, 14, 'start'], RPS16: [-8, -26, 'middle'] };
+  atlasNodes.forEach((n, i) => {
+    const isC = !!n.c;
+    const r = isC ? 13 : 1.6 + Math.sqrt(n.d) * 0.7;
+    const grp = el('g', { cursor: 'pointer' }, gAtlas);
+    const c = el('circle', { cx: n.x, cy: n.y, r, fill: isC ? '#0D1424' : '#5E7BA6',
+      stroke: isC ? HUES[n.g] : 'none', 'stroke-width': isC ? 2 : 0, opacity: isC ? 1 : 0.75 }, grp);
+    if (isC){
+      const t = el('text', { x: n.x, y: n.y + 1, 'text-anchor': 'middle', 'dominant-baseline': 'middle', 'font-size': 9.5, 'font-weight': 600, fill: '#EAF0FA', 'font-family': 'IBM Plex Mono', 'pointer-events': 'none' }, grp);
+      t.textContent = n.g.replace('COPS', 'C');
+    }
+    const off = HUB_OFF[n.g];
+    let lab = null;
+    if (off){
+      el('line', { x1: n.x, y1: n.y, x2: n.x + off[0] * 0.8, y2: n.y + off[1] * 0.8, stroke: 'rgba(154,168,191,.4)', 'stroke-width': .7, class: 'hub-lab' }, grp);
+      lab = el('text', { x: n.x + off[0], y: n.y + off[1], 'text-anchor': off[2], 'font-size': 11.5, 'font-weight': 600, fill: '#9AA8BF', 'font-family': 'IBM Plex Mono', 'pointer-events': 'none', class: 'hub-lab' }, grp);
+      lab.textContent = `${n.g} · ${n.d}`;
+    }
+    aNodeEls.push({ n, c, grp, lab });
+    grp.addEventListener('pointermove', ev => {
+      c.setAttribute('fill', isC ? '#16203A' : '#F5B840'); c.setAttribute('opacity', 1);
+      showTip(`<span class="t1">${n.g}</span> · ${n.a}<br><span class="t2">${n.d} partners · ${D.network.edges.reduce((s, e) => s + ((e[0] === i || e[1] === i) ? e[2] : 0), 0)} site connections</span>`, ev.clientX, ev.clientY);
+      roAtlasNode(n, i);
+    });
+    grp.addEventListener('pointerleave', () => {
+      c.setAttribute('fill', isC ? '#0D1424' : '#5E7BA6'); c.setAttribute('opacity', isC ? 1 : 0.75);
+      hideTip(); roAtlasDefault();
+    });
+  });
+  function refreshAtlas(){
+    aEdgeEls.forEach(({ line, c, isC }) => {
+      const pass = c >= minConn;
+      line.setAttribute('opacity', pass ? (isC ? 0.85 : 0.2) : 0.02);
+    });
+    gAtlas.querySelectorAll('.hub-lab').forEach(l => l.setAttribute('opacity', labels ? 1 : 0));
+    haloT.setAttribute('opacity', labels ? 1 : 0);
+  }
+  // ----- readout -----
+  function roDefault(){
+    readout.innerHTML = `
+      <div class="card-t">Complex readout</div>
+      <div class="ro-gene">COP9 signalosome</div>
+      <div class="ro-acc">6 SUBUNITS · CLOSED COMPLEX</div>
+      <div class="ro-big">72</div><div class="ro-big-l">Internal site connections</div>
+      <div class="ro-rows">
+        <div class="ro-row"><span class="g">Pairs cross-linked</span><span class="c">14 / 15</span></div>
+        <div class="ro-row"><span class="g">External links</span><span class="c">0</span></div>
+        <div class="ro-row"><span class="g">Unobserved pair</span><span class="c">COPS3–COPS4</span></div>
+      </div>
+      <p class="ro-hint">Hover or tap a subunit or a bond to inspect it. Click a subunit to pin it. Switch to Full atlas to see the complex in the whole network.</p>`;
+  }
+  function roNode(g){
+    const mine = D.cop9.edges.filter(e => e.a === g || e.b === g).sort((a, b) => b.count - a.count);
+    const tot = mine.reduce((s, e) => s + e.count, 0);
+    readout.innerHTML = `
+      <div class="card-t">Subunit</div>
+      <div class="ro-gene" style="color:${HUES[g]}">${g}</div>
+      <div class="ro-acc">${D.cop9.accessions[g]}${g === 'GPS1' ? ' · CSN1 / COPS1' : ''}</div>
+      <div class="ro-big">${tot}</div><div class="ro-big-l">Internal site connections</div>
+      <div class="ro-rows">${mine.map(e => `<div class="ro-row"><span class="g">${e.a === g ? e.b : e.a}</span><span class="c">${e.count}</span></div>`).join('')}</div>
+      <p class="ro-hint">${g === 'GPS1' ? 'The launch protagonist: pooled FC 0.92, individual max FC 70.39.' : 'Cross-link partner of GPS1 within the closed complex.'}</p>`;
+  }
+  function roEdge(e){
+    const chips = Object.entries(e.studies).map(([s, c]) =>
+      `<span class="study-chip ${s === 'PXD014673' ? 'bmso' : 'dbraso'}">${s} · ${s === 'PXD014673' ? 'BMSO' : 'DBrASO'} × ${c}</span>`).join('');
+    readout.innerHTML = `
+      <div class="card-t">Cross-linked pair</div>
+      <div class="ro-gene">${e.a}<span style="color:var(--faint)"> — </span>${e.b}</div>
+      <div class="ro-acc">${D.cop9.accessions[e.a]} · ${D.cop9.accessions[e.b]}</div>
+      <div class="ro-big">${e.count}</div><div class="ro-big-l">Site connections</div>
+      <div class="ro-studies">${chips}</div>
+      <p class="ro-hint">Each connection is one distinct cysteine–cysteine pair observed by cross-linking mass spectrometry.</p>`;
+  }
+  function roAtlasDefault(){
+    readout.innerHTML = `
+      <div class="card-t">Full cross-link network</div>
+      <div class="ro-gene">419 proteins</div>
+      <div class="ro-acc">739 PAIRS · 1,072 SITE CONNECTIONS</div>
+      <div class="ro-rows">${D.hubs.map(h => `<div class="ro-row"><span class="g">${h.gene}</span><span class="c">${h.partners} partners</span></div>`).join('')}</div>
+      <p class="ro-hint">Network hubs by unique partner count. The COP9 signalosome sits at right — connected to nothing outside itself. Hover any node.</p>`;
+  }
+  function roAtlasNode(n, i){
+    const sites = D.network.edges.reduce((s, e) => s + ((e[0] === i || e[1] === i) ? e[2] : 0), 0);
+    readout.innerHTML = `
+      <div class="card-t">Network protein</div>
+      <div class="ro-gene" style="color:${n.c ? HUES[n.g] : 'var(--text)'}">${n.g}</div>
+      <div class="ro-acc">${n.a}</div>
+      <div class="ro-big">${n.d}</div><div class="ro-big-l">Unique partners</div>
+      <div class="ro-rows"><div class="ro-row"><span class="g">Site connections</span><span class="c">${sites}</span></div>
+      <div class="ro-row"><span class="g">In COP9 complex</span><span class="c">${n.c ? 'Yes' : 'No'}</span></div></div>`;
+  }
+  // ----- pulses -----
+  tickers.add((t, dt) => {
+    if (mode !== 'complex' || !pulsesOn || RM) return;
+    for (const p of pulseDots){
+      if (p.e.count < minConn) continue;
+      p.t += p.sp * dt; if (p.t > 1) p.t -= 1;
+      p.dot.setAttribute('cx', p.A.x + (p.B.x - p.A.x) * p.t);
+      p.dot.setAttribute('cy', p.A.y + (p.B.y - p.A.y) * p.t);
+    }
+  });
+  // ----- controls -----
+  function setMode(m){
+    mode = m; selected = null; hoverEl = null; hideTip();
+    $('#modeComplex').classList.toggle('on', m === 'complex');
+    $('#modeAtlas').classList.toggle('on', m === 'atlas');
+    $('#modeComplex').setAttribute('aria-pressed', m === 'complex');
+    $('#modeAtlas').setAttribute('aria-pressed', m === 'atlas');
+    if (m === 'complex'){
+      svg.setAttribute('viewBox', '0 0 760 620');
+      gAtlas.setAttribute('opacity', 0); gComplex.setAttribute('opacity', 1);
+      gAtlas.style.pointerEvents = 'none'; gComplex.style.pointerEvents = 'auto';
+      refreshComplex(); roDefault();
+    } else {
+      svg.setAttribute('viewBox', '0 0 1000 700');
+      gComplex.setAttribute('opacity', 0); gAtlas.setAttribute('opacity', 1);
+      gComplex.style.pointerEvents = 'none'; gAtlas.style.pointerEvents = 'auto';
+      refreshAtlas(); roAtlasDefault();
+    }
+  }
+  $('#modeComplex').addEventListener('click', () => setMode('complex'));
+  $('#modeAtlas').addEventListener('click', () => setMode('atlas'));
+  $('#tglLabels').addEventListener('click', function(){
+    labels = !labels; this.setAttribute('aria-pressed', labels);
+    mode === 'complex' ? refreshComplex() : refreshAtlas();
+  });
+  $('#tglPulses').addEventListener('click', function(){
+    pulsesOn = !pulsesOn; this.setAttribute('aria-pressed', pulsesOn);
+    refreshComplex();
+  });
+  $('#minConn').addEventListener('input', function(){
+    minConn = +this.value; $('#minConnOut').textContent = this.value;
+    mode === 'complex' ? refreshComplex() : refreshAtlas();
+  });
+  $('#sigReset').addEventListener('click', () => {
+    minConn = 1; $('#minConn').value = 1; $('#minConnOut').textContent = '1';
+    labels = true; $('#tglLabels').setAttribute('aria-pressed', 'true');
+    pulsesOn = !RM; $('#tglPulses').setAttribute('aria-pressed', pulsesOn);
+    setMode('complex');
+  });
+  if (RM) $('#tglPulses').setAttribute('aria-pressed', 'false');
+  setMode('complex');
+})();
+
+/* ---------- partner explorer ---------- */
+(function(){
+  const list = $('#xlList'), head = $('#xlHead'), sites = $('#xlSites'), body = $('#xlBody');
+  let active = D.partners[0].gene;
+  D.partners.forEach(p => {
+    const b = document.createElement('button');
+    b.className = 'xl-item'; b.setAttribute('role', 'tab');
+    b.innerHTML = `<span><span class="g">${p.gene}</span><span class="a">${p.accession} · ${p.study}</span></span><span class="n">${p.sites.length} links</span>`;
+    b.addEventListener('click', () => { active = p.gene; render(); });
+    b.dataset.gene = p.gene;
+    list.appendChild(b);
+  });
+  function render(){
+    $$('.xl-item').forEach(b => {
+      const on = b.dataset.gene === active;
+      b.classList.toggle('on', on); b.setAttribute('aria-selected', on);
+    });
+    const p = D.partners.find(x => x.gene === active);
+    head.innerHTML = `<span class="t">GPS1 <span>↔</span> ${p.gene}</span>
+      <span class="m">${p.sites.length} SITE CONNECTIONS · ${p.study} · ${p.crosslinker}</span>`;
+    const uniq = [...new Set(p.sites.map(s => s.gps1))].sort((a, b) => parseInt(a.slice(1)) - parseInt(b.slice(1)));
+    sites.innerHTML = `<span class="lab">GPS1 cysteines engaged</span>` + uniq.map(s => `<span class="site-chip">${s}</span>`).join('');
+    body.innerHTML = p.sites.map((s, i) => `<tr>
+      <td class="idx">${String(i + 1).padStart(2, '0')}</td>
+      <td class="sA">${s.gps1}</td><td class="bond">—</td><td class="sB">${s.partner}</td>
+      <td>${p.crosslinker}</td><td>${p.study}</td></tr>`).join('');
+  }
+  render();
+})();
+
+/* ---------- convergence ---------- */
+(function(){
+  const rnai = [
+    { g: 'COPS8', v: 0.51 }, { g: 'COPS4', v: 0.50 }, { g: 'COPS6', v: 0.47 },
+    { g: 'COPS5', v: 0.47 }, { g: 'COPS2', v: 0.46 }
+  ];
+  const left = D.partners.map(p => ({ g: p.gene, v: p.sites.length }));
+  const matches = new Set(left.map(x => x.g).filter(g => rnai.some(r => r.g === g)));
+  const L = $('#convLeft'), R = $('#convRight'), svg = $('#convSvg');
+  left.forEach(x => {
+    const d = document.createElement('div');
+    d.className = 'conv-pill' + (matches.has(x.g) ? ' match' : ' dim');
+    d.dataset.g = x.g;
+    d.innerHTML = `<span class="g">${x.g}</span><span class="v">${x.v} links</span>`;
+    L.appendChild(d);
+  });
+  rnai.forEach(x => {
+    const d = document.createElement('div');
+    d.className = 'conv-pill' + (matches.has(x.g) ? ' match' : ' dim');
+    d.dataset.g = x.g;
+    d.innerHTML = `<span class="g">${x.g}</span><span class="v">${x.v.toFixed(2)}</span>`;
+    R.appendChild(d);
+  });
+  // mobile merged rows
+  const mob = $('#convMobile');
+  const merged = [...left.map(x => ({ g: x.g, l: x.v + ' links', r: rnai.find(y => y.g === x.g)?.v.toFixed(2) })),
+    { g: 'COPS8', l: 'no cross-link', r: '0.51' }];
+  merged.forEach(x => {
+    const m = x.r != null && x.l !== 'no cross-link';
+    const d = document.createElement('div');
+    d.className = 'conv-m-row' + (m ? ' match' : ' dim');
+    d.innerHTML = `<span class="g">${x.g}</span><span class="x">${x.l}${x.r ? ' · RNAi ' + x.r : ''}</span>${m ? '<span class="b">BOTH</span>' : ''}`;
+    mob.appendChild(d);
+  });
+  function drawLinks(){
+    if (innerWidth <= 760) return;
+    const host = $('#convCols');
+    const hr = host.getBoundingClientRect();
+    svg.setAttribute('viewBox', `0 0 ${hr.width} ${hr.height}`);
+    svg.innerHTML = '';
+    const grad = document.createElementNS('http://www.w3.org/2000/svg', 'defs');
+    grad.innerHTML = `<linearGradient id="convG" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#F5B840"/><stop offset="1" stop-color="#FF5C9E"/></linearGradient>`;
+    svg.appendChild(grad);
+    L.querySelectorAll('.conv-pill.match').forEach(lp => {
+      const rp = R.querySelector(`.conv-pill[data-g="${lp.dataset.g}"]`);
+      if (!rp) return;
+      const a = lp.getBoundingClientRect(), b = rp.getBoundingClientRect();
+      const x1 = a.right - hr.left, y1 = a.top + a.height / 2 - hr.top;
+      const x2 = b.left - hr.left, y2 = b.top + b.height / 2 - hr.top;
+      const mx = (x1 + x2) / 2;
+      const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      p.setAttribute('d', `M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}`);
+      p.setAttribute('stroke', 'url(#convG)');
+      p.setAttribute('opacity', '0.75');
+      const len = p.getTotalLength ? 400 : 400;
+      p.style.strokeDasharray = len; p.style.strokeDashoffset = RM ? 0 : len;
+      svg.appendChild(p);
+      requestAnimationFrame(() => { p.style.transition = 'stroke-dashoffset 1.4s cubic-bezier(.2,.7,.2,1) .2s'; p.style.strokeDashoffset = 0; });
+    });
+  }
+  const convIO = new IntersectionObserver(es => {
+    if (es[0].isIntersecting){ drawLinks(); convIO.disconnect(); }
+  }, { threshold: 0.3 });
+  convIO.observe($('#convCols'));
+  let ct; addEventListener('resize', () => { clearTimeout(ct); ct = setTimeout(drawLinks, 150); });
+})();
+
+/* ---------- evidence bars ---------- */
+(function(){
+  const data = [
+    { lab: 'Physical (HTP)', n: 193, col: '#F5B840' },
+    { lab: 'Physical (LTP)', n: 37, col: '#FFD37A' },
+    { lab: 'Genetic (HTP)', n: 4, col: '#7DE38B' },
+    { lab: 'Genetic (LTP)', n: 3, col: '#B8F0C0' },
+    { lab: 'More than one type', n: 29, col: '#FF5C9E' }
+  ];
+  const host = $('#eviBars');
+  data.forEach(d => {
+    const row = document.createElement('div');
+    row.className = 'evi-row';
+    row.innerHTML = `<span class="lab">${d.lab}</span>
+      <div class="evi-track"><div class="evi-fill" data-w="${(d.n / 193 * 100).toFixed(1)}%" style="background:${d.col}"></div></div>
+      <span class="n">${d.n}</span>`;
+    host.appendChild(row);
+  });
+})();
+
+/* ---------- depmap tabs ---------- */
+(function(){
+  const meta = {
+    overview: { url: 'depmap.org/portal/gene/GPS1?tab=overview', full: 'assets/full/depmap-overview.png',
+      cap: 'Overview — dependencies, co-dependencies, expression, copy number, mutations and tractability on one page.' },
+    perturbation: { url: 'depmap.org/portal/gene/GPS1?tab=dependency', full: 'assets/full/depmap-perturbation.png',
+      cap: 'Perturbation Effects — CRISPR (Chronos) gene-effect distribution and per-lineage boxplots across cell lines.' },
+    characterization: { url: 'depmap.org/portal/gene/GPS1?tab=characterization&characterization=expression', full: 'assets/full/depmap-characterization.png',
+      cap: 'Characterization — expression, copy number, mutation and methylation profiles across cell lines.' },
+    predictability: { url: 'depmap.org/portal/gene/GPS1?tab=predictability', full: 'assets/full/depmap-predictability.png',
+      cap: 'Predictability — CRISPR and RNAi dependency-prediction models with feature importance and accuracy.' }
+  };
+  const tabs = $$('#depTabs button'), imgs = $$('#depStage img');
+  tabs.forEach(b => b.addEventListener('click', () => {
+    const k = b.dataset.tab;
+    tabs.forEach(x => x.setAttribute('aria-selected', x === b));
+    imgs.forEach(im => im.classList.toggle('on', im.dataset.tab === k));
+    $('#depUrl').textContent = meta[k].url;
+    $('#depCap').textContent = meta[k].cap;
+    $('#depFull').href = meta[k].full;
+  }));
+})();
+</script>
+</body>
+</html>

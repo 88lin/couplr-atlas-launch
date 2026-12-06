@@ -1,6 +1,6 @@
-# Couplr Atlas — Launch Narration
+# COUPLrMap Atlas — Launch Narration
 
-**Event:** Couplr Atlas product launch · OCIAML3 edition
+**Event:** COUPLrMap Atlas product launch · OCIAML3 edition
 **Runtime:** ~12 minutes spoken, plus live interaction pauses
 **Companion artifact:** `index.html` (this folder). Scroll the page top to bottom; the script follows the page exactly.
 **Live product:** <https://jing1312.github.io/aml3-pathway-explorer/> (redesign: studio-light workbench, kDa gel-slice bands, theoretical masses, Cys Interactome).
@@ -20,7 +20,7 @@ Every proteomics dataset answers the question we asked it. If we ask *"how much 
 
 Today we're launching a tool that asks a second question of the same data: *"what is each protein touching?"*
 
-This is **Couplr Atlas**. One cell line — **OCIAML3**, a human acute myeloid leukemia line, treated with **DW38 against a DMSO control** — read as a network of evidence. **Seven thousand and twenty-one proteins** measured by DIA proteomics. **Two hundred and sixty-seven Reactome pathways.** And beside the measurements, a reference layer of **one thousand and seventy-two cysteine cross-link site connections** drawn from published human cross-linking mass spectrometry.
+This is **COUPLrMap Atlas**. One cell line — **OCIAML3**, a human acute myeloid leukemia line, treated with **DW38 against a DMSO control** — read as a network of evidence. **Seven thousand and twenty-one proteins** measured by DIA proteomics. **Two hundred and sixty-seven Reactome pathways.** And beside the measurements, a reference layer of **one thousand and seventy-two cysteine cross-link site connections** drawn from published human cross-linking mass spectrometry.
 
 The structure you see rendering on the right is not decoration. It is six proteins and seventy-two real cross-linked site connections from the data. By the end of this talk you will know why it is the cleanest thing in the entire network — and why that matters.
 
@@ -146,7 +146,7 @@ And here is the discipline the atlas enforces, which I want to say out loud: **c
 
 ## 06 · DepMap — the dependency landscape
 
-**[ON SCREEN]** Section 06. Left: page capture of the Couplr Atlas GPS1 panel with the DepMap button ringed. Right: browser frame with the real DepMap overview capture and four tabs.
+**[ON SCREEN]** Section 06. Left: page capture of the COUPLrMap Atlas GPS1 panel with the DepMap button ringed. Right: browser frame with the real DepMap overview capture and four tabs.
 
 The atlas does not trap you inside itself. The redesigned protein panel keeps both fold changes, the theoretical mass and the peak gel band in view, and offers **three handoffs — DepMap, BioGRID and UniProt** — each querying Homo sapiens records. One click on **DepMap** hands off to the live resource with the gene symbol. No re-typing, no ambiguity about which gene.
 
@@ -216,13 +216,13 @@ One cell line. Seven thousand and twenty-one proteins. Two hundred and sixty-sev
 
 Every number on this page came from the data or from a verified page capture. Every evidence type kept its label. The protein that looked unchanged turned out to sit inside a closed physical complex that two independent modalities agree on — and the tool showed you all of it without asking you to trust a single unlabelled claim.
 
-That is what Couplr Atlas is for: not more numbers, but numbers with their evidence attached.
+That is what COUPLrMap Atlas is for: not more numbers, but numbers with their evidence attached.
 
 The atlas is open. Go look at your favourite protein — and then look at what it touches.
 
 Thank you.
 
-**[ACTION]** Click **Open Couplr Atlas**. Leave the live site on screen for questions.
+**[ACTION]** Click **Open COUPLrMap Atlas**. Leave the live site on screen for questions.
 
 ---
 

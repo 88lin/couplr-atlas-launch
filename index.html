@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Couplr Atlas — Launch · The OCIAML3 Proteomics Atlas</title>
-<meta name="description" content="Couplr Atlas launch presentation: 7,021 proteins from OCIAML3 DIA proteomics, a human cysteine cross-link reference network, and the closed COP9 signalosome at its center.">
+<title>COUPLrMap Atlas — Launch · The OCIAML3 Proteomics Atlas</title>
+<meta name="description" content="COUPLrMap Atlas launch presentation: 7,021 proteins from OCIAML3 DIA proteomics, a human cysteine cross-link reference network, and the closed COP9 signalosome at its center.">
 <meta name="theme-color" content="#05080F">
-<meta property="og:title" content="Couplr Atlas — Launch">
+<meta property="og:title" content="COUPLrMap Atlas — Launch">
 <meta property="og:description" content="One cell line. 7,021 proteins. Every connection in view.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2305080F'/%3E%3Cg stroke='%23F5B840' stroke-width='1.4'%3E%3Cpath d='M16 6 25 11v10l-9 5-9-5V11z' fill='none'/%3E%3C/g%3E%3Ccircle cx='16' cy='6' r='2.4' fill='%23F5B840'/%3E%3Ccircle cx='25' cy='21' r='2.4' fill='%233BE8CD'/%3E%3Ccircle cx='7' cy='21' r='2.4' fill='%23FF5C9E'/%3E%3C/svg%3E">
 <style>
@@ -94,8 +94,8 @@ img{max-width:100%;height:auto;display:block}
 .menu-btn{display:none;margin-left:auto;background:none;border:1px solid var(--line2);border-radius:9px;
   width:42px;height:38px;color:var(--text);align-items:center;justify-content:center}
 .menu-btn svg{width:18px;height:18px}
-.mobile-menu{position:fixed;inset:0;z-index:99;background:rgba(5,8,15,.97);backdrop-filter:blur(20px);
-  display:flex;flex-direction:column;justify-content:center;padding:80px 32px 40px;gap:6px;
+.mobile-menu{position:fixed;top:0;left:0;width:100%;height:100%;z-index:99;background:rgba(5,8,15,.97);backdrop-filter:blur(20px);
+  display:flex;flex-direction:column;justify-content:flex-start;overflow-y:auto;padding:82px 32px 40px;gap:6px;
   opacity:0;pointer-events:none;transition:opacity .25s}
 .mobile-menu.open{opacity:1;pointer-events:auto}
 .mobile-menu a{font-family:var(--disp);font-size:clamp(28px,7vw,40px);font-weight:500;color:var(--muted);
@@ -579,6 +579,10 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
 }
 @media (max-width:640px){
   body{font-size:15px}
+  .nav{gap:12px}
+  .brand{gap:8px}
+  .brand-name{font-size:16.5px}
+  .brand-tag{margin-left:0}
   .ch-head{grid-template-columns:minmax(0,1fr);gap:10px}
   .ch-num{padding-top:0}
   .dep-facts,.sig-facts,.pipeline,.foot-grid{grid-template-columns:minmax(0,1fr)}
@@ -602,7 +606,7 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
 <div class="grain" aria-hidden="true"></div>
 
 <nav class="nav" aria-label="Primary">
-  <a class="brand" href="#top" aria-label="Couplr Atlas — back to top">
+  <a class="brand" href="#top" aria-label="COUPLrMap Atlas — back to top">
     <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
       <path d="M16 5 25.5 10.5v11L16 27 6.5 21.5v-11z" stroke="#F5B840" stroke-width="1.3"/>
       <path d="M16 5v22M6.5 10.5l19 11M25.5 10.5l-19 11" stroke="rgba(148,170,205,.35)" stroke-width=".8"/>
@@ -610,7 +614,7 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
       <circle cx="6.5" cy="21.5" r="2.5" fill="#FF5C9E"/><circle cx="25.5" cy="10.5" r="2" fill="#8F7BFF"/>
       <circle cx="6.5" cy="10.5" r="2" fill="#4DA3FF"/><circle cx="16" cy="27" r="2" fill="#7DE38B"/>
     </svg>
-    <span class="brand-name">Couplr Atlas</span>
+    <span class="brand-name">COUPLrMap Atlas</span>
     <span class="brand-tag">LAUNCH</span>
   </a>
   <div class="nav-links" id="navLinks">
@@ -630,7 +634,7 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
   <a href="#signalosome">Signalosome <span>03</span></a><a href="#crosslinks">Cross-links <span>04</span></a>
   <a href="#evidence">Evidence <span>05</span></a><a href="#depmap">DepMap <span>06</span></a>
   <a href="#biogrid">BioGRID <span>07</span></a><a href="#sources">Sources <span>08</span></a>
-  <a href="https://jing1312.github.io/aml3-pathway-explorer/" target="_blank" rel="noopener noreferrer">Open Couplr Atlas <span>↗</span></a>
+  <a href="https://jing1312.github.io/aml3-pathway-explorer/" target="_blank" rel="noopener noreferrer">Open COUPLrMap Atlas <span>↗</span></a>
 </div>
 
 <div class="rail" id="rail" aria-label="Section navigation">
@@ -647,8 +651,8 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
   <div class="wrap hero-grid">
     <div>
       <div class="hero-eyebrow rv">PRODUCT LAUNCH · DECEMBER 2026 · OCIAML3 EDITION</div>
-      <h1 class="rv" style="--d:.08s">Couplr<span class="l2">Atlas<span class="dot">.</span></span></h1>
-      <p class="hero-lede rv" style="--d:.16s">One cell line, read as a <strong>network of evidence</strong>. Couplr Atlas maps <strong>7,021 proteins</strong> from OCIAML3 DIA proteomics — <strong>DW38 against DMSO</strong> — beside a human cysteine cross-link reference, so abundance, pathways and physical connections are visible in one place.</p>
+      <h1 class="rv" style="--d:.08s">COUPLrMap<span class="l2">Atlas<span class="dot">.</span></span></h1>
+      <p class="hero-lede rv" style="--d:.16s">One cell line, read as a <strong>network of evidence</strong>. COUPLrMap Atlas maps <strong>7,021 proteins</strong> from OCIAML3 DIA proteomics — <strong>DW38 against DMSO</strong> — beside a human cysteine cross-link reference, so abundance, pathways and physical connections are visible in one place.</p>
       <div class="hero-chips rv" style="--d:.24s">
         <span class="chip"><b data-count="7021">0</b> proteins</span>
         <span class="chip"><b data-count="267">0</b> Reactome pathways</span>
@@ -657,7 +661,7 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
       </div>
       <div class="hero-ctas rv" style="--d:.32s">
         <a class="btn" href="#atlas">Begin the launch tour <span class="ar">↓</span></a>
-        <a class="btn btn-ghost" href="https://jing1312.github.io/aml3-pathway-explorer/" target="_blank" rel="noopener noreferrer">Open Couplr Atlas <span class="ar">↗</span></a>
+        <a class="btn btn-ghost" href="https://jing1312.github.io/aml3-pathway-explorer/" target="_blank" rel="noopener noreferrer">Open COUPLrMap Atlas <span class="ar">↗</span></a>
       </div>
     </div>
     <div class="hero-viz rv" style="--d:.2s">
@@ -763,7 +767,7 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
         <p class="note" style="margin-top:16px;font-size:13.5px">A 55.5 kDa monomer whose strongest change runs above 250 kDa is not behaving like a monomer. That is the range where a subunit of a <b style="color:var(--text)">large stable complex</b> should appear — consistent with the cross-link evidence below, not proof of it.</p>
       </div>
       <div class="card capture-slim rv" style="--d:.08s">
-        <img src="assets/img/redesign-bands.webp" width="606" height="262" alt="Page capture of the redesigned Couplr Atlas band spectrum: gel slices 34 to over 250 kDa with the over-250 kDa slice highlighted for GPS1" loading="lazy">
+        <img src="assets/img/redesign-bands.webp" width="606" height="262" alt="Page capture of the redesigned COUPLrMap Atlas band spectrum: gel slices 34 to over 250 kDa with the over-250 kDa slice highlighted for GPS1" loading="lazy">
         <div class="cap"><span><b>PAGE CAPTURE</b> · GEL-SLICE BANDS AT INDIVIDUAL MAX FC</span><a href="assets/full/redesign-panel.png" target="_blank" rel="noopener">FULL RES ↗</a></div>
       </div>
     </div>
@@ -855,7 +859,7 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
           <div class="frame-url"><span class="lock">●</span>jing1312.github.io/aml3-pathway-explorer · Cys Interactome · GPS1 ego view</div>
           <div class="frame-badge">PAGE CAPTURE</div>
         </div>
-        <div class="frame-stage"><img src="assets/img/redesign-ego.webp" width="2200" height="928" class="on" alt="Page capture of the redesigned Couplr Atlas Cys Interactome showing the radial GPS1 ego-subnetwork: five direct cross-link partners as solid bonds and inter-partner bridges as dashed lines" loading="lazy"></div>
+        <div class="frame-stage"><img src="assets/img/redesign-ego.webp" width="2200" height="928" class="on" alt="Page capture of the redesigned COUPLrMap Atlas Cys Interactome showing the radial GPS1 ego-subnetwork: five direct cross-link partners as solid bonds and inter-partner bridges as dashed lines" loading="lazy"></div>
         <div class="frame-cap">
           <span class="t">The same complex in the product's redesigned Cys Interactome — solid bonds are direct cross-links, dashed lines are inter-partner bridges. <b style="color:var(--text)">376 of the 419</b> reference proteins are also quantified in OCIAML3.</span>
           <a href="assets/full/redesign-interactome.png" target="_blank" rel="noopener">FULL RESOLUTION ↗</a>
@@ -913,7 +917,7 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
         </div>
       </div>
       <div class="card capture-slim rv" style="--d:.12s">
-        <img src="assets/img/redesign-partners.webp" width="666" height="512" alt="Page capture of the redesigned Couplr Atlas protein panel showing the COPS2 cross-link partner card with its fold change, link count and cysteine site pairs labelled BMSO and PXD014673" loading="lazy">
+        <img src="assets/img/redesign-partners.webp" width="666" height="512" alt="Page capture of the redesigned COUPLrMap Atlas protein panel showing the COPS2 cross-link partner card with its fold change, link count and cysteine site pairs labelled BMSO and PXD014673" loading="lazy">
         <div class="cap"><span><b>PAGE CAPTURE</b> · REDESIGNED PROTEIN PANEL · PARTNER SITES</span><a href="assets/full/redesign-panel.png" target="_blank" rel="noopener">FULL RES ↗</a></div>
       </div>
     </div>
@@ -952,7 +956,7 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
       <div class="ic">!</div>
       <div>
         <h4>Co-dependency is not physical binding</h4>
-        <p>DepMap co-dependency is a <b>correlation of gene-effect profiles across cell lines</b> — shared essentiality, not contact. Cross-linking measures <b>physical proximity</b>. The two evidence types are independent: <b>neither proves the other</b>. Couplr Atlas shows them side by side, labeled and separate, so agreement can be seen without being overclaimed.</p>
+        <p>DepMap co-dependency is a <b>correlation of gene-effect profiles across cell lines</b> — shared essentiality, not contact. Cross-linking measures <b>physical proximity</b>. The two evidence types are independent: <b>neither proves the other</b>. COUPLrMap Atlas shows them side by side, labeled and separate, so agreement can be seen without being overclaimed.</p>
       </div>
     </div>
   </div>
@@ -972,10 +976,10 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
     <div class="dep-grid">
       <div class="card gateway rv">
         <div class="gw-img">
-          <img src="assets/img/redesign-panel.webp" width="666" height="1212" alt="Page capture of the redesigned Couplr Atlas GPS1 panel: fold changes, theoretical mass, peak gel band and the DepMap, BioGRID and UniProt handoff buttons, with DepMap highlighted" loading="lazy">
+          <img src="assets/img/redesign-panel.webp" width="666" height="1212" alt="Page capture of the redesigned COUPLrMap Atlas GPS1 panel: fold changes, theoretical mass, peak gel band and the DepMap, BioGRID and UniProt handoff buttons, with DepMap highlighted" loading="lazy">
           <div class="ring" style="left:4.9%;top:94%;width:28.3%;height:4.7%"></div>
         </div>
-        <div class="cap"><b>PAGE CAPTURE</b> · REDESIGNED COUPLR ATLAS · GPS1 PANEL</div>
+        <div class="cap"><b>PAGE CAPTURE</b> · REDESIGNED COUPLrMap ATLAS · GPS1 PANEL</div>
         <p class="arrow-note">Three handoffs leave the panel — DepMap, BioGRID and UniProt — each querying Homo sapiens records. Both fold changes, the canonical mass and the peak band stay in view.</p>
       </div>
       <div class="rv" style="--d:.08s">
@@ -1059,10 +1063,10 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
     <div class="bg-proof">
       <div class="card gateway rv">
         <div class="gw-img">
-          <img src="assets/img/redesign-panel.webp" width="666" height="1212" alt="Page capture of the redesigned Couplr Atlas GPS1 panel with the BioGRID handoff button highlighted beside DepMap and UniProt" loading="lazy">
+          <img src="assets/img/redesign-panel.webp" width="666" height="1212" alt="Page capture of the redesigned COUPLrMap Atlas GPS1 panel with the BioGRID handoff button highlighted beside DepMap and UniProt" loading="lazy">
           <div class="ring" style="left:35.4%;top:94%;width:28.3%;height:4.7%"></div>
         </div>
-        <div class="cap"><b>PAGE CAPTURE</b> · REDESIGNED COUPLR ATLAS · GPS1 PANEL</div>
+        <div class="cap"><b>PAGE CAPTURE</b> · REDESIGNED COUPLrMap ATLAS · GPS1 PANEL</div>
         <p class="arrow-note">The BioGRID handoff is restricted to Homo sapiens (taxon 9606) before it leaves the atlas; UniProt and PRIDE handoffs sit beside it.</p>
       </div>
       <div class="card bg-header-img rv" style="--d:.07s">
@@ -1205,7 +1209,7 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
     <h2 class="rv">The atlas is <em>open.</em></h2>
     <p class="sub rv" style="--d:.08s">One cell line. <b>7,021 proteins.</b> <b>1,072 cross-linked site connections.</b> Every number on this page comes from the data — and every claim keeps its evidence type labeled.</p>
     <div class="open-ctas rv" style="--d:.16s">
-      <a class="btn" href="https://jing1312.github.io/aml3-pathway-explorer/" target="_blank" rel="noopener noreferrer" style="font-size:16px;padding:16px 30px">Open Couplr Atlas <span class="ar">↗</span></a>
+      <a class="btn" href="https://jing1312.github.io/aml3-pathway-explorer/" target="_blank" rel="noopener noreferrer" style="font-size:16px;padding:16px 30px">Open COUPLrMap Atlas <span class="ar">↗</span></a>
       <a class="btn btn-ghost" href="https://depmap.org/portal/gene/GPS1?tab=overview" target="_blank" rel="noopener noreferrer">DepMap · GPS1 <span class="ar">↗</span></a>
       <a class="btn btn-ghost" href="https://thebiogrid.org/109131/summary/homo-sapiens/gps1.html" target="_blank" rel="noopener noreferrer">BioGRID · GPS1 <span class="ar">↗</span></a>
       <a class="btn btn-ghost" href="https://www.uniprot.org/uniprotkb/Q13098/entry" target="_blank" rel="noopener noreferrer">UniProt · Q13098 <span class="ar">↗</span></a>
@@ -1235,14 +1239,14 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
       </div>
       <div>
         <h5>Resources</h5>
-        <a href="https://jing1312.github.io/aml3-pathway-explorer/" target="_blank" rel="noopener noreferrer">Couplr Atlas · live workbench ↗</a>
+        <a href="https://jing1312.github.io/aml3-pathway-explorer/" target="_blank" rel="noopener noreferrer">COUPLrMap Atlas · live workbench ↗</a>
         <a href="#depmap">06 · DepMap</a><a href="#biogrid">07 · BioGRID</a><a href="#sources">08 · Sources</a>
         <a href="https://doi.org/10.1073/pnas.1915542117" target="_blank" rel="noopener noreferrer">Gutierrez et al., PNAS 2020 ↗</a>
         <a href="https://doi.org/10.1021/acs.analchem.2c04986" target="_blank" rel="noopener noreferrer">Jiao et al., Anal. Chem. 2023 ↗</a>
       </div>
     </div>
     <div class="foot-base">
-      <span>COUPLR ATLAS · LAUNCH PRESENTATION · DECEMBER 2026</span>
+      <span>COUPLrMap ATLAS · LAUNCH PRESENTATION · DECEMBER 2026</span>
       <span>PRESENT WITH <kbd>←</kbd> <kbd>→</kbd> BETWEEN SECTIONS</span>
     </div>
   </div>
@@ -1349,9 +1353,11 @@ addEventListener('scroll', () => {
 }, { passive: true });
 
 const menuBtn = $('#menuBtn'), mobileMenu = $('#mobileMenu');
-function closeMenu(){ mobileMenu.classList.remove('open'); menuBtn.setAttribute('aria-expanded','false'); document.body.style.overflow=''; }
+function closeMenu(){ mobileMenu.classList.remove('open'); mobileMenu.style.cssText = ''; menuBtn.setAttribute('aria-expanded','false'); document.body.style.overflow=''; }
 menuBtn.addEventListener('click', () => {
   const open = mobileMenu.classList.toggle('open');
+  if (open) Object.assign(mobileMenu.style, { position:'fixed', top:'0', left:'0', width:'100%', height:'100%', padding:'82px 32px 40px', overflowY:'auto', justifyContent:'flex-start' });
+  else mobileMenu.style.cssText = '';
   menuBtn.setAttribute('aria-expanded', open);
   document.body.style.overflow = open ? 'hidden' : '';
 });
@@ -1918,7 +1924,7 @@ new ResizeObserver(() => { clearTimeout(histResizeT); histResizeT = setTimeout((
     const ox = (W - VW * s) / 2, oy = 96;
     const X = x => ox + x * s, Y = y => oy + y * s;
     c.font = '600 26px "IBM Plex Mono"'; c.fillStyle = '#F5B840'; c.textAlign = 'left'; c.textBaseline = 'alphabetic';
-    c.fillText(complex ? 'COUPLR ATLAS · COP9 SIGNALOSOME' : 'COUPLR ATLAS · FULL CYS CROSS-LINK NETWORK', 40, 52);
+    c.fillText(complex ? 'COUPLrMap ATLAS · COP9 SIGNALOSOME' : 'COUPLrMap ATLAS · FULL CYS CROSS-LINK NETWORK', 40, 52);
     c.font = '500 17px "IBM Plex Mono"'; c.fillStyle = '#9AA8BF';
     c.fillText(complex ? '6 subunits · 14/15 pairs · 72 internal site connections · 0 external'
       : '419 proteins · 739 pairs · 1,072 site connections · COP9 isolated at right', 40, 78);
@@ -2006,7 +2012,7 @@ new ResizeObserver(() => { clearTimeout(histResizeT); histResizeT = setTimeout((
       c.fillStyle = '#9AA8BF'; c.fillText('— amber→cyan = both chemistries', 580, H - 30);
     }
     const a = document.createElement('a');
-    a.download = complex ? 'couplr-cop9-signalosome.png' : 'couplr-cys-network.png';
+    a.download = complex ? 'couplrmap-cop9-signalosome.png' : 'couplrmap-cys-network.png';
     a.href = cv.toDataURL('image/png');
     a.click();
     const btn = $('#sigExport'), old = btn.textContent;

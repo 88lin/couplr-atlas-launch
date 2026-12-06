@@ -428,6 +428,22 @@ main{position:relative;z-index:2}
 .frame-cap .t{font-size:12.5px;color:var(--muted)}
 .frame-cap a{font-family:var(--mono);font-size:11px;color:var(--cyan);white-space:nowrap}
 .frame-cap a:hover{color:var(--amber2)}
+.capture-zoom{display:block;cursor:zoom-in}
+.capture-zoom:focus-visible,.capture-preview-view:focus-visible{outline-offset:-3px}
+html:has(#capturePreview[open]){overflow:hidden}
+.capture-preview{--view-height:calc(100dvh - 84px);position:fixed;inset:0;margin:auto;padding:0;
+  width:max-content;height:max-content;max-width:min(1280px,calc(100% - 24px));max-height:calc(100dvh - 24px);
+  overflow:hidden;background:var(--surface);border:1px solid var(--line2);border-radius:15px;color:var(--text)}
+.capture-preview:not([open]){display:none}
+.capture-preview::backdrop{background:rgba(5,8,15,.86)}
+.capture-preview-bar{display:flex;justify-content:flex-end;gap:8px;padding:6px 10px;border-bottom:1px solid var(--line)}
+.capture-preview-bar button{min-height:44px;padding:0 13px;border:1px solid var(--line2);border-radius:9px;
+  background:var(--surface2);color:var(--text);font-size:13px}
+.capture-preview-bar button:hover{border-color:var(--cyan)}
+.capture-preview-view{max-height:var(--view-height);overflow:auto;overscroll-behavior:contain;background:var(--ink)}
+.capture-preview-view img{max-height:var(--view-height);margin-inline:auto}
+.capture-preview-view.is-zoomed img{max-width:none;max-height:none}
+.capture-preview-status{padding:20px;color:var(--muted);font-size:14px}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
 .tabs button{background:var(--surface);border:1px solid var(--line);color:var(--muted);font-family:var(--mono);
   font-size:11.5px;font-weight:500;padding:9px 15px;border-radius:9px;transition:all .2s}
@@ -814,7 +830,9 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
         <p class="note" style="margin-top:16px;font-size:13.5px">The &gt;250 kDa slice where GPS1 reaches its maximum FC <b style="color:var(--text)">may suggest complex membership or other migration behaviour</b>. Establishing a complex state in this experiment would require additional evidence.</p>
       </div>
       <div class="card capture-slim">
-        <img src="assets/img/redesign-bands.webp" width="606" height="262" alt="Page capture of the redesigned COUPLrMap Atlas band spectrum: gel slices 34 to over 250 kDa with the over-250 kDa slice highlighted for GPS1" loading="lazy">
+        <a class="capture-zoom" href="assets/img/redesign-bands.webp" target="_blank" rel="noopener" aria-label="Enlarge the GPS1 gel-slice screenshot">
+          <img src="assets/img/redesign-bands.webp" width="606" height="262" alt="Page capture of the redesigned COUPLrMap Atlas band spectrum: gel slices 34 to over 250 kDa with the over-250 kDa slice highlighted for GPS1" loading="lazy">
+        </a>
         <div class="cap"><span><b>PAGE CAPTURE</b> · GEL-SLICE BANDS AT INDIVIDUAL MAX FC</span><a href="assets/full/redesign-panel.png" target="_blank" rel="noopener">VIEW FULL PROTEIN PANEL ↗</a></div>
       </div>
     </div>
@@ -913,7 +931,9 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
           <div class="frame-url"><span class="lock">●</span>jing1312.github.io/aml3-pathway-explorer · Cys Interactome · GPS1 ego view</div>
           <div class="frame-badge">PAGE CAPTURE</div>
         </div>
-        <div class="frame-stage"><img src="assets/img/redesign-ego.webp" width="2200" height="928" class="on" alt="Page capture of the redesigned COUPLrMap Atlas Cys Interactome showing the radial GPS1 ego-subnetwork: five direct cross-link partners as solid bonds and inter-partner bridges as dashed lines" loading="lazy"></div>
+        <a class="frame-stage capture-zoom" href="assets/img/redesign-ego.webp" target="_blank" rel="noopener" aria-label="Enlarge the Cys Interactome screenshot">
+          <img src="assets/img/redesign-ego.webp" width="2200" height="928" class="on" alt="Page capture of the redesigned COUPLrMap Atlas Cys Interactome showing the radial GPS1 ego-subnetwork: five direct cross-link partners as solid bonds and inter-partner bridges as dashed lines" loading="lazy">
+        </a>
         <div class="frame-cap">
           <span class="t">The same complex in the product's redesigned Cys Interactome — solid bonds are direct cross-links, dashed lines are inter-partner bridges. <b style="color:var(--text)">376 of the 419</b> reference proteins are also quantified in OCIAML3.</span>
           <a href="assets/full/redesign-interactome.png" target="_blank" rel="noopener">FULL RESOLUTION ↗</a>
@@ -972,7 +992,9 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
         </div>
       </div>
       <div class="card capture-slim">
-        <img src="assets/img/redesign-partners.webp" width="666" height="512" alt="Page capture of the redesigned COUPLrMap Atlas protein panel showing the COPS2 cross-link partner card with its fold change, link count and cysteine site pairs labelled BMSO and PXD014673" loading="lazy">
+        <a class="capture-zoom" href="assets/img/redesign-partners.webp" target="_blank" rel="noopener" aria-label="Enlarge the GPS1 partner sites screenshot">
+          <img src="assets/img/redesign-partners.webp" width="666" height="512" alt="Page capture of the redesigned COUPLrMap Atlas protein panel showing the COPS2 cross-link partner card with its fold change, link count and cysteine site pairs labelled BMSO and PXD014673" loading="lazy">
+        </a>
         <div class="cap"><span><b>PAGE CAPTURE</b> · REDESIGNED PROTEIN PANEL · PARTNER SITES</span><a href="assets/full/redesign-panel.png" target="_blank" rel="noopener">VIEW FULL PROTEIN PANEL ↗</a></div>
       </div>
     </div>
@@ -1032,9 +1054,9 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
           <span class="frame-url">COUPLrMap Atlas · GPS1 panel</span>
           <a class="source-link" href="assets/full/redesign-panel.png" target="_blank" rel="noopener">View full panel ↗</a>
         </div>
-        <div class="gw-img">
+        <a class="gw-img capture-zoom" href="assets/img/gps1-depmap-links.webp" target="_blank" rel="noopener" aria-label="Enlarge the GPS1 panel screenshot with the DepMap link">
           <img src="assets/img/gps1-depmap-links.webp" width="666" height="532" alt="GPS1 panel excerpt showing the experimental fraction and the highlighted DepMap button" loading="lazy">
-        </div>
+        </a>
       </div>
       <div class="dep-capture">
         <div class="tabs" role="tablist" aria-label="DepMap GPS1 page tabs" id="depTabs" hidden>
@@ -1049,12 +1071,12 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
             <div class="frame-url"><span class="lock" aria-hidden="true">●</span><a id="depUrl" class="source-link" href="https://depmap.org/portal/gene/GPS1?tab=overview" target="_blank" rel="noopener noreferrer">depmap.org/portal/gene/GPS1?tab=overview</a></div>
             <div class="frame-badge">PAGE CAPTURE</div>
           </div>
-          <div class="frame-stage" id="depStage">
+          <a class="frame-stage capture-zoom" id="depStage" href="assets/full/depmap-overview.png" target="_blank" rel="noopener" aria-label="Enlarge the DepMap screenshot">
             <img src="assets/img/depmap-overview.webp" width="2400" height="1350" data-tab="overview" class="on" alt="Verified page capture of the DepMap GPS1 overview: dependent cell lines, top co-dependencies, expression and copy number, mutations, predictability and target tractability">
             <img src="assets/img/depmap-perturbation.webp" width="2400" height="1350" data-tab="perturbation" alt="Verified page capture of the DepMap GPS1 Perturbation Effects tab: CRISPR Chronos gene-effect distribution and per-lineage boxplots" loading="lazy" hidden>
             <img src="assets/img/depmap-characterization.webp" width="2400" height="1350" data-tab="characterization" alt="Verified page capture of the DepMap GPS1 Characterization tab: expression distribution across cell lines with lineage boxplots" loading="lazy" hidden>
             <img src="assets/img/depmap-predictability.webp" width="2400" height="1350" data-tab="predictability" alt="Verified page capture of the DepMap GPS1 Predictability tab: CRISPR and RNAi dependency prediction models with feature importance" loading="lazy" hidden>
-          </div>
+          </a>
           <div class="frame-cap">
             <span class="t" id="depCap">Overview — dependencies, co-dependencies, expression, copy number, mutations and tractability on one page.</span>
             <a id="depFull" href="assets/full/depmap-overview.png" target="_blank" rel="noopener">FULL RESOLUTION ↗</a>
@@ -1115,16 +1137,16 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
     </div>
     <div class="bg-proof">
       <div class="card gateway">
-        <div class="gw-img">
+        <a class="gw-img capture-zoom" href="assets/img/gps1-biogrid-links.webp" target="_blank" rel="noopener" aria-label="Enlarge the GPS1 panel screenshot with the BioGRID link">
           <img src="assets/img/gps1-biogrid-links.webp" width="666" height="532" alt="GPS1 panel excerpt showing the experimental fraction and the highlighted BioGRID button" loading="lazy">
-        </div>
+        </a>
         <div class="cap"><span><b>GPS1 PANEL</b> · Resource links</span><a href="assets/full/redesign-panel.png" target="_blank" rel="noopener">View full panel ↗</a></div>
       </div>
       <div class="card bg-header-img">
-        <div class="gw-img">
+        <a class="gw-img capture-zoom" href="assets/img/biogrid-header.webp" target="_blank" rel="noopener" aria-label="Enlarge the BioGRID result header">
           <img src="assets/img/biogrid-header.webp" width="1370" height="356" alt="Cropped page capture of the BioGRID result header showing GPS1, aliases COPS1 and CSN1, and the species label Homo sapiens" loading="lazy">
           <div class="ring" style="left:84.5%;top:9%;width:15%;height:14%"></div>
-        </div>
+        </a>
         <div class="cap"><b>PAGE CAPTURE</b> · BIOGRID RESULT HEADER · SPECIES VERIFIED</div>
         <p class="arrow-note">The result page itself confirms the species: <b style="color:var(--green)">Homo sapiens</b>, top right of the GPS1 card.</p>
       </div>
@@ -1136,7 +1158,9 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
           <div class="frame-url"><span class="lock">●</span>thebiogrid.org/109131/summary/homo-sapiens/gps1.html</div>
           <div class="frame-badge">PAGE CAPTURE</div>
         </div>
-        <div class="frame-stage"><img src="assets/img/biogrid-summary.webp" width="2400" height="1500" class="on" alt="Verified page capture of the BioGRID GPS1 Homo sapiens result summary: 266 proteins and genes, 161 publications, interactor statistics and the interactor table listing COPS2, COPS3, COPS5, COPS8, COPS4 and COPS6" loading="lazy"></div>
+        <a class="frame-stage capture-zoom" href="assets/full/biogrid-summary.png" target="_blank" rel="noopener" aria-label="Enlarge the BioGRID result summary">
+          <img src="assets/img/biogrid-summary.webp" width="2400" height="1500" class="on" alt="Verified page capture of the BioGRID GPS1 Homo sapiens result summary: 266 proteins and genes, 161 publications, interactor statistics and the interactor table listing COPS2, COPS3, COPS5, COPS8, COPS4 and COPS6" loading="lazy">
+        </a>
         <div class="frame-cap">
           <span class="t">GPS1 result summary — Homo sapiens. Interactor statistics, evidence classes and the curated interactor table.</span>
           <a href="assets/full/biogrid-summary.png" target="_blank" rel="noopener">FULL RESOLUTION ↗</a>
@@ -1160,7 +1184,9 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
             <div class="frame-url"><span class="lock">●</span>thebiogrid.org/109131/network/homo-sapiens/gps1.html</div>
             <div class="frame-badge">PAGE CAPTURE</div>
           </div>
-          <div class="frame-stage"><img src="assets/img/biogrid-network.webp" width="2200" height="1964" class="on" alt="Verified page capture of the BioGRID GPS1 interaction network view: 266 nodes and 1,873 edges with GPS1 highlighted at the center" loading="lazy"></div>
+          <a class="frame-stage capture-zoom" href="assets/img/biogrid-network.webp" target="_blank" rel="noopener" aria-label="Enlarge the BioGRID network screenshot">
+            <img src="assets/img/biogrid-network.webp" width="2200" height="1964" class="on" alt="Verified page capture of the BioGRID GPS1 interaction network view: 266 nodes and 1,873 edges with GPS1 highlighted at the center" loading="lazy">
+          </a>
           <div class="frame-cap">
             <span class="t">Network view — GPS1 at the center of its curated human interaction neighborhood.</span>
             <a href="assets/full/biogrid-network.png" target="_blank" rel="noopener">FULL RESOLUTION ↗</a>
@@ -1313,6 +1339,17 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
 
 <div class="tip" id="tip" role="status"></div>
 
+<dialog class="capture-preview" id="capturePreview" aria-label="Screenshot preview">
+  <form class="capture-preview-bar" method="dialog">
+    <button type="button" id="captureZoom" aria-controls="capturePreviewView" hidden>Actual size</button>
+    <button id="captureClose" autofocus>Close</button>
+  </form>
+  <div class="capture-preview-view" id="capturePreviewView" role="region" aria-label="Screenshot" tabindex="0">
+    <p class="capture-preview-status" id="capturePreviewStatus" role="status"></p>
+    <img id="capturePreviewImage" alt="" draggable="false" hidden>
+  </div>
+</dialog>
+
 <script src="assets/atlas-data.js"></script>
 <script>
 'use strict';
@@ -1322,6 +1359,67 @@ const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const fmt = n => n.toLocaleString('en-US');
 const HUES = { GPS1:'#F5B840', COPS2:'#3BE8CD', COPS3:'#8F7BFF', COPS4:'#FF5C9E', COPS5:'#4DA3FF', COPS6:'#7DE38B' };
+
+/* ---------- screenshot preview ---------- */
+(function(){
+  const dialog = $('#capturePreview');
+  if (typeof dialog.showModal !== 'function') return;
+  const view = $('#capturePreviewView'), image = $('#capturePreviewImage'), status = $('#capturePreviewStatus');
+  const zoom = $('#captureZoom'), close = $('#captureClose');
+  let trigger, backdropPressed;
+
+  function updateZoomButton(){
+    const fits = image.naturalWidth <= image.clientWidth && image.naturalHeight <= image.clientHeight;
+    zoom.hidden = image.hidden || (fits && !view.classList.contains('is-zoomed'));
+    if (zoom.hidden && document.activeElement === zoom) close.focus();
+  }
+  function setZoom(active){
+    view.classList.toggle('is-zoomed', active);
+    view.scrollTo(0, 0);
+    zoom.textContent = active ? 'Fit to screen' : 'Actual size';
+    updateZoomButton();
+  }
+
+  $$('.capture-zoom').forEach(link => {
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.addEventListener('click', event => {
+      if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      trigger = link;
+      image.alt = link.querySelector('img:not([hidden])').alt;
+      image.hidden = true;
+      status.hidden = false;
+      status.textContent = 'Loading image…';
+      backdropPressed = false;
+      setZoom(false);
+      dialog.showModal();
+      image.src = link.href;
+    });
+  });
+  zoom.addEventListener('click', () => setZoom(!view.classList.contains('is-zoomed')));
+  addEventListener('resize', () => { if (dialog.open) updateZoomButton(); });
+  image.addEventListener('load', () => {
+    if (!dialog.open) return;
+    image.hidden = false;
+    status.hidden = true;
+    updateZoomButton();
+  });
+  image.addEventListener('error', () => {
+    if (!dialog.open) return;
+    const fallback = trigger.querySelector('img:not([hidden])').currentSrc;
+    if (fallback && image.src !== fallback){ image.src = fallback; return; }
+    status.textContent = 'The screenshot could not be loaded.';
+  });
+  dialog.addEventListener('pointerdown', event => { backdropPressed = event.target === dialog; });
+  dialog.addEventListener('click', event => {
+    if (backdropPressed && event.target === dialog) dialog.close();
+  });
+  dialog.addEventListener('close', () => {
+    if (dialog.open) return;
+    image.removeAttribute('src');
+    trigger?.focus({ preventScroll: true });
+  });
+})();
 
 /* ---------- shared ticker ---------- */
 const tickers = new Set();
@@ -1425,7 +1523,7 @@ addEventListener('keydown', e => {
     return;
   }
   if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey ||
-      e.target.closest?.('a, button, input, textarea, select, svg, [contenteditable], .xl-table-wrap')) return;
+      e.target.closest?.('a, button, dialog, input, textarea, select, svg, [contenteditable], .xl-table-wrap')) return;
   if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
   const y = scrollY + innerHeight * 0.35;
   let idx = 0;
@@ -2448,6 +2546,7 @@ function setupTabs(list, panel, render){
     $('#depLiveLabel').textContent = 'Open ' + b.textContent + ' on DepMap';
     $('#depCap').textContent = meta[k].cap;
     $('#depFull').href = meta[k].full;
+    $('#depStage').href = meta[k].full;
   });
 })();
 </script>

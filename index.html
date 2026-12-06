@@ -144,10 +144,6 @@ main{position:relative;z-index:2}
 .stat-big{font-family:var(--disp);font-weight:600;font-size:clamp(38px,4.4vw,60px);line-height:1;letter-spacing:-.02em;font-variation-settings:'opsz' 120}
 .stat-lab{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-top:9px}
 
-@media (prefers-reduced-motion:no-preference){
-  .rv.in:not(:focus-within){animation:enter .55s cubic-bezier(.2,.6,.2,1) var(--d,0s) backwards}
-  @keyframes enter{from{transform:translateY(7px)}}
-}
 .viz-fallback{padding:22px;color:var(--muted);align-self:center;max-width:45ch}
 .viz-fallback a,.source-link{color:var(--cyan);text-decoration:underline;text-underline-offset:.2em}
 .hero-viz:has(canvas[hidden]),.sig-stage:has(svg[hidden]),.hist-wrap:has(canvas[hidden]){
@@ -186,8 +182,8 @@ main{position:relative;z-index:2}
 @media (prefers-reduced-motion:reduce){.scroll-cue .line::after{animation:none}}
 
 /* ---------- atlas ---------- */
-.atlas-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,2.6vw,32px);align-items:stretch}
-.metric-cards{display:grid;gap:16px}
+.atlas-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,2.6vw,32px);align-items:start}
+.metric-cards,.atlas-visuals{display:grid;gap:16px}
 .metric-card h3{font-family:var(--disp);font-size:21px;font-weight:600;margin-bottom:8px}
 .metric-card p{font-size:14.5px;color:var(--muted)}
 .metric-card .tag{font-family:var(--mono);font-size:11px;letter-spacing:.1em;padding:3px 8px;border-radius:5px;margin-bottom:12px;display:inline-block}
@@ -200,17 +196,23 @@ main{position:relative;z-index:2}
 .dir-legend{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font-size:13px;color:var(--muted)}
 .dir-legend span:last-child{text-align:right}
 .dir-legend b{display:block;font-weight:600;font-variant-numeric:tabular-nums}
-.atlas-mini{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.atlas-mini{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .mini-stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
 .mini-stat .n{font-family:var(--disp);font-size:32px;font-weight:600;color:var(--acc)}
 .mini-stat .l{font-family:var(--mono);font-size:11px;letter-spacing:.07em;color:var(--faint);text-transform:uppercase;margin-top:5px;line-height:1.5}
-.hist-panel{display:flex;flex-direction:column}
-.hist-wrap{position:relative;flex:1;min-height:320px}
+.hist-wrap{height:clamp(208px,38svh,320px)}
 .hist-wrap canvas{width:100%;height:100%;display:block}
 .hist-foot{display:flex;justify-content:space-between;gap:12px;margin-top:14px;flex-wrap:wrap}
+@media (min-width:1181px) and (min-height:680px){
+  .atlas-grid:has(#histCanvas:not([hidden])){align-items:stretch}
+  .atlas-visuals:has(#histCanvas:not([hidden])){grid-template-rows:minmax(0,1fr) auto}
+  .hist-panel{display:flex;flex-direction:column}
+  .hist-wrap:has(canvas:not([hidden])){position:relative;flex:1;height:auto;min-height:320px;max-height:450px}
+  .hist-wrap canvas{position:absolute;inset:0}
+}
 
 /* ---------- gps1 ---------- */
-.gps-stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,2.4vw,28px);margin-bottom:28px}
+.gps-stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,2.4vw,28px);align-items:start;margin-bottom:28px}
 .fc-card{padding:clamp(24px,3vw,36px);overflow:hidden}
 .fc-card .fc-label{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
 .fc-card .fc-num{font-family:var(--disp);font-weight:620;font-size:clamp(56px,7vw,96px);line-height:1.05;letter-spacing:-.02em;margin:10px 0 4px;font-variation-settings:'opsz' 144}
@@ -353,8 +355,8 @@ main{position:relative;z-index:2}
 .xl-table .sA{color:var(--amber2);font-weight:500}
 .xl-table .sB{color:var(--cyan);font-weight:500}
 .xl-table .idx{color:var(--faint);font-size:10.5px}
-.xl-side{display:grid;gap:16px;margin-top:26px;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
-.evidence-compare{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.xl-side{display:grid;gap:16px;margin-top:26px;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);align-items:start}
+.evidence-compare{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
 .ev-card h3{font-family:var(--disp);font-size:18px;font-weight:620;margin-bottom:8px}
 .ev-card p{font-size:13px;color:var(--muted)}
 .ev-card .k{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:10px;display:inline-block;padding:3px 8px;border-radius:5px}
@@ -396,16 +398,17 @@ main{position:relative;z-index:2}
 
 /* ---------- capture frames ---------- */
 .dep-grid{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:clamp(20px,2.6vw,32px);align-items:start;margin-bottom:30px}
-.gateway{padding:16px;position:relative}
+.gateway{--capture-preview-height:clamp(160px,52svh,420px);padding:16px;position:relative}
 .gw-img{position:relative}
 .gw-img img{border-radius:10px;border:1px solid var(--line)}
-.gateway .ring{position:absolute;border:2px solid var(--amber);border-radius:9px;pointer-events:none;
-  box-shadow:0 0 0 4px rgba(245,184,64,.15),0 0 24px rgba(245,184,64,.3);animation:ringpulse 2.6s ease-in-out infinite}
-@keyframes ringpulse{50%{box-shadow:0 0 0 7px rgba(245,184,64,.07),0 0 30px rgba(245,184,64,.4)}}
-@media (prefers-reduced-motion:reduce){.gateway .ring{animation:none}}
-.gateway .cap{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--faint);text-transform:uppercase;margin-top:11px}
+.gateway .gw-img{max-width:calc(var(--capture-preview-height) * 666 / 532);
+  margin-inline:auto;border-radius:10px;overflow:hidden}
+.gateway .gw-img img{width:100%;border:0}
+.gateway .cap{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;
+  font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:12px}
 .gateway .cap b{color:var(--amber);font-weight:500}
-.gateway .arrow-note{font-size:13px;color:var(--muted);margin-top:10px;line-height:1.55}
+.gateway .cap a{color:var(--cyan)}
+.gateway .cap a:hover{color:var(--amber2)}
 .frame{border:1px solid var(--line2);border-radius:15px;overflow:hidden;background:var(--surface);box-shadow:0 24px 70px rgba(0,0,0,.5);min-width:0}
 .frame-bar{display:flex;align-items:center;gap:12px;padding:11px 15px;background:var(--surface2);border-bottom:1px solid var(--line)}
 .frame-dots{display:flex;gap:6px;flex-shrink:0}
@@ -430,7 +433,18 @@ main{position:relative;z-index:2}
   font-size:11.5px;font-weight:500;padding:9px 15px;border-radius:9px;transition:all .2s}
 .tabs button:hover{color:var(--text);border-color:var(--line2)}
 .tabs button[aria-selected="true"]{background:rgba(77,163,255,.12);border-color:rgba(77,163,255,.55);color:var(--blue);font-weight:600}
-.dep-facts{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:26px}
+#depmap .gateway{padding:0}
+#depmap .gateway .gw-img,#depmap .gateway .gw-img img{border-radius:0}
+.dep-grid .gateway .frame-bar a{font-size:11px;white-space:nowrap;flex-shrink:0}
+@media (min-width:1021px) and (min-height:680px){
+  .dep-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,1.78fr);row-gap:12px}
+  .dep-capture{display:contents}
+  #depTabs{grid-column:2;grid-row:1;margin-bottom:0}
+  .dep-grid .gateway{grid-column:1;grid-row:2}
+  #depPanel{grid-column:2;grid-row:2}
+  .dep-grid:has(#depTabs[hidden]){row-gap:0}
+}
+.dep-facts{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:start;margin-top:26px}
 .dep-fact h3{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:13px}
 .dep-fact .note{margin-top:8px;font-size:12px}
 .dep-fact .row{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;padding:6.5px 0;border-bottom:1px solid rgba(148,170,205,.08)}
@@ -574,7 +588,6 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
   .dep-facts,.sig-facts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .pipeline{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .papers{grid-template-columns:minmax(0,1fr)}
-  .evidence-compare{grid-template-columns:minmax(0,1fr)}
   .foot-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .gateway{max-width:420px}
   .atlas-grid>*,.gps-stage>*,.sig-grid>*,.xl-grid>*,.dep-grid>*,.bg-proof>*,.bg-net>*,.csn7>*,.xl-side>*,.papers>*,.pipeline>*,.dep-facts>*,.sig-facts>*,.bg-stats>*,.evidence-compare>*{min-width:0}
@@ -610,6 +623,7 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
   .chip{display:grid;align-content:start;gap:1px;padding:7px 10px}
   .hero-ctas{margin-top:22px;gap:9px}
   .hero-viz{height:320px;min-height:300px}
+  .hist-wrap{height:clamp(208px,62vw,260px)}
   .sig-stage{min-height:340px}
   .sig-stage .atlas-overview-label{display:none}
   .sig-stage svg:not([data-zoomed]) .atlas-picked-label{font-size:34px}
@@ -665,7 +679,7 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
 </nav>
 
 <div class="rail" id="rail" aria-label="Section navigation">
-  <a href="#top" data-l="Launch"></a><a href="#atlas" data-l="01 · Atlas"></a><a href="#gps1" data-l="02 · GPS1"></a>
+  <a href="#atlas" data-l="01 · Atlas"></a><a href="#gps1" data-l="02 · GPS1"></a>
   <a href="#signalosome" data-l="03 · Signalosome"></a><a href="#crosslinks" data-l="04 · Cross-links"></a>
   <a href="#evidence" data-l="05 · Evidence"></a><a href="#depmap" data-l="06 · DepMap"></a>
   <a href="#biogrid" data-l="07 · BioGRID"></a><a href="#sources" data-l="08 · Sources"></a><a href="#open" data-l="Open"></a>
@@ -677,20 +691,20 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
 <header class="hero">
   <div class="wrap hero-grid">
     <div>
-      <h1 class="rv" style="--d:.08s">COUPLrMap<span class="l2">Atlas<span class="dot">.</span></span></h1>
-      <p class="hero-lede rv" style="--d:.16s">Explore DIA measurements for <strong>7,021 OCIAML3 proteins</strong> under <strong>DW38 versus DMSO</strong>. COUPLrMap Atlas brings these measurements together with Reactome enrichment and a literature-derived human cysteine cross-link reference.</p>
-      <div class="hero-chips rv" style="--d:.24s">
+      <h1>COUPLrMap<span class="l2">Atlas<span class="dot">.</span></span></h1>
+      <p class="hero-lede">Explore DIA measurements for <strong>7,021 OCIAML3 proteins</strong> under <strong>DW38 versus DMSO</strong>. COUPLrMap Atlas brings these measurements together with Reactome enrichment and a literature-derived human cysteine cross-link reference.</p>
+      <div class="hero-chips">
         <span class="chip"><b data-count="7021">7,021</b> proteins</span>
         <span class="chip"><b data-count="267">267</b> enriched Reactome pathways · pooled FC &gt; 1</span>
         <span class="chip"><b data-count="1072">1,072</b> cross-linked site pairs</span>
         <span class="chip"><b data-count="419">419</b> network proteins</span>
       </div>
-      <div class="hero-ctas rv" style="--d:.32s">
+      <div class="hero-ctas">
         <a class="btn" href="#atlas">Begin the launch tour <span class="ar">↓</span></a>
         <a class="btn btn-ghost" href="https://jing1312.github.io/aml3-pathway-explorer/" target="_blank" rel="noopener noreferrer">Open COUPLrMap Atlas <span class="ar">↗</span></a>
       </div>
     </div>
-    <div class="hero-viz rv" style="--d:.2s">
+    <div class="hero-viz">
       <canvas id="heroCanvas" role="img" aria-label="Six mapped COP9 subunits with 14 observed protein pairs" hidden></canvas>
       <div class="viz-cap" id="heroVizCaption" hidden><b>COP9 REFERENCE SUBGRAPH</b> · 72 SITE CONNECTIONS</div>
       <p class="viz-fallback" id="heroFallback">Six mapped COP9 subunits share 72 site connections in the Cys reference. <a href="#signalosome">Read about the mapped subgraph</a>.</p>
@@ -702,7 +716,7 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
 <!-- ================= 01 ATLAS ================= -->
 <section class="chapter" id="atlas" style="--acc:var(--cyan)">
   <div class="wrap">
-    <div class="ch-head rv">
+    <div class="ch-head">
       <div class="ch-num">01</div>
       <div>
         <h2 class="ch-title">What the atlas <em>sees</em></h2>
@@ -711,17 +725,35 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
     </div>
     <div class="atlas-grid">
       <div class="metric-cards">
-        <div class="card metric-card rv">
+        <div class="card metric-card">
           <span class="tag tag-cyan">VIEW 1 · RATIO/EQUAL FC · POOLED</span>
           <h3>Pooled abundance across the whole gel</h3>
           <p>The minimum-imputed workbook reports the overall DW38-to-DMSO abundance ratio after pooling all gel slices. Molecular-weight fraction information is available from the per-fraction view.</p>
         </div>
-        <div class="card metric-card rv" style="--d:.08s">
+        <div class="card metric-card">
           <span class="tag tag-mag">VIEW 2 · INDIVIDUAL MAX FC · SINGLE FRACTION</span>
           <h3>Maximum fold change in one experimental fraction</h3>
           <p>The per-fraction workbook reports the maximum FC and the kDa band of the gel slice where it occurs. This measurement describes a single slice. The pooled ratio provides the whole-gel comparison.</p>
         </div>
-        <div class="card rv" style="--d:.14s">
+        <div class="atlas-mini">
+          <div class="mini-stat"><div class="n" data-count="267">267</div><div class="l">Enriched Reactome pathways · pooled FC &gt; 1</div></div>
+          <div class="mini-stat"><div class="n" data-count="5613">5,613</div><div class="l">Proteins with Individual Max FC and gel fraction</div></div>
+        </div>
+        <p class="note">Online <a class="source-link" href="https://reactome.org/" target="_blank" rel="noopener noreferrer">Reactome</a> release 98, 2026-12-06. At FDR &lt; 0.05, 267 pathways were enriched for pooled FC &gt; 1 and 175 for pooled FC &lt; 1, with 396 unique pathways across both groups.</p>
+      </div>
+      <div class="atlas-visuals">
+        <div class="card hist-panel">
+          <div class="card-t">The shape of the proteome · log₂ Ratio/Equal FC</div>
+          <div class="hist-wrap">
+            <canvas id="histCanvas" role="img" aria-label="Histogram of log2 Ratio/Equal fold change across 7,021 proteins" hidden></canvas>
+            <p class="viz-fallback" id="histFallback">The interactive histogram requires JavaScript and Atlas data. The pooled direction counts are listed below.</p>
+          </div>
+          <div class="hist-foot">
+            <span class="note">7,021 proteins · bin width 0.5 log₂</span>
+            <span class="note mono" style="color:var(--amber2)">GPS1 · 0.92× pooled FC</span>
+          </div>
+        </div>
+        <div class="card">
           <div class="card-t">Direction of change · Ratio/Equal FC</div>
           <div class="dir-bar">
             <div class="dir-track" aria-hidden="true">
@@ -734,22 +766,6 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
             </div>
           </div>
         </div>
-        <div class="atlas-mini">
-          <div class="mini-stat rv" style="--d:.18s"><div class="n" data-count="267">267</div><div class="l">Enriched Reactome pathways · pooled FC &gt; 1</div></div>
-          <div class="mini-stat rv" style="--d:.24s"><div class="n" data-count="5613">5,613</div><div class="l">Proteins with Individual Max FC and gel fraction</div></div>
-        </div>
-        <p class="note">Online <a class="source-link" href="https://reactome.org/" target="_blank" rel="noopener noreferrer">Reactome</a> release 98, 2026-12-06. At FDR &lt; 0.05, 267 pathways were enriched for pooled FC &gt; 1 and 175 for pooled FC &lt; 1, with 396 unique pathways across both groups.</p>
-      </div>
-      <div class="card hist-panel rv" style="--d:.1s">
-        <div class="card-t">The shape of the proteome · log2 Ratio/Equal FC</div>
-        <div class="hist-wrap">
-          <canvas id="histCanvas" role="img" aria-label="Histogram of log2 Ratio/Equal fold change across 7,021 proteins" hidden></canvas>
-          <p class="viz-fallback" id="histFallback">The interactive histogram requires JavaScript and Atlas data. The pooled direction counts are listed alongside this chart.</p>
-        </div>
-        <div class="hist-foot">
-          <span class="note">7,021 proteins · bin width 0.5 log₂</span>
-          <span class="note mono" style="color:var(--amber2)">GPS1 · 0.92× pooled FC</span>
-        </div>
       </div>
     </div>
   </div>
@@ -758,7 +774,7 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
 <!-- ================= 02 GPS1 ================= -->
 <section class="chapter" id="gps1" style="--acc:var(--magenta)">
   <div class="wrap">
-    <div class="ch-head rv">
+    <div class="ch-head">
       <div class="ch-num">02</div>
       <div>
         <h2 class="ch-title">GPS1 in two <em>data views</em></h2>
@@ -766,14 +782,14 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
       </div>
     </div>
     <div class="gps-stage">
-      <div class="card fc-card fc-calm rv">
+      <div class="card fc-card fc-calm">
         <div class="fc-label">Ratio / Equal FC · DW38 vs DMSO · pooled whole gel</div>
         <div class="fc-num" data-count="0.92" data-dec="2">0.92</div>
         <div class="fc-sub">Pooled ratio across the whole gel.</div>
         <div class="fc-track" aria-hidden="true"><div class="fc-fill" style="width:11.5%"></div></div>
         <div class="fc-scale">LINEAR 0–8× · 1× = EQUAL ABUNDANCE</div>
       </div>
-      <div class="card fc-card fc-hot rv" style="--d:.1s">
+      <div class="card fc-card fc-hot">
         <div class="fc-label">Individual max FC · single experimental fraction</div>
         <div class="fc-num" data-count="70.39" data-dec="2">70.39</div>
         <div class="fc-sub">Maximum FC reported in the per-fraction view.</div>
@@ -783,7 +799,7 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
       </div>
     </div>
     <div class="mass-grid">
-      <div class="card mass-card rv">
+      <div class="card mass-card">
         <div class="card-t">Theoretical mass and experimental fraction</div>
         <div class="mass-row">
           <div class="mass-cell">
@@ -797,12 +813,12 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
         </div>
         <p class="note" style="margin-top:16px;font-size:13.5px">The &gt;250 kDa slice where GPS1 reaches its maximum FC <b style="color:var(--text)">may suggest complex membership or other migration behaviour</b>. Establishing a complex state in this experiment would require additional evidence.</p>
       </div>
-      <div class="card capture-slim rv" style="--d:.08s">
+      <div class="card capture-slim">
         <img src="assets/img/redesign-bands.webp" width="606" height="262" alt="Page capture of the redesigned COUPLrMap Atlas band spectrum: gel slices 34 to over 250 kDa with the over-250 kDa slice highlighted for GPS1" loading="lazy">
         <div class="cap"><span><b>PAGE CAPTURE</b> · GEL-SLICE BANDS AT INDIVIDUAL MAX FC</span><a href="assets/full/redesign-panel.png" target="_blank" rel="noopener">VIEW FULL PROTEIN PANEL ↗</a></div>
       </div>
     </div>
-    <div class="card gps-id rv">
+    <div class="card gps-id">
       <span class="gene">GPS1</span>
       <span class="kv">UniProt <b>Q13098</b></span>
       <span class="kv">Aliases <b>CSN1 · COPS1</b></span>
@@ -810,8 +826,8 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
       <span class="kv">Locus <b>17q25.3</b></span>
       <span class="kv">Canonical mass <b>55.54 kDa</b></span>
     </div>
-    <p class="gps-bridge rv">The literature-derived Cys reference records <b>five proteins cross-linked to GPS1</b> under the conditions of the source studies.</p>
-    <div class="partner-tease rv" style="--d:.08s">
+    <p class="gps-bridge">The literature-derived Cys reference records <b>five proteins cross-linked to GPS1</b> under the conditions of the source studies.</p>
+    <div class="partner-tease">
       <span class="pt-chip">COPS2 <b>18</b></span><span class="pt-chip">COPS5 <b>11</b></span>
       <span class="pt-chip">COPS3 <b>9</b></span><span class="pt-chip">COPS4 <b>7</b></span>
       <span class="pt-chip">COPS6 <b>3</b></span>
@@ -823,7 +839,7 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
 <!-- ================= 03 SIGNALOSOME ================= -->
 <section class="chapter" id="signalosome" style="--acc:var(--amber)">
   <div class="wrap">
-    <div class="ch-head rv">
+    <div class="ch-head">
       <div class="ch-num">03</div>
       <div>
         <h2 class="ch-title">The COP9 <em>reference subgraph</em></h2>
@@ -875,22 +891,22 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
         </div>
       </div>
       <div class="sig-readout">
-        <div class="card ro-card rv" style="--d:.08s" id="readout" aria-live="polite" hidden></div>
-        <div class="card rv" style="--d:.14s">
+        <div class="card ro-card" id="readout" aria-live="polite" hidden></div>
+        <div class="card">
           <div class="card-t">How to read the network</div>
           <p class="note" style="font-size:13.5px">In <b style="color:var(--text)">Complex</b>, the hexagon arranges the six mapped proteins for comparison. Bond widths reflect the site-pair counts. <b style="color:var(--text)">Full Cys network</b> places these six proteins in the full reference of 419 proteins and 739 protein pairs.</p>
         </div>
       </div>
     </div>
     <div class="sig-facts">
-      <div class="sig-fact rv"><div class="n">6</div><div class="l">Mapped COP9 subunits</div></div>
-      <div class="sig-fact rv" style="--d:.06s"><div class="n">14<small>/15</small></div><div class="l">Possible pairs cross-linked</div></div>
-      <div class="sig-fact rv" style="--d:.12s"><div class="n" data-count="72">72</div><div class="l">Internal site connections</div></div>
-      <div class="sig-fact rv" style="--d:.18s"><div class="n">0</div><div class="l">Observed edges from these six to other mapped proteins</div></div>
+      <div class="sig-fact"><div class="n">6</div><div class="l">Mapped COP9 subunits</div></div>
+      <div class="sig-fact"><div class="n">14<small>/15</small></div><div class="l">Possible pairs cross-linked</div></div>
+      <div class="sig-fact"><div class="n" data-count="72">72</div><div class="l">Internal site connections</div></div>
+      <div class="sig-fact"><div class="n">0</div><div class="l">Observed edges from these six to other mapped proteins</div></div>
     </div>
-    <p class="sig-note rv"><b>71 of the 72</b> internal site pairs come from PXD014673 (BMSO). One COPS4–COPS6 site pair comes from PXD037443 (DBrASO). The dashed COPS3–COPS4 line marks the one unobserved pair among the six. In <b>By chemistry</b> mode, amber represents BMSO, cyan represents DBrASO, and a gradient indicates both.</p>
-    <p class="sig-note rv" style="--d:.06s;margin-top:12px">The outgoing-edge count uses the full mapped Cys reference, with endpoints matched by exact human UniProt accession. Ten unresolved COPS7A|COPS7B records were omitted from network edges. This count describes the available mapped observations. UniProt, BioGRID and DepMap provide additional context on subunits, interactions and functional associations.</p>
-    <div class="rv" style="margin-top:26px">
+    <p class="sig-note"><b>71 of the 72</b> internal site pairs come from PXD014673 (BMSO). One COPS4–COPS6 site pair comes from PXD037443 (DBrASO). The dashed COPS3–COPS4 line marks the one unobserved pair among the six. In <b>By chemistry</b> mode, amber represents BMSO, cyan represents DBrASO, and a gradient indicates both.</p>
+    <p class="sig-note" style="margin-top:12px">The outgoing-edge count uses the full mapped Cys reference, with endpoints matched by exact human UniProt accession. Ten unresolved COPS7A|COPS7B records were omitted from network edges. This count describes the available mapped observations. UniProt, BioGRID and DepMap provide additional context on subunits, interactions and functional associations.</p>
+    <div style="margin-top:26px">
       <div class="frame">
         <div class="frame-bar">
           <div class="frame-dots"><i></i><i></i><i></i></div>
@@ -910,7 +926,7 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
 <!-- ================= 04 CROSS-LINKS ================= -->
 <section class="chapter" id="crosslinks" style="--acc:var(--cyan)">
   <div class="wrap">
-    <div class="ch-head rv">
+    <div class="ch-head">
       <div class="ch-num">04</div>
       <div>
         <h2 class="ch-title">Evidence at <em>residue</em> resolution</h2>
@@ -922,7 +938,7 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
         <div class="card-t" style="margin-bottom:12px">GPS1 cross-link partners · 48 site connections</div>
         <div class="xl-list" id="xlList" role="tablist" aria-label="GPS1 cross-link partners" aria-orientation="vertical" hidden></div>
         <p class="note" id="xlFallback">The interactive residue table requires JavaScript and Atlas data. The five partner counts are listed in the GPS1 chapter.</p>
-        <div class="honesty rv" style="margin-top:18px">
+        <div class="honesty" style="margin-top:18px">
           <div class="ic"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="9" r="7.2"/><path d="M9 5.4v4.2M9 12.4v.2"/></svg></div>
           <div>
             <h3>Literature-derived reference</h3>
@@ -930,7 +946,7 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
           </div>
         </div>
       </div>
-      <div class="card xl-detail rv" id="xlPanel" role="tabpanel" style="--d:.08s" hidden>
+      <div class="card xl-detail" id="xlPanel" role="tabpanel" hidden>
         <div class="xl-head" id="xlHead"></div>
         <div class="xl-sites" id="xlSites"></div>
         <p class="xl-scroll-hint" id="xlScrollHint">Scroll the table for all sites and study details.</p>
@@ -944,18 +960,18 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
     </div>
     <div class="xl-side">
       <div class="evidence-compare">
-        <div class="card ev-card ev-cys rv">
+        <div class="card ev-card ev-cys">
           <span class="k">Cys XL-MS reference</span>
           <h3>Residue-level proximity</h3>
           <p>1,072 mapped cysteine site pairs from two published human cross-linking studies.</p>
         </div>
-        <div class="card ev-card ev-bg rv" style="--d:.07s">
+        <div class="card ev-card ev-bg">
           <span class="k">BioGRID curated record</span>
           <h3>Gene-level interactions</h3>
           <p>For GPS1: 266 interactors across 161 publications, physical and genetic. Curated from the literature — a different evidence type, kept separate and labeled in the atlas.</p>
         </div>
       </div>
-      <div class="card capture-slim rv" style="--d:.12s">
+      <div class="card capture-slim">
         <img src="assets/img/redesign-partners.webp" width="666" height="512" alt="Page capture of the redesigned COUPLrMap Atlas protein panel showing the COPS2 cross-link partner card with its fold change, link count and cysteine site pairs labelled BMSO and PXD014673" loading="lazy">
         <div class="cap"><span><b>PAGE CAPTURE</b> · REDESIGNED PROTEIN PANEL · PARTNER SITES</span><a href="assets/full/redesign-panel.png" target="_blank" rel="noopener">VIEW FULL PROTEIN PANEL ↗</a></div>
       </div>
@@ -966,14 +982,14 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
 <!-- ================= 05 EVIDENCE ================= -->
 <section class="chapter" id="evidence" style="--acc:var(--violet)">
   <div class="wrap">
-    <div class="ch-head rv">
+    <div class="ch-head">
       <div class="ch-num">05</div>
       <div>
         <h2 class="ch-title">Two independent lines, <em>one agreement</em></h2>
         <p class="ch-lede">DepMap's RNAi co-dependency ranking uses correlations between gene-effect profiles across cell lines. <strong>Four of GPS1's five mapped cross-link partners appear in the top five</strong> in the DEMETER2 snapshot.</p>
       </div>
     </div>
-    <div class="card conv-stage rv">
+    <div class="card conv-stage">
       <div class="conv-cols" id="convCols" hidden>
         <div class="conv-col" id="convLeft">
           <div class="conv-col-h"><b>XL-MS cross-link partners</b>site connections to GPS1</div>
@@ -990,7 +1006,7 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
         <p><b>COPS2, COPS4, COPS5 and COPS6</b> appear in both lists. COPS3 has cross-links but no top-5 co-dependency; COPS8 co-depends but has no GPS1 cross-link in the reference. The overlap is a hypothesis-generating observation: the two assays measure different properties, and agreement between them prioritises follow-up rather than establishing a mechanism.</p>
       </div>
     </div>
-    <div class="disclaimer rv">
+    <div class="disclaimer">
       <div class="ic">!</div>
       <div>
         <h3>What each source measures</h3>
@@ -1003,7 +1019,7 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
 <!-- ================= 06 DEPMAP ================= -->
 <section class="chapter" id="depmap" style="--acc:var(--blue)">
   <div class="wrap">
-    <div class="ch-head rv">
+    <div class="ch-head">
       <div class="ch-num">06</div>
       <div>
         <h2 class="ch-title">The dependency <em>landscape</em></h2>
@@ -1011,15 +1027,16 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
       </div>
     </div>
     <div class="dep-grid">
-      <div class="card gateway rv">
-        <div class="gw-img">
-          <img src="assets/img/redesign-panel.webp" width="666" height="1212" alt="GPS1 panel with pooled and individual fold changes, theoretical mass, experimental fraction and resource links, with DepMap highlighted" loading="lazy">
-          <div class="ring" style="left:4.9%;top:94%;width:28.3%;height:4.7%"></div>
+      <div class="frame gateway">
+        <div class="frame-bar">
+          <span class="frame-url">COUPLrMap Atlas · GPS1 panel</span>
+          <a class="source-link" href="assets/full/redesign-panel.png" target="_blank" rel="noopener">View full panel ↗</a>
         </div>
-        <div class="cap"><b>PAGE CAPTURE</b> · REDESIGNED COUPLrMap ATLAS · GPS1 PANEL</div>
-         <p class="arrow-note">The panel links to human records in DepMap, BioGRID and UniProt and keeps both fold changes, the theoretical mass and the experimental fraction in view.</p>
+        <div class="gw-img">
+          <img src="assets/img/gps1-depmap-links.webp" width="666" height="532" alt="GPS1 panel excerpt showing the experimental fraction and the highlighted DepMap button" loading="lazy">
+        </div>
       </div>
-      <div class="rv" style="--d:.08s">
+      <div class="dep-capture">
         <div class="tabs" role="tablist" aria-label="DepMap GPS1 page tabs" id="depTabs" hidden>
           <button role="tab" aria-selected="true" data-tab="overview">Overview</button>
           <button role="tab" aria-selected="false" data-tab="perturbation">Perturbation Effects</button>
@@ -1046,7 +1063,7 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
       </div>
     </div>
     <div class="dep-facts">
-      <div class="card dep-fact rv">
+      <div class="card dep-fact">
         <h3>Gene identity</h3>
         <div class="row"><span class="k">Name</span><span class="v">G protein pathway suppressor 1</span></div>
         <div class="row"><span class="k">Aliases</span><span class="v">CSN1 · COPS1</span></div>
@@ -1054,20 +1071,20 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
         <div class="row"><span class="k">Ensembl</span><span class="v">ENSG00000169727</span></div>
         <div class="row"><span class="k">Entrez</span><span class="v">2873</span></div>
       </div>
-      <div class="card dep-fact rv" style="--d:.06s">
+      <div class="card dep-fact">
         <h3>Cell-line dependency</h3>
         <div class="row"><span class="k">CRISPR · 26Q3+Score / Chronos</span><span class="v">1,334 / 1,361</span></div>
         <div class="row"><span class="k"></span><span class="v"><span class="badge-ess">COMMON ESSENTIAL</span></span></div>
         <div class="row"><span class="k">RNAi · DEMETER2</span><span class="v">590 / 711</span></div>
         <div class="row"><span class="k"></span><span class="v"><span class="badge-ess">COMMON ESSENTIAL</span></span></div>
       </div>
-      <div class="card dep-fact rv" style="--d:.12s">
+      <div class="card dep-fact">
         <h3>Prediction performance</h3>
         <div class="row"><span class="k">CRISPR · 26Q3+Score / Chronos</span><span class="v">Percentile 88.5 · r = 0.310</span></div>
         <div class="row"><span class="k">RNAi · DEMETER2</span><span class="v">Percentile 96.1 · r = 0.438</span></div>
         <p class="note">Percentiles rank prediction performance within the corresponding DepMap model results.</p>
       </div>
-      <div class="card dep-fact rv" style="--d:.18s">
+      <div class="card dep-fact">
         <h3>Target tractability</h3>
         <div class="row"><span class="k">Bioactive compounds</span><span class="v no">No</span></div>
         <div class="row"><span class="k">Druggable structure</span><span class="v yes">Yes</span></div>
@@ -1075,11 +1092,11 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
         <div class="row"><span class="k">Enzyme</span><span class="v no">No</span></div>
       </div>
     </div>
-    <div class="inspect-chips rv">
+    <div class="inspect-chips">
       <span>Gene information</span><span>Cell-line dependencies</span><span>Co-dependencies</span>
       <span>Expression</span><span>Copy number</span><span>Mutations</span>
     </div>
-    <div class="module-cta rv">
+    <div class="module-cta">
       <a class="btn" id="depLive" href="https://depmap.org/portal/gene/GPS1?tab=overview" target="_blank" rel="noopener noreferrer"><span id="depLiveLabel">Open Overview on DepMap</span> <span class="ar">↗</span></a>
       <p class="note">DepMap GPS1 captures verified 2026-12-05. The active tab opens the corresponding live view. DepMap may request browser verification.</p>
     </div>
@@ -1089,7 +1106,7 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
 <!-- ================= 07 BIOGRID ================= -->
 <section class="chapter" id="biogrid" style="--acc:var(--green)">
   <div class="wrap">
-    <div class="ch-head rv">
+    <div class="ch-head">
       <div class="ch-num">07</div>
       <div>
         <h2 class="ch-title">The curated <em>interaction record</em></h2>
@@ -1097,15 +1114,13 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
       </div>
     </div>
     <div class="bg-proof">
-      <div class="card gateway rv">
+      <div class="card gateway">
         <div class="gw-img">
-          <img src="assets/img/redesign-panel.webp" width="666" height="1212" alt="Page capture of the redesigned COUPLrMap Atlas GPS1 panel with the BioGRID handoff button highlighted beside DepMap and UniProt" loading="lazy">
-          <div class="ring" style="left:35.4%;top:94%;width:28.3%;height:4.7%"></div>
+          <img src="assets/img/gps1-biogrid-links.webp" width="666" height="532" alt="GPS1 panel excerpt showing the experimental fraction and the highlighted BioGRID button" loading="lazy">
         </div>
-        <div class="cap"><b>PAGE CAPTURE</b> · REDESIGNED COUPLrMap ATLAS · GPS1 PANEL</div>
-        <p class="arrow-note">The BioGRID handoff is restricted to Homo sapiens (taxon 9606) before it leaves the atlas; UniProt and PRIDE handoffs sit beside it.</p>
+        <div class="cap"><span><b>GPS1 PANEL</b> · Resource links</span><a href="assets/full/redesign-panel.png" target="_blank" rel="noopener">View full panel ↗</a></div>
       </div>
-      <div class="card bg-header-img rv" style="--d:.07s">
+      <div class="card bg-header-img">
         <div class="gw-img">
           <img src="assets/img/biogrid-header.webp" width="1370" height="356" alt="Cropped page capture of the BioGRID result header showing GPS1, aliases COPS1 and CSN1, and the species label Homo sapiens" loading="lazy">
           <div class="ring" style="left:84.5%;top:9%;width:15%;height:14%"></div>
@@ -1114,7 +1129,7 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
         <p class="arrow-note">The result page itself confirms the species: <b style="color:var(--green)">Homo sapiens</b>, top right of the GPS1 card.</p>
       </div>
     </div>
-    <div class="rv">
+    <div>
       <div class="frame">
         <div class="frame-bar">
           <div class="frame-dots"><i></i><i></i><i></i></div>
@@ -1129,16 +1144,16 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
       </div>
     </div>
     <div class="bg-stats" style="margin-top:26px">
-      <div class="bg-stat rv"><div class="n" data-count="266">266</div><div class="l">Proteins / genes</div></div>
-      <div class="bg-stat rv" style="--d:.06s"><div class="n" data-count="161">161</div><div class="l">Publications</div></div>
-      <div class="bg-stat rv" style="--d:.12s"><div class="n" data-count="476">476</div><div class="l">Curated interactions</div></div>
+      <div class="bg-stat"><div class="n" data-count="266">266</div><div class="l">Proteins / genes</div></div>
+      <div class="bg-stat"><div class="n" data-count="161">161</div><div class="l">Publications</div></div>
+      <div class="bg-stat"><div class="n" data-count="476">476</div><div class="l">Curated interactions</div></div>
     </div>
-    <div class="card bg-evi rv" style="margin-top:16px">
+    <div class="card bg-evi" style="margin-top:16px">
       <div class="card-t">Interactors by evidence class · as reported on the GPS1 summary page</div>
       <div id="eviBars"></div>
     </div>
     <div class="bg-net">
-      <div class="rv">
+      <div>
         <div class="frame">
           <div class="frame-bar">
             <div class="frame-dots"><i></i><i></i><i></i></div>
@@ -1152,7 +1167,7 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
           </div>
         </div>
       </div>
-      <div class="card bg-net-facts rv" style="--d:.08s">
+      <div class="card bg-net-facts">
         <div class="card-t">Network statistics</div>
         <div class="row"><span class="k">Total nodes</span><span class="v">266</span></div>
         <div class="row"><span class="k">Total edges</span><span class="v">1,873</span></div>
@@ -1163,7 +1178,7 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
         <p class="note" style="margin-top:10px">BioGRID blocks cross-origin embedding (X-Frame-Options), so the real pages are shown as verified captures.</p>
       </div>
     </div>
-    <div class="module-cta rv">
+    <div class="module-cta">
       <a class="btn" href="https://thebiogrid.org/109131/summary/homo-sapiens/gps1.html" target="_blank" rel="noopener noreferrer">Open GPS1 on BioGRID <span class="ar">↗</span></a>
       <p class="note">Direct link to the exact Homo sapiens result page shown above.</p>
     </div>
@@ -1173,7 +1188,7 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
 <!-- ================= 08 SOURCES ================= -->
 <section class="chapter" id="sources" style="--acc:var(--violet)">
   <div class="wrap">
-    <div class="ch-head rv">
+    <div class="ch-head">
       <div class="ch-num">08</div>
       <div>
         <h2 class="ch-title">Where the cross-links <em>come from</em></h2>
@@ -1181,7 +1196,7 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
       </div>
     </div>
     <div class="papers">
-      <div class="card paper rv">
+      <div class="card paper">
         <span class="jr">PNAS · 2020 · PXD014673</span>
         <h3>Structural dynamics of the human COP9 signalosome revealed by cross-linking mass spectrometry and integrative modeling</h3>
         <p class="auth">Gutierrez et al.</p>
@@ -1190,7 +1205,7 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
         <a class="btn btn-ghost btn-sm doi" href="https://doi.org/10.1073/pnas.1915542117" target="_blank" rel="noopener noreferrer">Read the paper <span class="ar">↗</span></a>
         <div class="paper-links"><a class="source-link" href="https://pubmed.ncbi.nlm.nih.gov/32034103/" target="_blank" rel="noopener noreferrer">PubMed</a><a class="source-link" href="https://www.ebi.ac.uk/pride/archive/projects/PXD014673" target="_blank" rel="noopener noreferrer">PRIDE PXD014673</a></div>
       </div>
-      <div class="card paper rv" style="--d:.08s">
+      <div class="card paper">
         <span class="jr">Analytical Chemistry · 2023 · PXD037443</span>
         <h3>Exploring an Alternative Cysteine-Reactive Chemistry to Enable Proteome-Wide PPI Analysis by Cross-Linking Mass Spectrometry</h3>
         <p class="auth">Jiao et al.</p>
@@ -1201,35 +1216,35 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
       </div>
     </div>
     <div class="pipeline">
-      <div class="pipe-step rv">
+      <div class="pipe-step">
         <div class="pn"><svg viewBox="0 0 18 18" fill="none" stroke-width="1.5"><ellipse cx="9" cy="4.5" rx="6.5" ry="2.5"/><path d="M2.5 4.5v9c0 1.4 2.9 2.5 6.5 2.5s6.5-1.1 6.5-2.5v-9M2.5 9c0 1.4 2.9 2.5 6.5 2.5s6.5-1.1 6.5-2.5"/></svg>STEP 1</div>
         <h4>Source datasets</h4>
         <p>Two ProteomeXchange deposits of <b>human</b> XL-MS: PXD014673 (BMSO) and PXD037443 (DBrASO).</p>
       </div>
-      <div class="pipe-step rv" style="--d:.06s">
+      <div class="pipe-step">
         <div class="pn"><svg viewBox="0 0 18 18" fill="none" stroke-width="1.5"><path d="M3 2.5h12M5 2.5v5l-2.5 6a1.6 1.6 0 0 0 1.5 2.2h10a1.6 1.6 0 0 0 1.5-2.2l-2.5-6v-5"/></svg>STEP 2</div>
         <h4>Extraction</h4>
         <p>Cysteine–cysteine site pairs are extracted with their <b>cross-linker chemistry</b> and source study.</p>
       </div>
-      <div class="pipe-step rv" style="--d:.12s">
+      <div class="pipe-step">
         <div class="pn"><svg viewBox="0 0 18 18" fill="none" stroke-width="1.5"><circle cx="9" cy="9" r="6.5"/><circle cx="9" cy="9" r="2.6"/><path d="M9 1v3M9 14v3M1 9h3M14 9h3"/></svg>STEP 3</div>
         <h4>Protein mapping</h4>
         <p>Endpoints match by <b>exact human UniProt accession</b> — no isoform merging, no gene-level merging. CSN1–CSN6 labels resolve via the accession table shipped with the data.</p>
       </div>
-      <div class="pipe-step rv" style="--d:.18s">
+      <div class="pipe-step">
         <div class="pn"><svg viewBox="0 0 18 18" fill="none" stroke-width="1.5"><path d="M14.5 3.5h-11l5 5.5-5 5.5h11"/></svg>STEP 4</div>
         <h4>Aggregation</h4>
         <p><b>71 + 1,001 = 1,072</b> site connections · <b>739</b> protein pairs · <b>419</b> uniquely mapped human proteins.</p>
       </div>
     </div>
     <div class="csn7">
-      <div class="card rv">
+      <div class="card">
         <div class="card-t">The CSN7 ambiguity · kept honest</div>
         <p style="font-size:14px;color:var(--muted)">Of the 81 selected Cys records from PXD014673, <b style="color:var(--text)">10 carry an unresolved <span class="mono">COPS7A|COPS7B</span> label</b>. The mapped network includes the 71 records with resolved endpoints.</p>
         <div class="csn7-bar"><div class="csn7-ok">71 mapped</div><div class="csn7-amb">10</div></div>
         <p class="note mono">BMSO SELECTION · 71 MAPPED + 10 AMBIGUOUS</p>
       </div>
-      <div class="honesty rv" style="--d:.08s;margin-top:0">
+      <div class="honesty" style="margin-top:0">
         <div class="ic"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 2 15.5 14.5H2.5z"/><path d="M9 7v3.4M9 12.6v.2"/></svg></div>
         <div>
           <h4>A reference layer, clearly labeled</h4>
@@ -1243,15 +1258,15 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
 <!-- ================= OPEN ================= -->
 <section class="open" id="open">
   <div class="wrap">
-    <h2 class="rv">The workbench is <em>online.</em></h2>
-    <p class="sub rv" style="--d:.08s">This page is a public presentation artifact; the workbench itself is reachable at the link below. The measurements behind it come from the <b>OCIAML3 DW38/DMSO DIA experiment</b>, canonical masses from <b>UniProtKB</b>, cross-links from <b>two published human XL-MS studies</b>, and dependency and interaction context from <b>DepMap and BioGRID</b>. Each layer keeps its source labelled.</p>
-    <div class="open-ctas rv" style="--d:.16s">
+    <h2>The workbench is <em>online.</em></h2>
+    <p class="sub">This page is a public presentation artifact; the workbench itself is reachable at the link below. The measurements behind it come from the <b>OCIAML3 DW38/DMSO DIA experiment</b>, canonical masses from <b>UniProtKB</b>, cross-links from <b>two published human XL-MS studies</b>, and dependency and interaction context from <b>DepMap and BioGRID</b>. Each layer keeps its source labelled.</p>
+    <div class="open-ctas">
       <a class="btn" href="https://jing1312.github.io/aml3-pathway-explorer/" target="_blank" rel="noopener noreferrer" style="font-size:16px;padding:16px 30px">Open COUPLrMap Atlas <span class="ar">↗</span></a>
       <a class="btn btn-ghost" href="https://depmap.org/portal/gene/GPS1?tab=overview" target="_blank" rel="noopener noreferrer">DepMap · GPS1 <span class="ar">↗</span></a>
       <a class="btn btn-ghost" href="https://thebiogrid.org/109131/summary/homo-sapiens/gps1.html" target="_blank" rel="noopener noreferrer">BioGRID · GPS1 <span class="ar">↗</span></a>
       <a class="btn btn-ghost" href="https://www.uniprot.org/uniprotkb/Q13098/entry" target="_blank" rel="noopener noreferrer">UniProt · Q13098 <span class="ar">↗</span></a>
     </div>
-    <div class="open-stats rv" style="--d:.22s">
+    <div class="open-stats">
       <div class="os"><div class="n">7,021</div><div class="l">Proteins</div></div>
       <div class="os"><div class="n">267</div><div class="l">Enriched pathways · pooled FC &gt; 1</div></div>
       <div class="os"><div class="n">419</div><div class="l">Network proteins</div></div>
@@ -1352,16 +1367,6 @@ function showTip(html, x, y){
   tip.style.left = Math.max(8, lx) + 'px'; tip.style.top = Math.max(8, ly) + 'px';
 }
 function hideTip(){ tip.classList.remove('on'); }
-
-/* ---------- progressive entrance animation ---------- */
-const io = new IntersectionObserver(es => {
-  for (const e of es) if (e.isIntersecting){
-    e.target.classList.add('in');
-    if (e.target.classList.contains('hist-panel') && !$('#histCanvas').hidden) drawHist(true);
-    io.unobserve(e.target);
-  }
-}, { threshold: 0.18 });
-$$('.rv').forEach(el => io.observe(el));
 
 /* ---------- nav / scrollspy / progress ---------- */
 const sections = ['top','atlas','gps1','signalosome','crosslinks','evidence','depmap','biogrid','sources','open'];
@@ -1603,66 +1608,52 @@ addEventListener('keydown', e => {
 })();
 
 /* ---------- histogram ---------- */
-let histAnimated = false;
-function drawHist(animate){
+function drawHist(){
   const cv = $('#histCanvas');
   if (cv.hidden) return;
   const ctx = cv.getContext('2d');
-  const r = cv.parentElement.getBoundingClientRect();
+  const { width: W, height: H } = cv.parentElement.getBoundingClientRect();
+  if (!W || !H) return;
   const dpr = Math.min(2, devicePixelRatio || 1);
-  const W = r.width, H = Math.max(300, r.height);
-  cv.width = W * dpr; cv.height = H * dpr;
-  cv.style.height = H + 'px';
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+  ctx.setTransform(cv.width / W, 0, 0, cv.height / H, 0, 0);
   const { bin, min, bins } = D.histogram;
   const max = Math.max(...bins);
   const padL = 40, padR = 14, padT = 26, padB = 48;
   const iw = W - padL - padR, ih = H - padT - padB;
   const bw = iw / bins.length;
-  const t0 = performance.now();
-  function render(prog){
-    ctx.clearRect(0, 0, W, H);
-    ctx.font = '500 10px "IBM Plex Mono"'; ctx.fillStyle = '#7A8AA3'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
-    for (let g = 0; g <= 4; g++){
-      const v = max * g / 4, y = padT + ih - (v / max) * ih;
-      ctx.fillText(fmt(Math.round(v)), padL - 8, y);
-      ctx.strokeStyle = 'rgba(148,170,205,.08)'; ctx.lineWidth = 1;
-      ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
-    }
-    bins.forEach((c, i) => {
-      const center = min + (i + 0.5) * bin;
-      const h = (c / max) * ih * prog;
-      const x = padL + i * bw, y = padT + ih - h;
-      const col = center < 0 ? '#3BE8CD' : '#FF5C9E';
-      const grad = ctx.createLinearGradient(0, y, 0, padT + ih);
-      grad.addColorStop(0, col); grad.addColorStop(1, col + '33');
-      ctx.fillStyle = grad;
-      ctx.fillRect(x + 1, y, Math.max(1, bw - 2), h);
-    });
-    // zero axis + GPS1 marker
-    const zx = padL + ((0 - min) / (bin * bins.length)) * iw;
-    ctx.strokeStyle = 'rgba(234,240,250,.4)'; ctx.setLineDash([3, 4]);
-    ctx.beginPath(); ctx.moveTo(zx, padT - 6); ctx.lineTo(zx, padT + ih); ctx.stroke(); ctx.setLineDash([]);
-    const gx = padL + ((D.gps1.log2 - min) / (bin * bins.length)) * iw;
-    ctx.strokeStyle = '#F5B840'; ctx.lineWidth = 1.6;
-    ctx.beginPath(); ctx.moveTo(gx, padT - 10); ctx.lineTo(gx, padT + ih); ctx.stroke();
-    ctx.fillStyle = '#F5B840'; ctx.textAlign = 'left'; ctx.font = '600 10px "IBM Plex Mono"';
-    ctx.fillText(`GPS1 · ${D.gps1.ratioFc.toFixed(2)}`, gx + 6, padT - 12);
-    ctx.fillStyle = '#7A8AA3'; ctx.textAlign = 'center'; ctx.font = '500 10px "IBM Plex Mono"';
-    for (let v = -12; v <= 12; v += 4){
-      const x = padL + ((v - min) / (bin * bins.length)) * iw;
-      ctx.fillText((v > 0 ? '+' : '') + v, x, padT + ih + 16);
-    }
-    ctx.fillText('log2 RATIO/EQUAL FC', padL + iw / 2, padT + ih + 34);
+  ctx.font = '500 10px "IBM Plex Mono"'; ctx.fillStyle = '#7A8AA3'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+  for (let g = 0; g <= 4; g++){
+    const v = max * g / 4, y = padT + ih - (v / max) * ih;
+    ctx.fillText(fmt(Math.round(v)), padL - 8, y);
+    ctx.strokeStyle = 'rgba(148,170,205,.08)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
   }
-  if (animate && !RM && !histAnimated){
-    histAnimated = true;
-    (function step(t){
-      const p = Math.min(1, (t - t0) / 1000);
-      render(1 - Math.pow(1 - p, 3));
-      if (p < 1) requestAnimationFrame(step);
-    })(t0);
-  } else render(1);
+  bins.forEach((c, i) => {
+    const center = min + (i + 0.5) * bin;
+    const h = (c / max) * ih;
+    const x = padL + i * bw, y = padT + ih - h;
+    const col = center < 0 ? '#3BE8CD' : '#FF5C9E';
+    const grad = ctx.createLinearGradient(0, y, 0, padT + ih);
+    grad.addColorStop(0, col); grad.addColorStop(1, col + '33');
+    ctx.fillStyle = grad;
+    ctx.fillRect(x + 1, y, Math.max(1, bw - 2), h);
+  });
+  // zero axis + GPS1 marker
+  const zx = padL + ((0 - min) / (bin * bins.length)) * iw;
+  ctx.strokeStyle = 'rgba(234,240,250,.4)'; ctx.setLineDash([3, 4]);
+  ctx.beginPath(); ctx.moveTo(zx, padT - 6); ctx.lineTo(zx, padT + ih); ctx.stroke(); ctx.setLineDash([]);
+  const gx = padL + ((D.gps1.log2 - min) / (bin * bins.length)) * iw;
+  ctx.strokeStyle = '#F5B840'; ctx.lineWidth = 1.6;
+  ctx.beginPath(); ctx.moveTo(gx, padT - 10); ctx.lineTo(gx, padT + ih); ctx.stroke();
+  ctx.fillStyle = '#F5B840'; ctx.textAlign = 'left'; ctx.font = '600 10px "IBM Plex Mono"';
+  ctx.fillText(`GPS1 · ${D.gps1.ratioFc.toFixed(2)}`, gx + 6, padT - 12);
+  ctx.fillStyle = '#7A8AA3'; ctx.textAlign = 'center'; ctx.font = '500 10px "IBM Plex Mono"';
+  for (let v = -12; v <= 12; v += 4){
+    const x = padL + ((v - min) / (bin * bins.length)) * iw;
+    ctx.fillText((v > 0 ? '+' : '') + v, x, padT + ih + 16);
+  }
+  ctx.fillText('log2 RATIO/EQUAL FC', padL + iw / 2, padT + ih + 34);
   cv.onpointermove = e => {
     const rect = cv.getBoundingClientRect();
     const mx = e.clientX - rect.left;
@@ -1682,10 +1673,11 @@ if (D?.histogram?.bins?.length && D.gps1 && $('#histCanvas').getContext('2d')){
   const canvas = $('#histCanvas');
   canvas.hidden = false;
   $('#histFallback').hidden = true;
+  drawHist();
   let histResizeT;
   new ResizeObserver(() => {
     clearTimeout(histResizeT);
-    histResizeT = setTimeout(() => drawHist(false), 120);
+    histResizeT = setTimeout(drawHist, 120);
   }).observe(canvas.parentElement);
 }
 

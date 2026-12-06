@@ -3,7 +3,8 @@
 **Event:** Couplr Atlas product launch · OCIAML3 edition
 **Runtime:** ~12 minutes spoken, plus live interaction pauses
 **Companion artifact:** `index.html` (this folder). Scroll the page top to bottom; the script follows the page exactly.
-**Presenter controls:** `←` / `→` jump between sections. Every interactive panel mentioned below is live on the page — the cues marked **[ACTION]** are things you actually do on stage.
+**Live product:** <https://jing1312.github.io/aml3-pathway-explorer/> (redesign: studio-light workbench, kDa gel-slice bands, theoretical masses, Cys Interactome).
+**Presenter controls:** `←` / `→` jump between sections. Every interactive panel mentioned below is live on the page — the cues marked **[ACTION]** are things you actually do on stage. The signalosome panel carries a full instrument strip (view, labels, pulses, bond colour, five sliders, export, reset); feel free to play with it live.
 
 > Delivery note: the page is dark and cinematic; give each reveal a beat before speaking over it. All figures spoken here are verified against the source data (`data/proteins.json`, `data/cys-interactions.json`) or against the verified page captures. Do not round numbers up in speech — say them as written.
 
@@ -19,7 +20,7 @@ Every proteomics dataset answers the question we asked it. If we ask *"how much 
 
 Today we're launching a tool that asks a second question of the same data: *"what is each protein touching?"*
 
-This is **Couplr Atlas**. One cell line — **OCIAML3**, a human acute myeloid leukemia line — read as a network of evidence. **Seven thousand and twenty-one proteins** measured by DIA proteomics. **Two hundred and sixty-seven Reactome pathways.** And beside the measurements, a reference layer of **one thousand and seventy-two cysteine cross-link site connections** drawn from published human cross-linking mass spectrometry.
+This is **Couplr Atlas**. One cell line — **OCIAML3**, a human acute myeloid leukemia line, treated with **DW38 against a DMSO control** — read as a network of evidence. **Seven thousand and twenty-one proteins** measured by DIA proteomics. **Two hundred and sixty-seven Reactome pathways.** And beside the measurements, a reference layer of **one thousand and seventy-two cysteine cross-link site connections** drawn from published human cross-linking mass spectrometry.
 
 The structure you see rendering on the right is not decoration. It is six proteins and seventy-two real cross-linked site connections from the data. By the end of this talk you will know why it is the cleanest thing in the entire network — and why that matters.
 
@@ -33,9 +34,9 @@ The structure you see rendering on the right is not decoration. It is six protei
 
 The atlas keeps two measurements side by side for every protein, and the distinction is the whole design.
 
-The first is **Ratio/Equal fold change** — pooled abundance change across the whole fractionation, from the min-imputed workbook. It tells you whether a protein goes up or down *on average*. It carries no information about *where* in the fractionation the change happens.
+The first is **Ratio/Equal fold change** — pooled abundance change across the whole gel, from the min-imputed workbook. It tells you whether a protein goes up or down *on average*. It carries no information about *where* in the separation the change happens.
 
-The second is **individual max fold change** — the largest change seen in any single fraction, together with the fraction where it occurs. It tells you whether a protein spikes or relocates somewhere the average hides.
+The second is **individual max fold change** — the largest change seen in any single molecular-weight gel slice, together with the band, in kDa, where it occurs. It tells you whether a protein spikes somewhere the average hides.
 
 Across the dataset, **five thousand three hundred and fifty-nine proteins** move higher and **one thousand six hundred and sixty-two** move lower on the pooled metric. **Five thousand six hundred and thirteen** proteins also carry an individual-max measurement.
 
@@ -51,15 +52,19 @@ Look at the distribution. Most of the proteome sits near zero — unchanged. The
 
 Here is the protein the histogram marked: **GPS1**. UniProt **Q13098**. Also known as **CSN1** or **COPS1** — subunit one of the COP9 signalosome.
 
-Pooled across fractions, its fold change is **zero point nine two**. On any abundance-ranked list, GPS1 is invisible.
+Pooled across the gel, its fold change is **zero point nine two**. On any abundance-ranked list, GPS1 is invisible.
 
-But its individual max fold change is **seventy point three nine** — a seventy-fold spike in a single fraction, above fraction two hundred and fifty.
+But its individual max fold change is **seventy point three nine** — a seventy-fold spike in a single gel slice, the slice above **two hundred and fifty kDa**.
 
 Same protein. Same experiment. Two measurements, two completely different stories. A pipeline that keeps only the pooled number deletes this protein from consideration. The atlas keeps both, so the spike stays visible.
 
+**[ACTION]** Point to the mass-paradox panel: 55.54 kDa on the left, >250 kDa on the right.
+
+And now the detail that makes this physical. The redesigned panel computes GPS1's **theoretical mass from its canonical UniProt sequence: fifty-five point five four kDa**. Yet its strongest change runs in the slice **above two hundred and fifty kDa** — more than four times its monomer mass. A 55-kDa monomer does not run at 250 kDa unless it is part of something bigger. That is exactly where a subunit of a large stable complex should appear. It is consistency, not proof — and the next slide supplies the physical evidence.
+
 And once a protein is interesting, abundance is the least interesting thing about it. The atlas asks the next question: *what does GPS1 touch?*
 
-The cross-link reference answers with five partners: **COPS2, COPS5, COPS3, COPS4 and COPS6** — eighteen, eleven, nine, seven and three site connections respectively. **Forty-eight** in total.
+The cross-link reference answers with five partners: **COPS2, COPS5, COPS3, COPS4 and COPS6** — eighteen, eleven, nine, seven and three site connections respectively. **Forty-eight** in total. And notice their own pooled fold changes in the panel: 1.27, 1.16, 0.84, 1.16, 2.58 — quiet proteins, every one of them. Abundance would never have grouped these six together.
 
 If those names look familiar, they should. They are the rest of the COP9 signalosome.
 
@@ -89,11 +94,15 @@ Here is the whole network: four hundred and nineteen proteins, seven hundred and
 
 Cross-linking mass spectrometry sees a stable, closed physical complex. That is exactly what a stable complex should look like. This is the argument for keeping a cross-link layer beside abundance data: it reveals *structure* that fold changes cannot.
 
-**[ACTION]** Drag the **Min. connections** slider to 5. Watch thin bonds fade.
+**[ACTION]** Drag the **Min. links** slider to 5. Watch thin bonds fade. Try **Bond weight**, **Glow**, **Node size**, **Motion** — every slider redraws live. Switch **Bonds** to *By chemistry*: amber is BMSO, cyan is DBrASO.
 
 One provenance note before we move on: seventy-one of the seventy-two internal connections come from **PXD014673**, the BMSO chemistry study. One COPS4–COPS6 connection comes from **PXD037443**, the DBrASO study. The page labels every bond with its source.
 
-**[ACTION]** Press **Reset**, return to Complex view, press `→`.
+**[ACTION]** Press **Export PNG** if you want this figure for your own slides — it downloads the current state, sliders and colour mode included. Then **Reset**, return to Complex view.
+
+Below the panel, the same complex as the product now draws it: the redesigned **Cys Interactome** opens a radial ego-subnetwork for GPS1 — solid bonds for direct cross-links, dashed lines for the nine inter-partner bridges. And one number worth saying: **three hundred and seventy-six of the four hundred and nineteen reference proteins are also quantified in OCIAML3**. The reference layer overlaps the experiment deeply — while remaining a separate, labelled evidence source.
+
+**[ACTION]** Press `→`.
 
 ---
 
@@ -105,7 +114,7 @@ What is a cross-link record, precisely? Two cysteine residues — one from each 
 
 **[ACTION]** Click **COPS2** in the partner list.
 
-For GPS1 and COPS2: eighteen records. GPS1 cysteine 175 to COPS2 cysteine 240. Cysteine 175 to 276. Cysteine 184 to 179 — and so on. Seven distinct GPS1 cysteines engage this one partner.
+For GPS1 and COPS2: eighteen records. GPS1 cysteine 175 to COPS2 cysteine 240. Cysteine 175 to 276. Cysteine 184 to 179 — and so on. Seven distinct GPS1 cysteines engage this one partner. Each partner row also carries that partner's own OCIAML3 fold change, so you can see at a glance that the physical neighbourhood is abundance-quiet.
 
 **[ACTION]** Click **COPS5**, then **COPS6**. Let the table change each time.
 
@@ -139,7 +148,7 @@ And here is the discipline the atlas enforces, which I want to say out loud: **c
 
 **[ON SCREEN]** Section 06. Left: page capture of the Couplr Atlas GPS1 panel with the DepMap button ringed. Right: browser frame with the real DepMap overview capture and four tabs.
 
-The atlas does not trap you inside itself. From the protein detail panel, one click — **Open DepMap overview** — hands off to the live resource with the gene symbol. No re-typing, no ambiguity about which gene.
+The atlas does not trap you inside itself. The redesigned protein panel keeps both fold changes, the theoretical mass and the peak gel band in view, and offers **three handoffs — DepMap, BioGRID and UniProt** — each querying Homo sapiens records. One click on **DepMap** hands off to the live resource with the gene symbol. No re-typing, no ambiguity about which gene.
 
 What you land on is the real DepMap page for GPS1. These frames are verified page captures of it — DepMap requires a verified browser session, so it cannot be embedded live here; the button below opens the actual page.
 
@@ -159,7 +168,7 @@ Everything you can inspect here — gene information, dependencies, co-dependenc
 
 **[ON SCREEN]** Section 07. Gateway capture with the BioGRID button ringed; header crop with *Homo sapiens* ringed; the full summary capture; evidence bars; network capture.
 
-The second handoff: **View human interactions**. And notice the word *human*. The link leaves the atlas already restricted to **Homo sapiens, taxon 9606**.
+The second handoff: **BioGRID**. And notice the word *human*. The link leaves the atlas already restricted to **Homo sapiens, taxon 9606** — the panel footer says so explicitly, alongside the UniProt and PRIDE handoffs.
 
 **[ACTION]** Point to the ringed header crop.
 
@@ -226,7 +235,11 @@ Thank you.
 | Higher / Lower (Ratio/Equal) | 5,359 / 1,662 | proteins.json |
 | Proteins with individual-max FC | 5,613 | proteins.json |
 | GPS1 Ratio/Equal FC | 0.92 (0.9213) | proteins.json |
-| GPS1 individual max FC / fraction | 70.39 (70.386) / >250 | proteins.json |
+| GPS1 individual max FC / band | 70.39 (70.386) / >250 kDa gel slice | proteins.json + live panel |
+| GPS1 theoretical mass | 55.54 kDa · UniProtKB 2026_04 canonical, sequence v4 | protein-molecular-weights.json + live panel |
+| Treatment | DW38 vs DMSO | live workbench header |
+| Reference overlap with OCIAML3 | 376 of 419 proteins quantified | computed intersection + live interactome footer |
+| Partner pooled FCs | COPS2 1.27 · COPS5 1.16 · COPS3 0.84 · COPS4 1.16 · COPS6 2.58 | proteins.json + live panel |
 | GPS1 cross-link partners | COPS2 18, COPS5 11, COPS3 9, COPS4 7, COPS6 3 = 48 | cys-interactions.json |
 | COP9 internal / external | 72 / 0; 14 of 15 pairs; missing COPS3–COPS4 | cys-interactions.json |
 | COP9 chemistry split | 71 BMSO (PXD014673) + 1 DBrASO (PXD037443, COPS4–COPS6) | cys-interactions.json |
@@ -260,16 +273,20 @@ Their endpoint label is unresolved between COPS7A and COPS7B. Exact-accession ma
 **"Why screenshots instead of live embeds for DepMap/BioGRID?"**
 BioGRID sends X-Frame-Options (cross-origin framing blocked). DepMap requires a verified browser session that cannot be carried in a third-party frame. Both are shown as verified 2× page captures with full-resolution originals and direct links to the exact live pages.
 
-**"What does the individual max fraction '>250' mean?"**
-The strongest single-fraction fold change for GPS1 occurs in a fraction beyond position 250 — the high-molecular-weight end of the separation. The pooled metric has no fraction-position information at all.
+**"What does the peak band '>250 kDa' mean?"**
+The individual max fold change occurs in the experimental gel slice above 250 kDa — the high-molecular-weight end of the separation. The pooled metric has no band-position information at all. GPS1's canonical monomer mass is 55.54 kDa, so a >250 kDa peak is consistent with membership in a large complex; the cross-links supply the physical evidence, the band supplies the consistency check.
+
+**"Is the theoretical mass measured?"**
+No — it is computed from the canonical UniProt sequence (UniProtKB 2026_04, sequence v4), average unmodified mass. The panel labels it as theoretical, distinct from the experimental gel band.
 
 **"One cell line only?"**
 Yes — this edition ships OCIAML3 DIA proteomics. The atlas's structure (measurements + labelled reference layers + outbound evidence) is what carries to future datasets.
 
 ## Appendix C · Capture provenance & live links
 
+- Product captures (redesign, verified 2026-12-06): `assets/full/redesign-panel.png`, `assets/full/redesign-interactome.png`. Live product: <https://jing1312.github.io/aml3-pathway-explorer/>
 - DepMap captures: `assets/full/depmap-*.png` (3840×2160, verified 2026-12-05 via authenticated Edge profile). Live: <https://depmap.org/portal/gene/GPS1?tab=overview>
 - BioGRID captures: `assets/full/biogrid-summary.png`, `assets/full/biogrid-network.png`. Live: <https://thebiogrid.org/109131/summary/homo-sapiens/gps1.html>
-- Product panel captures: `assets/full/product-panel-source.png`, `assets/full/product-partners-source.png` (Couplr Atlas, OCIAML3).
+- Product panel captures: superseded by the redesign captures above (studio-light panel with theoretical MW, kDa band spectrum and DepMap/BioGRID/UniProt handoffs).
 - Papers: <https://doi.org/10.1073/pnas.1915542117> · <https://doi.org/10.1021/acs.analchem.2c04986>
 - Data generated: 2026-12-03 · cell OCIAML3 · assay DIA proteomics · FC metric Ratio/Equal normalized (min-imputed workbook).

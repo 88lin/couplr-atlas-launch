@@ -143,7 +143,9 @@ main{position:relative;z-index:2}
 
 .rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.6,.2,1),transform .8s cubic-bezier(.2,.6,.2,1);transition-delay:var(--d,0s)}
 .rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+.rv [data-count]{filter:blur(7px);opacity:.25;transition:filter .8s cubic-bezier(.2,.6,.2,1) .12s,opacity .8s cubic-bezier(.2,.6,.2,1) .12s}
+.rv.in [data-count]{filter:none;opacity:1}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.rv [data-count]{filter:none;opacity:1;transition:none}}
 
 /* ---------- hero ---------- */
 .hero{min-height:100svh;display:flex;align-items:center;position:relative;overflow:hidden;
@@ -654,10 +656,10 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
       <h1 class="rv" style="--d:.08s">COUPLrMap<span class="l2">Atlas<span class="dot">.</span></span></h1>
       <p class="hero-lede rv" style="--d:.16s">One cell line, read as a <strong>network of evidence</strong>. COUPLrMap Atlas maps <strong>7,021 proteins</strong> from OCIAML3 DIA proteomics — <strong>DW38 against DMSO</strong> — beside a human cysteine cross-link reference, so abundance, pathways and physical connections are visible in one place.</p>
       <div class="hero-chips rv" style="--d:.24s">
-        <span class="chip"><b data-count="7021">0</b> proteins</span>
-        <span class="chip"><b data-count="267">0</b> Reactome pathways</span>
-        <span class="chip"><b data-count="1072">0</b> cross-linked sites</span>
-        <span class="chip"><b data-count="419">0</b> network proteins</span>
+        <span class="chip"><b data-count="7021">7,021</b> proteins</span>
+        <span class="chip"><b data-count="267">267</b> Reactome pathways</span>
+        <span class="chip"><b data-count="1072">1,072</b> cross-linked sites</span>
+        <span class="chip"><b data-count="419">419</b> network proteins</span>
       </div>
       <div class="hero-ctas rv" style="--d:.32s">
         <a class="btn" href="#atlas">Begin the launch tour <span class="ar">↓</span></a>
@@ -680,20 +682,20 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
       <div>
         <div class="ch-eyebrow">The Atlas</div>
         <h2 class="ch-title">What the atlas <em>sees</em></h2>
-        <p class="ch-lede">Every protein in the OCIAML3 DIA dataset carries two complementary measurements — a pooled abundance change and a single-band extreme. Together they describe <strong>7,021 proteins</strong> across <strong>267 Reactome pathways</strong>, each with a direction and a magnitude.</p>
+        <p class="ch-lede">Every protein carries two readings from <strong>different data views</strong>: the pooled DW38-versus-DMSO abundance ratio across the whole gel, and the maximum change observed in any single experimental fraction. The two are complementary and not interchangeable. Together they describe <strong>7,021 proteins</strong> across <strong>267 Reactome pathways</strong> (FDR &lt; 0.05, online Reactome enrichment).</p>
       </div>
     </div>
     <div class="atlas-grid">
       <div class="metric-cards">
         <div class="card metric-card rv">
-          <span class="tag tag-cyan">POOLED · RATIO/EQUAL FC</span>
-          <h3>Abundance, averaged across fractions</h3>
-          <p>Ratio/Equal normalized fold change from the min-imputed workbook, pooled across the whole gel. It answers: <em>overall, does this protein go up or down?</em> It carries no band-position information.</p>
+          <span class="tag tag-cyan">VIEW 1 · RATIO/EQUAL FC · POOLED</span>
+          <h3>DW38 vs DMSO, summed over the whole gel</h3>
+          <p>Pooled abundance fold change of DW38 against DMSO, aggregated across all gel slices (min-imputed workbook). It reports the direction and magnitude of the overall change and <em>does not indicate the molecular-weight fraction</em> in which a protein runs.</p>
         </div>
         <div class="card metric-card rv" style="--d:.08s">
-          <span class="tag tag-mag">SINGLE GEL SLICE · INDIVIDUAL MAX FC</span>
-          <h3>The largest move in any one band</h3>
-          <p>The strongest fold change in any single molecular-weight gel slice, with the band (kDa) where it happens. It answers: <em>does this protein spike somewhere the average hides?</em></p>
+          <span class="tag tag-mag">VIEW 2 · INDIVIDUAL MAX FC · SINGLE FRACTION</span>
+          <h3>The largest change in one experimental fraction</h3>
+          <p>The strongest fold change observed in any single gel slice, reported together with that slice's kDa band. It comes from a separate per-fraction view of the experiment, so it can reveal a localised change that the pooled ratio averages away — and the pooled ratio cannot stand in for it.</p>
         </div>
         <div class="card rv" style="--d:.14s">
           <div class="card-t">Direction of change · Ratio/Equal FC</div>
@@ -706,8 +708,8 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
           </div>
         </div>
         <div class="atlas-mini">
-          <div class="mini-stat rv" style="--d:.18s"><div class="n" data-count="267">0</div><div class="l">Reactome pathways mapped</div></div>
-          <div class="mini-stat rv" style="--d:.24s"><div class="n" data-count="5613">0</div><div class="l">Proteins with an individual-max measurement</div></div>
+          <div class="mini-stat rv" style="--d:.18s"><div class="n" data-count="267">267</div><div class="l">Reactome pathways · FDR &lt; 0.05 · online enrichment</div></div>
+          <div class="mini-stat rv" style="--d:.24s"><div class="n" data-count="5613">5,613</div><div class="l">Proteins with an individual-max measurement</div></div>
         </div>
       </div>
       <div class="card hist-panel rv" style="--d:.1s">
@@ -735,16 +737,16 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
     </div>
     <div class="gps-stage">
       <div class="card fc-card fc-calm rv">
-        <div class="fc-label">Ratio / Equal FC · pooled</div>
-        <div class="fc-num" data-count="0.92" data-dec="2">0</div>
-        <div class="fc-sub">Pooled across the whole gel, GPS1 barely moves.</div>
+        <div class="fc-label">Ratio / Equal FC · DW38 vs DMSO · pooled whole gel</div>
+        <div class="fc-num" data-count="0.92" data-dec="2">0.92</div>
+        <div class="fc-sub">Pooled across the whole gel, GPS1 is essentially unchanged.</div>
         <div class="fc-track"><div class="fc-fill" id="fcCalm"></div></div>
         <div class="fc-scale">LINEAR 0–8× · 1.0 = NO CHANGE</div>
       </div>
       <div class="card fc-card fc-hot rv" style="--d:.1s">
-        <div class="fc-label">Individual max FC · single gel slice</div>
-        <div class="fc-num" data-count="70.39" data-dec="2">0</div>
-        <div class="fc-sub">In one gel slice, GPS1 spikes <strong style="color:var(--text)">seventy-fold</strong>.</div>
+        <div class="fc-label">Individual max FC · single experimental fraction</div>
+        <div class="fc-num" data-count="70.39" data-dec="2">70.39</div>
+        <div class="fc-sub">In one gel slice, GPS1 shows a <strong style="color:var(--text)">seventy-fold</strong> change.</div>
         <div class="fc-track"><div class="fc-fill" id="fcHot"></div></div>
         <div class="fc-scale">LOG 0–128× · SAME PROTEIN, SAME EXPERIMENT</div>
         <span class="frac-chip">◈ Peak band: <b>&gt;250 kDa</b></span>
@@ -764,7 +766,7 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
             <div class="mass-l">Gel slice of the individual max FC</div>
           </div>
         </div>
-        <p class="note" style="margin-top:16px;font-size:13.5px">A 55.5 kDa monomer whose strongest change runs above 250 kDa is not behaving like a monomer. That is the range where a subunit of a <b style="color:var(--text)">large stable complex</b> should appear — consistent with the cross-link evidence below, not proof of it.</p>
+        <p class="note" style="margin-top:16px;font-size:13.5px">The canonical sequence mass (UniProt) and the experimental gel slice are different quantities. A peak above 250 kDa for a 55.5 kDa sequence <b style="color:var(--text)">may suggest complex membership or other migration behaviour</b> in the gel; the fraction alone does not establish a complex state. The cross-link reference below supplies separate physical evidence.</p>
       </div>
       <div class="card capture-slim rv" style="--d:.08s">
         <img src="assets/img/redesign-bands.webp" width="606" height="262" alt="Page capture of the redesigned COUPLrMap Atlas band spectrum: gel slices 34 to over 250 kDa with the over-250 kDa slice highlighted for GPS1" loading="lazy">
@@ -779,7 +781,7 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
       <span class="kv">Locus <b>17q25.3</b></span>
       <span class="kv">Canonical mass <b>55.54 kDa</b></span>
     </div>
-    <p class="gps-bridge rv">Abundance alone would have missed it. So the atlas asks a different question — not <b>how much</b> GPS1 there is, but <b>what it touches</b>.</p>
+    <p class="gps-bridge rv">Pooled abundance alone would leave GPS1 unremarkable. The cross-link reference adds a second view of the same protein: <b>which proteins it physically contacts</b>.</p>
     <div class="partner-tease rv" style="--d:.08s">
       <span class="pt-chip">COPS2 <b>18</b></span><span class="pt-chip">COPS5 <b>11</b></span>
       <span class="pt-chip">COPS3 <b>9</b></span><span class="pt-chip">COPS4 <b>7</b></span>
@@ -797,7 +799,7 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
       <div>
         <div class="ch-eyebrow">The Structure</div>
         <h2 class="ch-title">A <em>closed</em> complex</h2>
-        <p class="ch-lede">GPS1's five cross-link partners are COPS2, COPS3, COPS4, COPS5 and COPS6 — the other subunits of the <strong>COP9 signalosome</strong>. Cross-linking mass spectrometry sees the complex as it physically is: six subunits, nearly every pair connected, and <strong>zero links to anything else</strong> in the network.</p>
+        <p class="ch-lede">GPS1's five cross-link partners are COPS2, COPS3, COPS4, COPS5 and COPS6 — the other subunits of the <strong>COP9 signalosome</strong>. Within the current Cys reference subgraph, six subunits are connected by 14 of the 15 possible pairs, and <strong>no cross-links to proteins outside the complex are observed</strong>.</p>
       </div>
     </div>
     <div class="sig-grid">
@@ -841,17 +843,18 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
         <div class="card ro-card rv" style="--d:.08s" id="readout" aria-live="polite"></div>
         <div class="card rv" style="--d:.14s">
           <div class="card-t">Why a hexagon, not a hairball</div>
-          <p class="note" style="font-size:13.5px">The full cross-link network is 419 proteins and 739 pairs — a dense core with a sparse halo. The signalosome is the one structure clean enough to read at a glance: <b style="color:var(--text)">14 of 15 possible pairs cross-linked</b>, only COPS3–COPS4 unobserved. Switch to <b style="color:var(--text)">Full atlas</b> to see it sit alone in the whole network.</p>
+          <p class="note" style="font-size:13.5px">The full Cys reference network is 419 proteins and 739 pairs — a dense core with a sparse halo. Within that subgraph the signalosome reads cleanly: <b style="color:var(--text)">14 of 15 possible pairs cross-linked</b>, only COPS3–COPS4 unobserved, and no observed Cys edges leaving the six subunits. Switch to <b style="color:var(--text)">Full atlas</b> to see the complex in the context of the whole reference network.</p>
         </div>
       </div>
     </div>
     <div class="sig-facts">
       <div class="sig-fact rv"><div class="n">6</div><div class="l">Subunits in the complex</div></div>
       <div class="sig-fact rv" style="--d:.06s"><div class="n">14<small>/15</small></div><div class="l">Possible pairs cross-linked</div></div>
-      <div class="sig-fact rv" style="--d:.12s"><div class="n" data-count="72">0</div><div class="l">Internal site connections</div></div>
-      <div class="sig-fact rv" style="--d:.18s"><div class="n">0</div><div class="l">Links to the rest of the network</div></div>
+      <div class="sig-fact rv" style="--d:.12s"><div class="n" data-count="72">72</div><div class="l">Internal site connections</div></div>
+      <div class="sig-fact rv" style="--d:.18s"><div class="n">0</div><div class="l">External Cys edges in the displayed subgraph</div></div>
     </div>
     <p class="sig-note rv">Edge thickness is the number of distinct cysteine–cysteine site connections observed for that pair. <b>71 of the 72</b> come from PXD014673 (BMSO chemistry); one COPS4–COPS6 connection comes from PXD037443 (DBrASO). The dashed COPS3–COPS4 edge marks the only pair with no observed cross-link. In <b>By chemistry</b> mode: amber = BMSO, cyan = DBrASO, amber→cyan gradient = both chemistries on one pair.</p>
+    <p class="sig-note rv" style="--d:.06s;margin-top:12px">Scope of these counts: the displayed Cys reference subgraph — 1,072 mapped site connections, endpoints matched by exact human UniProt accession, with the 10 ambiguous COPS7A|COPS7B records excluded from edges. <b>An absence of observed cross-links is not evidence of an absence of interactions:</b> BioGRID and DepMap record further physical and functional evidence for these proteins, shown separately in sections 06–07.</p>
     <div class="rv" style="margin-top:26px">
       <div class="frame">
         <div class="frame-bar">
@@ -888,7 +891,7 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
           <div class="ic"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="9" r="7.2"/><path d="M9 5.4v4.2M9 12.4v.2"/></svg></div>
           <div>
             <h4>Reference evidence — not a measurement</h4>
-            <p>These cross-links come from published <b>human</b> XL-MS studies. They are a reference layer beside the OCIAML3 data — <b>not measurements of the OCIAML3 experiment itself</b>.</p>
+            <p>These cross-links come from published <b>human</b> XL-MS studies. They form a reference layer beside the OCIAML3 measurements and are <b>not derived from the OCIAML3 experiment</b>.</p>
           </div>
         </div>
       </div>
@@ -908,7 +911,7 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
         <div class="card ev-card ev-cys rv">
           <span class="k">Cys XL-MS reference</span>
           <h4>Residue-level proximity</h4>
-          <p>1,072 site connections from two human cross-linking studies. Physical contact evidence at cysteine resolution — the layer that reveals the closed signalosome.</p>
+          <p>1,072 site connections from two human cross-linking studies. Physical proximity at cysteine resolution — the reference layer in which the COP9 subgraph appears closed.</p>
         </div>
         <div class="card ev-card ev-bg rv" style="--d:.07s">
           <span class="k">BioGRID curated record</span>
@@ -949,7 +952,7 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
       <div class="conv-mobile" id="convMobile"></div>
       <div class="conv-stat">
         <div class="big">4<span style="font-size:.5em;color:var(--faint)">/5</span></div>
-        <p><b>COPS2, COPS4, COPS5 and COPS6</b> appear in both lists. COPS3 has cross-links but no top-5 co-dependency; COPS8 co-depends but has no GPS1 cross-link in the reference. The overlap is a lead worth following — not a proof.</p>
+        <p><b>COPS2, COPS4, COPS5 and COPS6</b> appear in both lists. COPS3 has cross-links but no top-5 co-dependency; COPS8 co-depends but has no GPS1 cross-link in the reference. The overlap is a hypothesis-generating observation: the two assays measure different properties, and agreement between them prioritises follow-up rather than establishing a mechanism.</p>
       </div>
     </div>
     <div class="disclaimer rv">
@@ -1057,7 +1060,7 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
       <div>
         <div class="ch-eyebrow">External Evidence · BioGRID</div>
         <h2 class="ch-title">The curated <em>interaction record</em></h2>
-        <p class="ch-lede">The second handoff opens BioGRID — and it opens the <strong>human</strong> result page for GPS1, scoped to <strong>Homo sapiens</strong> (taxon 9606). Not a generic search, not another organism: the curated interaction record for this exact gene.</p>
+        <p class="ch-lede">The second handoff opens BioGRID — and it opens the <strong>human</strong> result page for GPS1, scoped to <strong>Homo sapiens</strong> (taxon 9606): the curated interaction record for this exact gene and organism.</p>
       </div>
     </div>
     <div class="bg-proof">
@@ -1093,9 +1096,9 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
       </div>
     </div>
     <div class="bg-stats" style="margin-top:26px">
-      <div class="bg-stat rv"><div class="n" data-count="266">0</div><div class="l">Proteins / genes</div></div>
-      <div class="bg-stat rv" style="--d:.06s"><div class="n" data-count="161">0</div><div class="l">Publications</div></div>
-      <div class="bg-stat rv" style="--d:.12s"><div class="n" data-count="476">0</div><div class="l">Curated interactions</div></div>
+      <div class="bg-stat rv"><div class="n" data-count="266">266</div><div class="l">Proteins / genes</div></div>
+      <div class="bg-stat rv" style="--d:.06s"><div class="n" data-count="161">161</div><div class="l">Publications</div></div>
+      <div class="bg-stat rv" style="--d:.12s"><div class="n" data-count="476">476</div><div class="l">Curated interactions</div></div>
     </div>
     <div class="card bg-evi rv" style="margin-top:16px">
       <div class="card-t">Interactors by evidence class · as reported on the GPS1 summary page</div>
@@ -1206,8 +1209,8 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
 <!-- ================= OPEN ================= -->
 <section class="open" id="open">
   <div class="wrap">
-    <h2 class="rv">The atlas is <em>open.</em></h2>
-    <p class="sub rv" style="--d:.08s">One cell line. <b>7,021 proteins.</b> <b>1,072 cross-linked site connections.</b> Every number on this page comes from the data — and every claim keeps its evidence type labeled.</p>
+    <h2 class="rv">The workbench is <em>online.</em></h2>
+    <p class="sub rv" style="--d:.08s">This page is a public presentation artifact; the workbench itself is reachable at the link below. The measurements behind it come from the <b>OCIAML3 DW38/DMSO DIA experiment</b>, canonical masses from <b>UniProtKB</b>, cross-links from <b>two published human XL-MS studies</b>, and dependency and interaction context from <b>DepMap and BioGRID</b>. Each layer keeps its source labelled.</p>
     <div class="open-ctas rv" style="--d:.16s">
       <a class="btn" href="https://jing1312.github.io/aml3-pathway-explorer/" target="_blank" rel="noopener noreferrer" style="font-size:16px;padding:16px 30px">Open COUPLrMap Atlas <span class="ar">↗</span></a>
       <a class="btn btn-ghost" href="https://depmap.org/portal/gene/GPS1?tab=overview" target="_blank" rel="noopener noreferrer">DepMap · GPS1 <span class="ar">↗</span></a>
@@ -1230,7 +1233,7 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
     <div class="foot-grid">
       <div>
         <h5>Provenance</h5>
-        <p class="mono-line">CELL · OCIAML3 · DW38 VS DMSO<br>ASSAY · DIA PROTEOMICS<br>FC METRIC · RATIO/EQUAL NORMALIZED (MIN-IMPUTED WORKBOOK)<br>BANDS · EXPERIMENTAL GEL SLICES (kDa)<br>DATA GENERATED · 2026-12-03<br>CAPTURES VERIFIED · 2026-12-06</p>
+        <p class="mono-line">CELL · OCIAML3 · DW38 VS DMSO<br>ASSAY · DIA PROTEOMICS<br>FC METRIC · RATIO/EQUAL NORMALIZED (MIN-IMPUTED WORKBOOK)<br>BANDS · EXPERIMENTAL GEL SLICES (kDa)<br>PATHWAYS · ONLINE REACTOME ENRICHMENT · FDR &lt; 0.05<br>MASSES · UNIPROTKB 2026_04 CANONICAL<br>Cys REFERENCE · PXD014673 + PXD037443 (LITERATURE)<br>DATA GENERATED · 2026-12-03<br>CAPTURES VERIFIED · 2026-12-06</p>
       </div>
       <div>
         <h5>Navigate</h5>
@@ -1296,25 +1299,10 @@ function showTip(html, x, y){
 }
 function hideTip(){ tip.classList.remove('on'); }
 
-/* ---------- reveal + counters ---------- */
-const counted = new WeakSet();
-function runCounter(el){
-  if (counted.has(el)) return; counted.add(el);
-  const target = parseFloat(el.dataset.count), dec = +(el.dataset.dec || 0);
-  if (RM){ el.textContent = dec ? target.toFixed(dec) : fmt(target); return; }
-  const t0 = performance.now(), dur = 1300;
-  (function step(t){
-    const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(2, -10 * p);
-    const v = target * (p === 1 ? 1 : e);
-    el.textContent = dec ? v.toFixed(dec) : fmt(Math.round(v));
-    if (p < 1) requestAnimationFrame(step);
-  })(t0);
-}
+/* ---------- reveal (statistics are static; entrance is a focus settle, never a wrong number) ---------- */
 const io = new IntersectionObserver(es => {
   for (const e of es) if (e.isIntersecting){
     e.target.classList.add('in');
-    e.target.querySelectorAll('[data-count]').forEach(runCounter);
-    if (e.target.dataset.count) runCounter(e.target);
     if (e.target.id === 'atlas' || e.target.querySelector?.('#histCanvas')) drawHist(true);
     io.unobserve(e.target);
   }
@@ -1767,7 +1755,7 @@ new ResizeObserver(() => { clearTimeout(histResizeT); histResizeT = setTimeout((
   const hc = { x: 800, y: 350 };
   const haloC = el('circle', { cx: hc.x, cy: hc.y, r: 150, fill: 'rgba(245,184,64,.045)', stroke: 'rgba(245,184,64,.5)', 'stroke-width': 1, 'stroke-dasharray': '4 6' }, gAtlas);
   const haloT = el('text', { x: hc.x, y: hc.y + 178, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 600, fill: '#F5B840', 'font-family': 'IBM Plex Mono', class: 'halo-lab' }, gAtlas);
-  haloT.textContent = 'COP9 · 0 EXTERNAL EDGES';
+  haloT.textContent = 'COP9 · 0 EXTERNAL Cys EDGES IN SUBGRAPH';
   const aNodeEls = [];
   const HUB_OFF = { RPL9: [18, -16, 'start'], GAPDH: [0, 28, 'middle'], RPL23: [-16, -2, 'end'], RPL3: [18, 14, 'start'], RPS16: [-8, -26, 'middle'] };
   atlasNodes.forEach((n, i) => {
@@ -1822,7 +1810,7 @@ new ResizeObserver(() => { clearTimeout(histResizeT); histResizeT = setTimeout((
       <div class="ro-big">72</div><div class="ro-big-l">Internal site connections</div>
       <div class="ro-rows">
         <div class="ro-row"><span class="g">Pairs cross-linked</span><span class="c">14 / 15</span></div>
-        <div class="ro-row"><span class="g">External links</span><span class="c">0</span></div>
+        <div class="ro-row"><span class="g">External Cys edges (subgraph)</span><span class="c">0</span></div>
         <div class="ro-row"><span class="g">Unobserved pair</span><span class="c">COPS3–COPS4</span></div>
       </div>
       <p class="ro-hint">Hover or tap a subunit or a bond to inspect it. Click a subunit to pin it. Switch to Full atlas to see the complex in the whole network.</p>`;
@@ -1855,7 +1843,7 @@ new ResizeObserver(() => { clearTimeout(histResizeT); histResizeT = setTimeout((
       <div class="ro-gene">419 proteins</div>
       <div class="ro-acc">739 PAIRS · 1,072 SITE CONNECTIONS</div>
       <div class="ro-rows">${D.hubs.map(h => `<div class="ro-row"><span class="g">${h.gene}</span><span class="c">${h.partners} partners</span></div>`).join('')}</div>
-      <p class="ro-hint">Network hubs by unique partner count. The COP9 signalosome sits at right — connected to nothing outside itself. Hover any node.</p>`;
+      <p class="ro-hint">Network hubs by unique partner count. At right, the COP9 subgraph shows no observed Cys edges leaving its six subunits. Hover any node.</p>`;
   }
   function roAtlasNode(n, i){
     const sites = D.network.edges.reduce((s, e) => s + ((e[0] === i || e[1] === i) ? e[2] : 0), 0);
@@ -1926,8 +1914,8 @@ new ResizeObserver(() => { clearTimeout(histResizeT); histResizeT = setTimeout((
     c.font = '600 26px "IBM Plex Mono"'; c.fillStyle = '#F5B840'; c.textAlign = 'left'; c.textBaseline = 'alphabetic';
     c.fillText(complex ? 'COUPLrMap ATLAS · COP9 SIGNALOSOME' : 'COUPLrMap ATLAS · FULL CYS CROSS-LINK NETWORK', 40, 52);
     c.font = '500 17px "IBM Plex Mono"'; c.fillStyle = '#9AA8BF';
-    c.fillText(complex ? '6 subunits · 14/15 pairs · 72 internal site connections · 0 external'
-      : '419 proteins · 739 pairs · 1,072 site connections · COP9 isolated at right', 40, 78);
+    c.fillText(complex ? '6 subunits · 14/15 pairs · 72 internal site connections · 0 external Cys edges in subgraph'
+      : '419 proteins · 739 pairs · 1,072 site connections · COP9 subgraph at right', 40, 78);
     const edgeDraw = (A, B, w, col, op) => {
       c.strokeStyle = col; c.globalAlpha = op; c.lineWidth = w * s; c.lineCap = 'round';
       c.beginPath(); c.moveTo(X(A.x), Y(A.y)); c.lineTo(X(B.x), Y(B.y)); c.stroke(); c.globalAlpha = 1;
@@ -1995,7 +1983,7 @@ new ResizeObserver(() => { clearTimeout(histResizeT); histResizeT = setTimeout((
       });
       if (labels){
         c.fillStyle = '#F5B840'; c.font = `600 ${12 * s}px "IBM Plex Mono"`; c.textAlign = 'center';
-        c.fillText('COP9 · 0 EXTERNAL EDGES', X(hc.x), Y(hc.y) + 178 * s);
+        c.fillText('COP9 · 0 EXTERNAL Cys EDGES IN SUBGRAPH', X(hc.x), Y(hc.y) + 178 * s);
         c.fillStyle = '#9AA8BF'; c.font = `600 ${11.5 * s}px "IBM Plex Mono"`;
         D.hubs.forEach(h => {
           const n = atlasNodes.find(x => x.g === h.gene);

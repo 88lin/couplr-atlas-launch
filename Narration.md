@@ -6,7 +6,7 @@
 **Live product:** <https://jing1312.github.io/aml3-pathway-explorer/> (redesign: studio-light workbench, kDa gel-slice bands, theoretical masses, Cys Interactome).
 **Presenter controls:** `←` / `→` jump between sections. Every interactive panel mentioned below is live on the page — the cues marked **[ACTION]** are things you actually do on stage. The signalosome panel carries a full instrument strip (view, labels, pulses, bond colour, five sliders, export, reset); feel free to play with it live.
 
-> Delivery note: the page is dark and cinematic; give each reveal a beat before speaking over it. All figures spoken here are verified against the source data (`data/proteins.json`, `data/cys-interactions.json`) or against the verified page captures. Do not round numbers up in speech — say them as written.
+> Delivery note: the page is dark and cinematic; give each reveal a beat before speaking over it. All figures spoken here are verified against the source data (`data/proteins.json`, `data/cys-interactions.json`), the UniProt mass table, or the verified page captures. Statistics render at their final values from first paint (the entrance is a focus settle, not a numeric count-up), so no intermediate figure can be misread as a different dataset. Do not round numbers up in speech — say them as written.
 
 ---
 
@@ -34,11 +34,11 @@ The structure you see rendering on the right is not decoration. It is six protei
 
 The atlas keeps two measurements side by side for every protein, and the distinction is the whole design.
 
-The first is **Ratio/Equal fold change** — pooled abundance change across the whole gel, from the min-imputed workbook. It tells you whether a protein goes up or down *on average*. It carries no information about *where* in the separation the change happens.
+The first is **Ratio/Equal fold change** — the pooled abundance fold change of **DW38 against DMSO**, aggregated across the whole gel, from the min-imputed workbook. It tells you the direction and magnitude of the overall change. It does **not** tell you the molecular-weight fraction in which the protein runs.
 
-The second is **individual max fold change** — the largest change seen in any single molecular-weight gel slice, together with the band, in kDa, where it occurs. It tells you whether a protein spikes somewhere the average hides.
+The second is **individual max fold change** — the largest change observed in any single experimental gel slice, reported with that slice's kDa band. It comes from a **separate per-fraction data view**. The two readings are complementary and not interchangeable: the pooled ratio cannot stand in for the per-fraction maximum, and the maximum cannot stand in for the pooled ratio.
 
-Across the dataset, **five thousand three hundred and fifty-nine proteins** move higher and **one thousand six hundred and sixty-two** move lower on the pooled metric. **Five thousand six hundred and thirteen** proteins also carry an individual-max measurement.
+Across the dataset, **five thousand three hundred and fifty-nine proteins** move higher and **one thousand six hundred and sixty-two** move lower on the pooled metric. **Five thousand six hundred and thirteen** proteins also carry an individual-max measurement. The **two hundred and sixty-seven Reactome pathways** quoted throughout come from the workbench's **online Reactome enrichment analysis at FDR below 0.05** — not from a static pathway list.
 
 **[ACTION]** Hover the histogram. Point out the shape.
 
@@ -60,9 +60,9 @@ Same protein. Same experiment. Two measurements, two completely different storie
 
 **[ACTION]** Point to the mass-paradox panel: 55.54 kDa on the left, >250 kDa on the right.
 
-And now the detail that makes this physical. The redesigned panel computes GPS1's **theoretical mass from its canonical UniProt sequence: fifty-five point five four kDa**. Yet its strongest change runs in the slice **above two hundred and fifty kDa** — more than four times its monomer mass. A 55-kDa monomer does not run at 250 kDa unless it is part of something bigger. That is exactly where a subunit of a large stable complex should appear. It is consistency, not proof — and the next slide supplies the physical evidence.
+And now a detail worth separating carefully. The panel computes GPS1's **theoretical mass from its canonical UniProt sequence: fifty-five point five four kDa**. Its strongest experimental change, however, runs in the gel slice **above two hundred and fifty kDa**. These are different quantities — a computed sequence mass and an observed migration band. A peak that far above the canonical mass **may suggest complex membership or other migration behaviour** in the gel; the fraction by itself does not establish a complex state. The cross-link reference on the next slide supplies separate physical evidence.
 
-And once a protein is interesting, abundance is the least interesting thing about it. The atlas asks the next question: *what does GPS1 touch?*
+Pooled abundance alone would leave GPS1 unremarkable. The cross-link reference adds a second view of the same protein: which proteins it physically contacts.
 
 The cross-link reference answers with five partners: **COPS2, COPS5, COPS3, COPS4 and COPS6** — eighteen, eleven, nine, seven and three site connections respectively. **Forty-eight** in total. And notice their own pooled fold changes in the panel: 1.27, 1.16, 0.84, 1.16, 2.58 — quiet proteins, every one of them. Abundance would never have grouped these six together.
 
@@ -86,11 +86,13 @@ And one dashed edge: **COPS3 to COPS4 — zero**. Of the fifteen possible pairs 
 
 **[ACTION]** Click GPS1 to pin it; the readout lists its five partners and 48 internal connections. Then click again to unpin.
 
-Now the number that makes this a *complex* and not just a cluster: **seventy-two site connections inside the hexagon — and zero connections from any of these six proteins to anything else in the network.** Four hundred and nineteen proteins in the reference network, and the signalosome talks to none of them.
+Now the number that makes this read as a *complex* within the reference: **seventy-two site connections inside the hexagon — and no observed cross-links from any of these six proteins to proteins outside the complex, in the current Cys reference subgraph.** Four hundred and nineteen proteins in that subgraph, and the signalosome's edges stay within its six subunits.
+
+Let me state the scope precisely, because it matters: these counts describe the **displayed Cys subgraph** — one thousand and seventy-two mapped site connections, endpoints matched by exact human UniProt accession, with the ten ambiguous COPS7A-or-COPS7B records excluded from edges. **An absence of observed cross-links is not evidence of an absence of interactions.** BioGRID and DepMap record further physical and functional evidence for these proteins, and the workbench shows those layers separately.
 
 **[ACTION]** Switch the segmented control to **Full atlas**. Wait for the crossfade.
 
-Here is the whole network: four hundred and nineteen proteins, seven hundred and thirty-nine pairs. A dense core — ribosomal proteins and GAPDH dominate it; RPL9 alone has fifty partners — surrounded by a sparse halo. And at right, inside the dashed ring, the signalosome: connected to nothing outside itself.
+Here is the whole reference network: four hundred and nineteen proteins, seven hundred and thirty-nine pairs. A dense core — ribosomal proteins and GAPDH dominate it; RPL9 alone has fifty partners — surrounded by a sparse halo. And at right, inside the dashed ring, the signalosome subgraph: no observed Cys edges leave its six subunits.
 
 Cross-linking mass spectrometry sees a stable, closed physical complex. That is exactly what a stable complex should look like. This is the argument for keeping a cross-link layer beside abundance data: it reveals *structure* that fold changes cannot.
 
@@ -136,11 +138,11 @@ For GPS1, the RNAi top five co-dependencies are: **COPS8 at zero point five one,
 
 Compare with our cross-link partners: COPS2, COPS5, COPS3, COPS4, COPS6.
 
-**Four of the five cross-link partners — COPS2, COPS4, COPS5, COPS6 — sit in DepMap's RNAi top five.** Two completely independent experimental modalities, agreeing on the same neighbourhood.
+**Four of the five cross-link partners — COPS2, COPS4, COPS5, COPS6 — sit in DepMap's RNAi top five.** Two independent experimental modalities agree on the same neighbourhood. That agreement is hypothesis-generating: it prioritises follow-up, and it does not establish a mechanism.
 
 **[ACTION]** Pause. Then point to the amber disclaimer panel and read it deliberately.
 
-And here is the discipline the atlas enforces, which I want to say out loud: **co-dependency is a correlation of gene-effect profiles across cell lines. It is not physical binding.** Cross-linking measures physical proximity; DepMap measures shared essentiality. The two are independent. **Neither proves the other.** COPS3 has cross-links but no top-five co-dependency; COPS8 co-depends but has no GPS1 cross-link in the reference. The agreement is a lead worth following — not a conclusion. A tool that blurred these two evidence types would be lying to you politely. This one refuses to.
+And here is the discipline the workbench enforces, which I want to say out loud: **co-dependency is a correlation of gene-effect profiles across cell lines. It is not physical binding.** Cross-linking measures physical proximity; DepMap measures shared essentiality. The two are independent, and neither proves the other. COPS3 has cross-links but no top-five co-dependency; COPS8 co-depends but has no GPS1 cross-link in the reference. A tool that merged these evidence types into one undifferentiated interaction claim would overstate what was measured. This one keeps them labelled and separate.
 
 ---
 
@@ -208,17 +210,19 @@ Say it once more, because it is the contract this tool makes with you: **literat
 
 ---
 
-## 09 · Close — the atlas is open
+## 09 · Close — the workbench is online
 
-**[ON SCREEN]** Closing section. "The atlas is open." Recap stats. Three buttons.
+**[ON SCREEN]** Closing section. "The workbench is online." Provenance summary. Four buttons.
 
-One cell line. Seven thousand and twenty-one proteins. Two hundred and sixty-seven pathways. Four hundred and nineteen network proteins, seven hundred and thirty-nine cross-linked pairs, one thousand and seventy-two site connections.
+One cell line. Seven thousand and twenty-one proteins. Two hundred and sixty-seven Reactome pathways from online enrichment. Four hundred and nineteen reference-network proteins, seven hundred and thirty-nine cross-linked pairs, one thousand and seventy-two site connections.
 
-Every number on this page came from the data or from a verified page capture. Every evidence type kept its label. The protein that looked unchanged turned out to sit inside a closed physical complex that two independent modalities agree on — and the tool showed you all of it without asking you to trust a single unlabelled claim.
+To be clear about what is public: this presentation page and the workbench are reachable online. The underlying measurements come from the **OCIAML3 DW38/DMSO DIA experiment**; canonical masses from **UniProtKB**; the cross-link layer from **two published human XL-MS studies**; dependency and interaction context from **DepMap and BioGRID**. Each layer keeps its source labelled, and the reference layers are not measurements of our experiment.
 
-That is what COUPLrMap Atlas is for: not more numbers, but numbers with their evidence attached.
+Within those labelled layers, the story holds together: a protein that is unremarkable in pooled abundance shows a strong single-fraction change, sits in a COP9 subgraph that reads as closed in the cross-link reference, and shares four of five partners with an independent functional-dependency ranking. Each step is supported by its own source, and none of them is asked to carry more than it measures.
 
-The atlas is open. Go look at your favourite protein — and then look at what it touches.
+That is what COUPLrMap Atlas is for: measurements with their evidence attached.
+
+The workbench is online. Open a protein, read both views, and follow the handoffs to the primary sources.
 
 Thank you.
 
@@ -230,6 +234,7 @@ Thank you.
 
 | Claim | Value | Source |
 |---|---|---|
+| Reactome pathways | 267 at FDR < 0.05, from online Reactome enrichment in the workbench | live workbench (Reactome analysis) |
 | Proteins in atlas | 7,021 | proteins.json |
 | Reactome pathways | 267 | product / brief |
 | Higher / Lower (Ratio/Equal) | 5,359 / 1,662 | proteins.json |

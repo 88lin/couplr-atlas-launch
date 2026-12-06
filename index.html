@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>COUPLrMap Atlas — Launch · The OCIAML3 Proteomics Atlas</title>
-<meta name="description" content="COUPLrMap Atlas launch presentation: 7,021 proteins from OCIAML3 DIA proteomics, a human cysteine cross-link reference network, and the closed COP9 signalosome at its center.">
+<meta name="description" content="Explore 7,021 OCIAML3 protein records, Reactome enrichment by pooled fold-change direction, and mapped human cysteine cross-links in COUPLrMap Atlas.">
 <meta name="theme-color" content="#05080F">
 <meta property="og:title" content="COUPLrMap Atlas — Launch">
-<meta property="og:description" content="One cell line. 7,021 proteins. Every connection in view.">
+<meta property="og:description" content="OCIAML3 DIA proteomics, Reactome enrichment, and a human cysteine cross-link reference.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2305080F'/%3E%3Cg stroke='%23F5B840' stroke-width='1.4'%3E%3Cpath d='M16 6 25 11v10l-9 5-9-5V11z' fill='none'/%3E%3C/g%3E%3Ccircle cx='16' cy='6' r='2.4' fill='%23F5B840'/%3E%3Ccircle cx='25' cy='21' r='2.4' fill='%233BE8CD'/%3E%3Ccircle cx='7' cy='21' r='2.4' fill='%23FF5C9E'/%3E%3C/svg%3E">
 <style>
 @font-face{font-family:'Fraunces';font-style:normal;font-weight:300 900;font-display:swap;src:url('assets/fonts/fraunces-normal-300900.woff2') format('woff2')}
@@ -30,6 +30,7 @@
   --mono:'IBM Plex Mono',ui-monospace,monospace;
 }
 *{margin:0;padding:0;box-sizing:border-box}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{
@@ -39,8 +40,10 @@ body{
 }
 ::selection{background:rgba(245,184,64,.32); color:#fff}
 *{scrollbar-width:thin;scrollbar-color:#3BE8CD rgba(148,170,205,.10)}
-html{scrollbar-width:none}
-html::-webkit-scrollbar{width:0;height:0;display:none}
+@media (min-width:761px){
+  html.has-scrollbar{scrollbar-width:none}
+  html.has-scrollbar::-webkit-scrollbar{width:0;height:0;display:none}
+}
 @media (max-width:760px){
   html{scrollbar-width:thin;scrollbar-color:#3BE8CD rgba(148,170,205,.13)}
   html::-webkit-scrollbar{width:6px;height:6px;display:block}
@@ -92,15 +95,16 @@ img{max-width:100%;height:auto;display:block}
 .nav-links a.on::before{content:'';position:absolute;left:11px;right:11px;bottom:2px;height:1.5px;background:var(--amber);border-radius:2px}
 .nav-cta{flex-shrink:0}
 .menu-btn{display:none;margin-left:auto;background:none;border:1px solid var(--line2);border-radius:9px;
-  width:42px;height:38px;color:var(--text);align-items:center;justify-content:center}
+  width:44px;height:44px;flex-shrink:0;color:var(--text);align-items:center;justify-content:center}
 .menu-btn svg{width:18px;height:18px}
-.mobile-menu{position:fixed;top:0;left:0;width:100%;height:100%;z-index:99;background:rgba(5,8,15,.97);backdrop-filter:blur(20px);
-  display:flex;flex-direction:column;justify-content:flex-start;overflow-y:auto;padding:82px 32px 40px;gap:6px;
-  opacity:0;pointer-events:none;transition:opacity .25s}
-.mobile-menu.open{opacity:1;pointer-events:auto}
+.menu-btn .menu-close-icon,.menu-btn[aria-expanded="true"] .menu-open-icon{display:none}
+.menu-btn[aria-expanded="true"] .menu-close-icon{display:block}
+.mobile-menu{position:fixed;inset:var(--nav-h) 0 0;z-index:99;background:var(--ink);
+  display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;padding:12px clamp(18px,6vw,32px) 28px;gap:6px}
+body.menu-open{overflow:hidden}
 .mobile-menu a{font-family:var(--disp);font-size:clamp(28px,7vw,40px);font-weight:500;color:var(--muted);
   padding:8px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;transition:color .2s,padding-left .2s}
-.mobile-menu a:hover,.mobile-menu a.on{color:var(--amber2);padding-left:8px}
+.mobile-menu a:hover,.mobile-menu a.on{color:var(--amber2)}
 .mobile-menu a span{font-family:var(--mono);font-size:11px;color:var(--faint)}
 
 /* ---------- buttons ---------- */
@@ -125,7 +129,6 @@ main{position:relative;z-index:2}
 .ch-num{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--acc);letter-spacing:.1em;
   display:flex;align-items:center;gap:14px;padding-top:14px}
 .ch-num::after{content:'';width:clamp(28px,4vw,64px);height:1px;background:linear-gradient(90deg,var(--acc),transparent)}
-.ch-eyebrow{font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.22em;color:var(--acc);text-transform:uppercase;margin-bottom:14px}
 .ch-title{font-family:var(--disp);font-weight:560;font-size:clamp(34px,4.6vw,58px);line-height:1.06;letter-spacing:-.015em;
   font-variation-settings:'opsz' 100}
 .ch-title em{font-style:italic;font-weight:480;color:var(--acc)}
@@ -141,11 +144,14 @@ main{position:relative;z-index:2}
 .stat-big{font-family:var(--disp);font-weight:600;font-size:clamp(38px,4.4vw,60px);line-height:1;letter-spacing:-.02em;font-variation-settings:'opsz' 120}
 .stat-lab{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-top:9px}
 
-.rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.6,.2,1),transform .8s cubic-bezier(.2,.6,.2,1);transition-delay:var(--d,0s)}
-.rv.in{opacity:1;transform:none}
-.rv [data-count]{filter:blur(7px);opacity:.25;transition:filter .8s cubic-bezier(.2,.6,.2,1) .12s,opacity .8s cubic-bezier(.2,.6,.2,1) .12s}
-.rv.in [data-count]{filter:none;opacity:1}
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.rv [data-count]{filter:none;opacity:1;transition:none}}
+@media (prefers-reduced-motion:no-preference){
+  .rv.in:not(:focus-within){animation:enter .55s cubic-bezier(.2,.6,.2,1) var(--d,0s) backwards}
+  @keyframes enter{from{transform:translateY(7px)}}
+}
+.viz-fallback{padding:22px;color:var(--muted);align-self:center;max-width:45ch}
+.viz-fallback a,.source-link{color:var(--cyan);text-decoration:underline;text-underline-offset:.2em}
+.hero-viz:has(canvas[hidden]),.sig-stage:has(svg[hidden]),.hist-wrap:has(canvas[hidden]){
+  min-height:0;height:auto;display:grid;place-items:center}
 
 /* ---------- hero ---------- */
 .hero{min-height:100svh;display:flex;align-items:center;position:relative;overflow:hidden;
@@ -154,9 +160,6 @@ main{position:relative;z-index:2}
              radial-gradient(900px 600px at 12% 88%,rgba(245,184,64,.075),transparent 60%),
              radial-gradient(700px 500px at 55% 50%,rgba(143,123,255,.05),transparent 65%)}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(28px,4vw,64px);align-items:center;width:100%}
-.hero-eyebrow{font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.24em;color:var(--amber);
-  display:flex;align-items:center;gap:12px;margin-bottom:26px}
-.hero-eyebrow::before{content:'';width:34px;height:1px;background:var(--amber)}
 .hero h1{font-family:var(--disp);font-weight:580;font-size:clamp(58px,8.4vw,118px);line-height:.98;letter-spacing:-.025em;
   font-variation-settings:'opsz' 144}
 .hero h1 .l2{display:block;font-style:italic;font-weight:460;
@@ -168,12 +171,12 @@ main{position:relative;z-index:2}
 .hero-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
 .chip{font-family:var(--mono);font-size:12px;color:var(--muted);border:1px solid var(--line);
   background:rgba(13,20,36,.7);padding:8px 13px;border-radius:9px;display:flex;gap:8px;align-items:baseline}
-.chip b{color:var(--amber2);font-weight:600;font-size:14px}
+.chip b{color:var(--amber2);font-weight:600;font-size:14px;white-space:nowrap}
 .hero-ctas{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
 .hero-viz{position:relative;height:min(70vh,620px);min-height:420px;display:flex;flex-direction:column}
 .hero-viz canvas{width:100%;flex:1;min-height:0;display:block}
 .viz-cap{text-align:center;font-family:var(--mono);
-  font-size:10.5px;letter-spacing:.1em;color:var(--faint);text-transform:uppercase;margin-top:10px}
+  font-size:11px;letter-spacing:.1em;color:var(--faint);text-transform:uppercase;margin-top:10px}
 .viz-cap b{color:var(--cyan);font-weight:500}
 .scroll-cue{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;
   font-family:var(--mono);font-size:10px;letter-spacing:.24em;color:var(--faint)}
@@ -187,21 +190,20 @@ main{position:relative;z-index:2}
 .metric-cards{display:grid;gap:16px}
 .metric-card h3{font-family:var(--disp);font-size:21px;font-weight:600;margin-bottom:8px}
 .metric-card p{font-size:14.5px;color:var(--muted)}
-.metric-card .tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;padding:3px 8px;border-radius:5px;margin-bottom:12px;display:inline-block}
+.metric-card .tag{font-family:var(--mono);font-size:11px;letter-spacing:.1em;padding:3px 8px;border-radius:5px;margin-bottom:12px;display:inline-block}
 .tag-cyan{color:var(--cyan);background:rgba(59,232,205,.1);border:1px solid rgba(59,232,205,.3)}
 .tag-mag{color:var(--magenta);background:rgba(255,92,158,.1);border:1px solid rgba(255,92,158,.3)}
 .dir-bar{margin-top:20px}
-.dir-track{display:flex;height:38px;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
-.dir-hi{background:linear-gradient(120deg,#D63D7E,var(--magenta));width:0;transition:width 1.4s cubic-bezier(.2,.7,.2,1);display:flex;align-items:center;padding-left:14px;min-width:0}
-.dir-lo{background:linear-gradient(120deg,#1FBFA6,var(--cyan));width:0;transition:width 1.4s cubic-bezier(.2,.7,.2,1) .15s;display:flex;align-items:center;justify-content:flex-end;padding-right:14px;color:#04231E}
-.dir-hi span{color:#fff;font-family:var(--mono);font-size:12px;font-weight:600;white-space:nowrap}
-.dir-lo span{font-family:var(--mono);font-size:12px;font-weight:600;white-space:nowrap}
-.dir-legend{display:flex;justify-content:space-between;margin-top:10px;font-family:var(--mono);font-size:11.5px;color:var(--muted)}
-.dir-legend b{font-weight:600}
+.dir-track{display:flex;height:12px;border-radius:6px;overflow:hidden}
+.dir-hi{background:var(--magenta);width:76.3%}
+.dir-lo{background:var(--cyan);flex:1}
+.dir-legend{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font-size:13px;color:var(--muted)}
+.dir-legend span:last-child{text-align:right}
+.dir-legend b{display:block;font-weight:600;font-variant-numeric:tabular-nums}
 .atlas-mini{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
 .mini-stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
 .mini-stat .n{font-family:var(--disp);font-size:32px;font-weight:600;color:var(--acc)}
-.mini-stat .l{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--faint);text-transform:uppercase;margin-top:5px;line-height:1.5}
+.mini-stat .l{font-family:var(--mono);font-size:11px;letter-spacing:.07em;color:var(--faint);text-transform:uppercase;margin-top:5px;line-height:1.5}
 .hist-panel{display:flex;flex-direction:column}
 .hist-wrap{position:relative;flex:1;min-height:320px}
 .hist-wrap canvas{width:100%;height:100%;display:block}
@@ -218,10 +220,10 @@ main{position:relative;z-index:2}
 .fc-calm{border-color:rgba(59,232,205,.28);background:linear-gradient(160deg,rgba(59,232,205,.05),var(--surface) 55%)}
 .fc-sub{font-size:13.5px;color:var(--muted)}
 .fc-track{height:8px;background:rgba(148,170,205,.1);border-radius:5px;margin-top:20px;overflow:hidden}
-.fc-fill{height:100%;width:0;border-radius:5px;transition:width 1.5s cubic-bezier(.2,.7,.2,1)}
+.fc-fill{height:100%;border-radius:5px}
 .fc-calm .fc-fill{background:var(--cyan)}
 .fc-hot .fc-fill{background:linear-gradient(90deg,var(--amber),var(--magenta))}
-.fc-scale{font-family:var(--mono);font-size:10px;color:var(--faint);margin-top:8px;letter-spacing:.06em}
+.fc-scale{font-family:var(--mono);font-size:11px;color:var(--faint);margin-top:8px;letter-spacing:.06em}
 .frac-chip{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:12px;color:var(--amber2);
   border:1px solid rgba(245,184,64,.4);background:rgba(245,184,64,.08);padding:5px 11px;border-radius:7px;margin-top:14px}
 .gps-id{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center;padding:20px clamp(20px,2.4vw,28px);margin-bottom:28px}
@@ -256,13 +258,12 @@ main{position:relative;z-index:2}
 @media (max-width:640px){.ctl-sliders{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .mass-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(18px,2.4vw,28px);margin-bottom:28px;align-items:stretch}
 .mass-grid>*{min-width:0}
-.mass-row{display:flex;align-items:center;gap:clamp(12px,2vw,26px);flex-wrap:wrap}
-.mass-cell{flex:1;min-width:150px}
+.mass-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:16px}
+.mass-cell{padding:14px;border:1px solid var(--line);border-radius:10px}
 .mass-n{font-family:var(--disp);font-size:clamp(34px,3.6vw,50px);font-weight:620;color:var(--cyan);line-height:1}
-.mass-n span{font-size:.42em;color:var(--faint);font-weight:500}
+.mass-n span{font-size:clamp(13px,.42em,21px);color:var(--muted);font-weight:500}
 .mass-cell.hot .mass-n{color:var(--magenta)}
-.mass-l{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-top:8px;line-height:1.6}
-.mass-arrow{font-family:var(--disp);font-size:34px;color:var(--amber);font-style:italic}
+.mass-l{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5}
 @media (max-width:1020px){.mass-grid{grid-template-columns:minmax(0,1fr)}}
 .xl-item .fc{font-family:var(--mono);font-size:11.5px;font-weight:600;padding:4px 8px;border-radius:7px;white-space:nowrap}
 .xl-item .fc.up{color:var(--magenta);background:rgba(255,92,158,.09);border:1px solid rgba(255,92,158,.3)}
@@ -286,8 +287,16 @@ main{position:relative;z-index:2}
 .ctl-reset{background:none;border:1px solid var(--line2);border-radius:9px;color:var(--muted);font-family:var(--mono);font-size:11px;padding:7px 10px;transition:color .2s,border-color .2s}
 .ctl-reset:hover{color:var(--amber2);border-color:rgba(245,184,64,.45)}
 .sig-stage{position:relative;flex:1;min-height:440px}
-.sig-stage svg{width:100%;height:100%;display:block;position:absolute;inset:0}
-.sig-layer{transition:opacity .3s}
+.sig-stage svg{width:100%;height:100%;display:block;position:absolute;inset:0;touch-action:manipulation}
+.sig-stage svg [role="button"]:focus-visible{outline:2px solid var(--amber);outline-offset:4px}
+.sig-stage svg .atlas-picked-label{font-size:22px;paint-order:stroke;stroke:var(--ink);stroke-width:4px;stroke-linejoin:round}
+.sig-stage svg[data-zoomed] .atlas-picked-label{font-size:12px;stroke-width:2px}
+.sig-filter{font-size:12px;color:var(--muted)}
+.network-find{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px;align-items:center}
+.network-find input,.network-find select{width:100%;min-height:36px;min-width:0;border:1px solid var(--line2);border-radius:8px;
+  padding:7px 9px;background:var(--surface2);color:var(--text);font:inherit;font-size:13px;color-scheme:dark}
+.network-find input::placeholder{color:var(--muted)}
+.ctl-reset:disabled,.ctl-slider:has(input:disabled),.ctl-toggle:disabled{opacity:.55;cursor:default}
 .sig-readout{display:flex;flex-direction:column;gap:16px}
 .ro-card{flex:1}
 .ro-gene{font-family:var(--disp);font-size:34px;font-weight:640;line-height:1.1}
@@ -319,7 +328,7 @@ main{position:relative;z-index:2}
   border:1px solid var(--line);border-left:3px solid transparent;border-radius:12px;padding:14px 17px;
   color:var(--text);transition:border-color .2s,background .2s,transform .15s}
 .xl-item:hover{background:var(--surface2);transform:translateX(3px)}
-.xl-item.on{border-left-color:var(--cyan);background:var(--surface2);border-color:rgba(59,232,205,.3)}
+.xl-item.on{background:var(--surface2);border-color:rgba(59,232,205,.55)}
 .xl-item .g{font-family:var(--disp);font-size:19px;font-weight:620}
 .xl-item .a{font-family:var(--mono);font-size:10.5px;color:var(--faint);display:block;margin-top:1px}
 .xl-item .n{margin-left:auto;font-family:var(--mono);font-size:13px;font-weight:600;color:var(--cyan);
@@ -333,19 +342,20 @@ main{position:relative;z-index:2}
 .xl-sites .lab{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-right:4px}
 .site-chip{font-family:var(--mono);font-size:11.5px;color:var(--amber2);background:rgba(245,184,64,.08);
   border:1px solid rgba(245,184,64,.3);border-radius:6px;padding:3px 8px}
-.xl-table-wrap{max-height:392px;overflow-y:auto;overflow-x:auto}
+.xl-table-wrap{max-height:392px;overflow:auto}
+.xl-table-wrap:focus-visible{outline-offset:-2px}
+.xl-scroll-hint{display:none;padding:8px 16px;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}
 .xl-table{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:12.5px}
-.xl-table th{position:sticky;top:0;background:var(--surface2);color:var(--faint);font-weight:500;font-size:10px;
+.xl-table th{position:sticky;top:0;background:var(--surface2);color:var(--faint);font-weight:500;font-size:11px;
   letter-spacing:.16em;text-transform:uppercase;text-align:left;padding:10px 22px;border-bottom:1px solid var(--line);z-index:1}
 .xl-table td{padding:8.5px 22px;border-bottom:1px solid rgba(148,170,205,.07);color:var(--muted)}
 .xl-table tr:hover td{background:rgba(59,232,205,.045)}
 .xl-table .sA{color:var(--amber2);font-weight:500}
 .xl-table .sB{color:var(--cyan);font-weight:500}
-.xl-table .bond{color:var(--faint)}
 .xl-table .idx{color:var(--faint);font-size:10.5px}
 .xl-side{display:grid;gap:16px;margin-top:26px;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
 .evidence-compare{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.ev-card h4{font-family:var(--disp);font-size:18px;font-weight:620;margin-bottom:8px}
+.ev-card h3{font-family:var(--disp);font-size:18px;font-weight:620;margin-bottom:8px}
 .ev-card p{font-size:13px;color:var(--muted)}
 .ev-card .k{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:10px;display:inline-block;padding:3px 8px;border-radius:5px}
 .ev-cys .k{color:var(--cyan);background:rgba(59,232,205,.09);border:1px solid rgba(59,232,205,.3)}
@@ -380,7 +390,7 @@ main{position:relative;z-index:2}
   background:linear-gradient(150deg,rgba(245,184,64,.08),rgba(13,20,36,.6) 60%);display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px}
 .disclaimer .ic{width:38px;height:38px;border-radius:10px;background:rgba(245,184,64,.14);border:1px solid rgba(245,184,64,.4);
   display:flex;align-items:center;justify-content:center;color:var(--amber);font-family:var(--disp);font-size:20px;font-weight:700;font-style:italic}
-.disclaimer h4{font-family:var(--disp);font-size:19px;font-weight:620;margin-bottom:7px;color:var(--amber2)}
+.disclaimer h3{font-family:var(--disp);font-size:19px;font-weight:620;margin-bottom:7px;color:var(--amber2)}
 .disclaimer p{font-size:14px;color:var(--muted)}
 .disclaimer p b{color:var(--text)}
 
@@ -421,7 +431,8 @@ main{position:relative;z-index:2}
 .tabs button:hover{color:var(--text);border-color:var(--line2)}
 .tabs button[aria-selected="true"]{background:rgba(77,163,255,.12);border-color:rgba(77,163,255,.55);color:var(--blue);font-weight:600}
 .dep-facts{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:26px}
-.dep-fact h4{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--blue);margin-bottom:13px}
+.dep-fact h3{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:13px}
+.dep-fact .note{margin-top:8px;font-size:12px}
 .dep-fact .row{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;padding:6.5px 0;border-bottom:1px solid rgba(148,170,205,.08)}
 .dep-fact .row:last-child{border-bottom:none}
 .dep-fact .row .k{color:var(--faint);font-family:var(--mono);font-size:11px}
@@ -444,7 +455,7 @@ main{position:relative;z-index:2}
 .bg-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .bg-stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;text-align:left}
 .bg-stat .n{font-family:var(--disp);font-size:clamp(30px,3vw,40px);font-weight:620;color:var(--green)}
-.bg-stat .l{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-top:5px;line-height:1.5}
+.bg-stat .l{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.45;overflow-wrap:anywhere}
 .bg-evi{margin-top:16px}
 .evi-row{display:grid;grid-template-columns:minmax(120px,220px) minmax(0,1fr) 52px;gap:14px;align-items:center;padding:7px 0}
 .evi-row .lab{font-family:var(--mono);font-size:11.5px;color:var(--muted);text-align:right}
@@ -482,7 +493,8 @@ main{position:relative;z-index:2}
   background:linear-gradient(150deg,rgba(59,232,205,.07),rgba(13,20,36,.6) 60%);display:flex;gap:18px;align-items:flex-start}
 .honesty .ic{width:38px;height:38px;flex-shrink:0;border-radius:10px;background:rgba(59,232,205,.12);border:1px solid rgba(59,232,205,.4);
   display:flex;align-items:center;justify-content:center;color:var(--cyan)}
-.honesty h4{font-family:var(--disp);font-size:19px;font-weight:620;color:var(--cyan);margin-bottom:6px}
+.honesty h3{font-family:var(--disp);font-size:19px;font-weight:620;color:var(--cyan);margin-bottom:6px}
+.paper-links{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:12px;font-size:13px}
 .honesty p{font-size:14px;color:var(--muted)}
 .honesty p b{color:var(--text)}
 
@@ -591,16 +603,27 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
   .bg-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
   .bg-stat{padding:13px 12px}
   .bg-stat .n{font-size:24px}
-  .bg-stat .l{font-size:8.5px}
   .hero{padding-top:calc(var(--nav-h) + 28px)}
+  .hero h1{font-size:clamp(46px,14.6vw,78px)}
+  .hero-lede{margin-top:18px}
+  .hero-chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:20px}
+  .chip{display:grid;align-content:start;gap:1px;padding:7px 10px}
+  .hero-ctas{margin-top:22px;gap:9px}
   .hero-viz{height:320px;min-height:300px}
   .sig-stage{min-height:340px}
+  .sig-stage .atlas-overview-label{display:none}
+  .sig-stage svg:not([data-zoomed]) .atlas-picked-label{font-size:34px}
+  .network-find{grid-template-columns:minmax(0,1fr) auto}
+  .network-find input{grid-column:1/-1}
+  .network-find input,.network-find select{font-size:16px}
   .scroll-cue{display:none}
   .disclaimer,.honesty{grid-template-columns:1fr}
   .frame-url{font-size:9.5px}
   .nav-cta{display:none}
-  .xl-table td,.xl-table th{padding-left:14px;padding-right:14px}
+  .xl-table td,.xl-table th{padding-left:9px;padding-right:9px}
+  .xl-scroll-hint{display:block}
 }
+@media (max-width:380px){.brand-tag{display:none}}
 </style>
 </head>
 <body>
@@ -625,19 +648,21 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
     <a href="#depmap">DepMap</a><a href="#biogrid">BioGRID</a><a href="#sources">Sources</a>
   </div>
   <a class="btn btn-sm nav-cta" href="https://jing1312.github.io/aml3-pathway-explorer/" target="_blank" rel="noopener noreferrer">Open the Atlas <span class="ar">↗</span></a>
-  <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
-    <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 4.5h14M2 9h14M2 13.5h14"/></svg>
+  <button class="menu-btn" id="menuBtn" type="button" aria-label="Open chapter menu" aria-controls="mobileMenu" aria-expanded="false" hidden>
+    <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+      <path class="menu-open-icon" d="M2 4.5h14M2 9h14M2 13.5h14"/><path class="menu-close-icon" d="M4 4l10 10M14 4 4 14"/>
+    </svg>
   </button>
   <div class="nav-progress" id="navProgress"></div>
 </nav>
 
-<div class="mobile-menu" id="mobileMenu">
+<nav class="mobile-menu" id="mobileMenu" aria-label="Chapters" hidden>
   <a href="#atlas">The Atlas <span>01</span></a><a href="#gps1">GPS1 <span>02</span></a>
   <a href="#signalosome">Signalosome <span>03</span></a><a href="#crosslinks">Cross-links <span>04</span></a>
   <a href="#evidence">Evidence <span>05</span></a><a href="#depmap">DepMap <span>06</span></a>
   <a href="#biogrid">BioGRID <span>07</span></a><a href="#sources">Sources <span>08</span></a>
   <a href="https://jing1312.github.io/aml3-pathway-explorer/" target="_blank" rel="noopener noreferrer">Open COUPLrMap Atlas <span>↗</span></a>
-</div>
+</nav>
 
 <div class="rail" id="rail" aria-label="Section navigation">
   <a href="#top" data-l="Launch"></a><a href="#atlas" data-l="01 · Atlas"></a><a href="#gps1" data-l="02 · GPS1"></a>
@@ -652,13 +677,12 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
 <header class="hero">
   <div class="wrap hero-grid">
     <div>
-      <div class="hero-eyebrow rv">PRODUCT LAUNCH · DECEMBER 2026 · OCIAML3 EDITION</div>
       <h1 class="rv" style="--d:.08s">COUPLrMap<span class="l2">Atlas<span class="dot">.</span></span></h1>
-      <p class="hero-lede rv" style="--d:.16s">One cell line, read as a <strong>network of evidence</strong>. COUPLrMap Atlas maps <strong>7,021 proteins</strong> from OCIAML3 DIA proteomics — <strong>DW38 against DMSO</strong> — beside a human cysteine cross-link reference, so abundance, pathways and physical connections are visible in one place.</p>
+      <p class="hero-lede rv" style="--d:.16s">Explore DIA measurements for <strong>7,021 OCIAML3 proteins</strong> under <strong>DW38 versus DMSO</strong>. COUPLrMap Atlas brings these measurements together with Reactome enrichment and a literature-derived human cysteine cross-link reference.</p>
       <div class="hero-chips rv" style="--d:.24s">
         <span class="chip"><b data-count="7021">7,021</b> proteins</span>
-        <span class="chip"><b data-count="267">267</b> Reactome pathways</span>
-        <span class="chip"><b data-count="1072">1,072</b> cross-linked sites</span>
+        <span class="chip"><b data-count="267">267</b> enriched Reactome pathways · pooled FC &gt; 1</span>
+        <span class="chip"><b data-count="1072">1,072</b> cross-linked site pairs</span>
         <span class="chip"><b data-count="419">419</b> network proteins</span>
       </div>
       <div class="hero-ctas rv" style="--d:.32s">
@@ -667,8 +691,9 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
       </div>
     </div>
     <div class="hero-viz rv" style="--d:.2s">
-      <canvas id="heroCanvas" aria-label="Animated render of the COP9 signalosome: six subunits connected by fourteen cross-linked pairs"></canvas>
-      <div class="viz-cap"><b>LIVE RENDER</b> · COP9 SIGNALOSOME · 72 REAL SITE CONNECTIONS · HOVER A SUBUNIT</div>
+      <canvas id="heroCanvas" role="img" aria-label="Six mapped COP9 subunits with 14 observed protein pairs" hidden></canvas>
+      <div class="viz-cap" id="heroVizCaption" hidden><b>COP9 REFERENCE SUBGRAPH</b> · 72 SITE CONNECTIONS</div>
+      <p class="viz-fallback" id="heroFallback">Six mapped COP9 subunits share 72 site connections in the Cys reference. <a href="#signalosome">Read about the mapped subgraph</a>.</p>
     </div>
   </div>
   <div class="scroll-cue" aria-hidden="true"><span>SCROLL</span><span class="line"></span></div>
@@ -680,44 +705,50 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
     <div class="ch-head rv">
       <div class="ch-num">01</div>
       <div>
-        <div class="ch-eyebrow">The Atlas</div>
         <h2 class="ch-title">What the atlas <em>sees</em></h2>
-        <p class="ch-lede">Every protein carries two readings from <strong>different data views</strong>: the pooled DW38-versus-DMSO abundance ratio across the whole gel, and the maximum change observed in any single experimental fraction. The two are complementary and not interchangeable. Together they describe <strong>7,021 proteins</strong> across <strong>267 Reactome pathways</strong> (FDR &lt; 0.05, online Reactome enrichment).</p>
+        <p class="ch-lede"><strong>Ratio/Equal FC</strong> is the pooled DW38-versus-DMSO abundance fold change across the whole gel, available for <strong>7,021 proteins</strong>. The separate per-fraction view provides <strong>Individual Max FC</strong> and its gel slice for <strong>5,613 proteins</strong>. Each readout answers a different question about the same experiment.</p>
       </div>
     </div>
     <div class="atlas-grid">
       <div class="metric-cards">
         <div class="card metric-card rv">
           <span class="tag tag-cyan">VIEW 1 · RATIO/EQUAL FC · POOLED</span>
-          <h3>DW38 vs DMSO, summed over the whole gel</h3>
-          <p>Pooled abundance fold change of DW38 against DMSO, aggregated across all gel slices (min-imputed workbook). It reports the direction and magnitude of the overall change and <em>does not indicate the molecular-weight fraction</em> in which a protein runs.</p>
+          <h3>Pooled abundance across the whole gel</h3>
+          <p>The minimum-imputed workbook reports the overall DW38-to-DMSO abundance ratio after pooling all gel slices. Molecular-weight fraction information is available from the per-fraction view.</p>
         </div>
         <div class="card metric-card rv" style="--d:.08s">
           <span class="tag tag-mag">VIEW 2 · INDIVIDUAL MAX FC · SINGLE FRACTION</span>
-          <h3>The largest change in one experimental fraction</h3>
-          <p>The strongest fold change observed in any single gel slice, reported together with that slice's kDa band. It comes from a separate per-fraction view of the experiment, so it can reveal a localised change that the pooled ratio averages away — and the pooled ratio cannot stand in for it.</p>
+          <h3>Maximum fold change in one experimental fraction</h3>
+          <p>The per-fraction workbook reports the maximum FC and the kDa band of the gel slice where it occurs. This measurement describes a single slice. The pooled ratio provides the whole-gel comparison.</p>
         </div>
         <div class="card rv" style="--d:.14s">
           <div class="card-t">Direction of change · Ratio/Equal FC</div>
           <div class="dir-bar">
-            <div class="dir-track">
-              <div class="dir-hi" id="dirHi"><span>Higher 5,359</span></div>
-              <div class="dir-lo" id="dirLo"><span>Lower 1,662</span></div>
+            <div class="dir-track" aria-hidden="true">
+              <div class="dir-hi" id="dirHi"></div>
+              <div class="dir-lo" id="dirLo"></div>
             </div>
-            <div class="dir-legend"><span><b style="color:var(--magenta)">76.3%</b> higher</span><span><b style="color:var(--cyan)">23.7%</b> lower</span></div>
+            <div class="dir-legend">
+              <span><b style="color:var(--magenta)">5,359 · 76.3%</b> Higher · FC &gt; 1</span>
+              <span><b style="color:var(--cyan)">1,662 · 23.7%</b> Lower · FC &lt; 1</span>
+            </div>
           </div>
         </div>
         <div class="atlas-mini">
-          <div class="mini-stat rv" style="--d:.18s"><div class="n" data-count="267">267</div><div class="l">Reactome pathways · FDR &lt; 0.05 · online enrichment</div></div>
-          <div class="mini-stat rv" style="--d:.24s"><div class="n" data-count="5613">5,613</div><div class="l">Proteins with an individual-max measurement</div></div>
+          <div class="mini-stat rv" style="--d:.18s"><div class="n" data-count="267">267</div><div class="l">Enriched Reactome pathways · pooled FC &gt; 1</div></div>
+          <div class="mini-stat rv" style="--d:.24s"><div class="n" data-count="5613">5,613</div><div class="l">Proteins with Individual Max FC and gel fraction</div></div>
         </div>
+        <p class="note">Online <a class="source-link" href="https://reactome.org/" target="_blank" rel="noopener noreferrer">Reactome</a> release 98, 2026-12-06. At FDR &lt; 0.05, 267 pathways were enriched for pooled FC &gt; 1 and 175 for pooled FC &lt; 1, with 396 unique pathways across both groups.</p>
       </div>
       <div class="card hist-panel rv" style="--d:.1s">
         <div class="card-t">The shape of the proteome · log2 Ratio/Equal FC</div>
-        <div class="hist-wrap"><canvas id="histCanvas" aria-label="Histogram of log2 fold change across 7,021 proteins"></canvas></div>
+        <div class="hist-wrap">
+          <canvas id="histCanvas" role="img" aria-label="Histogram of log2 Ratio/Equal fold change across 7,021 proteins" hidden></canvas>
+          <p class="viz-fallback" id="histFallback">The interactive histogram requires JavaScript and Atlas data. The pooled direction counts are listed alongside this chart.</p>
+        </div>
         <div class="hist-foot">
-          <span class="note">7,021 proteins · bin width 0.5 log2 · hover for counts</span>
-          <span class="note mono" style="color:var(--amber2)">▎GPS1 sits at 0.92 — near the center</span>
+          <span class="note">7,021 proteins · bin width 0.5 log₂</span>
+          <span class="note mono" style="color:var(--amber2)">GPS1 · 0.92× pooled FC</span>
         </div>
       </div>
     </div>
@@ -730,47 +761,45 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
     <div class="ch-head rv">
       <div class="ch-num">02</div>
       <div>
-        <div class="ch-eyebrow">The Reveal</div>
-        <h2 class="ch-title">The protein that looks <em>unchanged</em></h2>
-        <p class="ch-lede">Sorted by pooled abundance, GPS1 is unremarkable — a fold change of 0.92, essentially flat. But the atlas keeps a second measurement beside the first, and it tells a very different story.</p>
+        <h2 class="ch-title">GPS1 in two <em>data views</em></h2>
+        <p class="ch-lede">GPS1 has a pooled fold change of <strong>0.92×</strong>, close to 1×. Its Individual Max FC is <strong>70.39×</strong> in the &gt;250 kDa experimental gel slice.</p>
       </div>
     </div>
     <div class="gps-stage">
       <div class="card fc-card fc-calm rv">
         <div class="fc-label">Ratio / Equal FC · DW38 vs DMSO · pooled whole gel</div>
         <div class="fc-num" data-count="0.92" data-dec="2">0.92</div>
-        <div class="fc-sub">Pooled across the whole gel, GPS1 is essentially unchanged.</div>
-        <div class="fc-track"><div class="fc-fill" id="fcCalm"></div></div>
-        <div class="fc-scale">LINEAR 0–8× · 1.0 = NO CHANGE</div>
+        <div class="fc-sub">Pooled ratio across the whole gel.</div>
+        <div class="fc-track" aria-hidden="true"><div class="fc-fill" style="width:11.5%"></div></div>
+        <div class="fc-scale">LINEAR 0–8× · 1× = EQUAL ABUNDANCE</div>
       </div>
       <div class="card fc-card fc-hot rv" style="--d:.1s">
         <div class="fc-label">Individual max FC · single experimental fraction</div>
         <div class="fc-num" data-count="70.39" data-dec="2">70.39</div>
-        <div class="fc-sub">In one gel slice, GPS1 shows a <strong style="color:var(--text)">seventy-fold</strong> change.</div>
-        <div class="fc-track"><div class="fc-fill" id="fcHot"></div></div>
-        <div class="fc-scale">LOG 0–128× · SAME PROTEIN, SAME EXPERIMENT</div>
-        <span class="frac-chip">◈ Peak band: <b>&gt;250 kDa</b></span>
+        <div class="fc-sub">Maximum FC reported in the per-fraction view.</div>
+        <div class="fc-track" aria-hidden="true"><div class="fc-fill" style="width:87.7%"></div></div>
+        <div class="fc-scale">LOG₂ SCALE · 1–128×</div>
+        <span class="frac-chip">Fraction at Individual Max FC <b>&gt;250 kDa</b></span>
       </div>
     </div>
     <div class="mass-grid">
       <div class="card mass-card rv">
-        <div class="card-t">The mass paradox</div>
+        <div class="card-t">Theoretical mass and experimental fraction</div>
         <div class="mass-row">
           <div class="mass-cell">
             <div class="mass-n mono">55.54<span> kDa</span></div>
-            <div class="mass-l">Canonical monomer mass · UniProtKB 2026_04</div>
+            <div class="mass-l">Theoretical mass · UniProtKB 2026_04 canonical sequence</div>
           </div>
-          <div class="mass-arrow" aria-hidden="true">→</div>
           <div class="mass-cell hot">
             <div class="mass-n mono">&gt;250<span> kDa</span></div>
-            <div class="mass-l">Gel slice of the individual max FC</div>
+            <div class="mass-l">Experimental gel slice at Individual Max FC</div>
           </div>
         </div>
-        <p class="note" style="margin-top:16px;font-size:13.5px">The canonical sequence mass (UniProt) and the experimental gel slice are different quantities. A peak above 250 kDa for a 55.5 kDa sequence <b style="color:var(--text)">may suggest complex membership or other migration behaviour</b> in the gel; the fraction alone does not establish a complex state. The cross-link reference below supplies separate physical evidence.</p>
+        <p class="note" style="margin-top:16px;font-size:13.5px">The &gt;250 kDa slice where GPS1 reaches its maximum FC <b style="color:var(--text)">may suggest complex membership or other migration behaviour</b>. Establishing a complex state in this experiment would require additional evidence.</p>
       </div>
       <div class="card capture-slim rv" style="--d:.08s">
         <img src="assets/img/redesign-bands.webp" width="606" height="262" alt="Page capture of the redesigned COUPLrMap Atlas band spectrum: gel slices 34 to over 250 kDa with the over-250 kDa slice highlighted for GPS1" loading="lazy">
-        <div class="cap"><span><b>PAGE CAPTURE</b> · GEL-SLICE BANDS AT INDIVIDUAL MAX FC</span><a href="assets/full/redesign-panel.png" target="_blank" rel="noopener">FULL RES ↗</a></div>
+        <div class="cap"><span><b>PAGE CAPTURE</b> · GEL-SLICE BANDS AT INDIVIDUAL MAX FC</span><a href="assets/full/redesign-panel.png" target="_blank" rel="noopener">VIEW FULL PROTEIN PANEL ↗</a></div>
       </div>
     </div>
     <div class="card gps-id rv">
@@ -781,7 +810,7 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
       <span class="kv">Locus <b>17q25.3</b></span>
       <span class="kv">Canonical mass <b>55.54 kDa</b></span>
     </div>
-    <p class="gps-bridge rv">Pooled abundance alone would leave GPS1 unremarkable. The cross-link reference adds a second view of the same protein: <b>which proteins it physically contacts</b>.</p>
+    <p class="gps-bridge rv">The literature-derived Cys reference records <b>five proteins cross-linked to GPS1</b> under the conditions of the source studies.</p>
     <div class="partner-tease rv" style="--d:.08s">
       <span class="pt-chip">COPS2 <b>18</b></span><span class="pt-chip">COPS5 <b>11</b></span>
       <span class="pt-chip">COPS3 <b>9</b></span><span class="pt-chip">COPS4 <b>7</b></span>
@@ -797,29 +826,28 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
     <div class="ch-head rv">
       <div class="ch-num">03</div>
       <div>
-        <div class="ch-eyebrow">The Structure</div>
-        <h2 class="ch-title">A <em>closed</em> complex</h2>
-        <p class="ch-lede">GPS1's five cross-link partners are COPS2, COPS3, COPS4, COPS5 and COPS6 — the other subunits of the <strong>COP9 signalosome</strong>. Within the current Cys reference subgraph, six subunits are connected by 14 of the 15 possible pairs, and <strong>no cross-links to proteins outside the complex are observed</strong>.</p>
+        <h2 class="ch-title">The COP9 <em>reference subgraph</em></h2>
+        <p class="ch-lede">The mapped Cys reference links GPS1 to five other COP9 subunits: COPS2, COPS3, COPS4, COPS5 and COPS6. <strong>14 of the 15 possible pairs</strong> among these six proteins are cross-linked. The <a class="source-link" href="https://www.uniprot.org/uniprotkb/Q13098/entry" target="_blank" rel="noopener noreferrer">UniProt annotation</a> lists additional subunits.</p>
       </div>
     </div>
     <div class="sig-grid">
-      <div class="card sig-panel rv">
-        <div class="sig-controls">
+      <div class="card sig-panel">
+        <div class="sig-controls" id="sigControls" hidden>
           <div class="ctl-row">
             <div class="seg" role="group" aria-label="Network view">
               <button id="modeComplex" class="on" aria-pressed="true">Complex</button>
-              <button id="modeAtlas" aria-pressed="false">Full atlas</button>
+              <button id="modeAtlas" aria-pressed="false">Full Cys network</button>
             </div>
             <button class="ctl-toggle" id="tglLabels" aria-pressed="true"><span class="sw"></span>Labels</button>
-            <button class="ctl-toggle" id="tglPulses" aria-pressed="true"><span class="sw"></span>Bond pulses</button>
+            <button class="ctl-toggle" id="tglPulses" aria-pressed="true"><span class="sw"></span>Animation</button>
             <label class="ctl-select">Bonds
               <select id="bondColor" aria-label="Bond colour mode">
-                <option value="grad">Subunit gradient</option>
+                <option value="grad">By subunit</option>
                 <option value="chem">By chemistry</option>
               </select>
             </label>
             <span class="ctl-spacer"></span>
-            <button class="ctl-action" id="sigExport">Export PNG</button>
+            <button class="ctl-action" id="sigExport" title="Export the whole selected network at the current link threshold">Export PNG</button>
             <button class="ctl-reset" id="sigReset">Reset</button>
           </div>
           <div class="ctl-row ctl-sliders">
@@ -834,27 +862,34 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
             <label class="ctl-slider"><span class="lab">Motion <output id="mOut">1.0×</output></span>
               <input type="range" id="motion" min="0" max="200" value="100" step="10" aria-label="Animation speed"></label>
           </div>
+          <div class="network-find" id="networkFind" hidden>
+            <input type="search" id="networkQuery" placeholder="Find a gene or UniProt ID" aria-label="Find a gene or UniProt ID">
+            <select id="networkResults" aria-label="Matching Cys network proteins"></select>
+            <button class="ctl-reset" id="networkZoom" type="button" disabled>Zoom to protein</button>
+          </div>
+          <p class="sig-filter" id="sigFilter" role="status"></p>
         </div>
         <div class="sig-stage" id="sigStage">
-          <svg id="sigSvg" viewBox="0 0 760 620" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Interactive COP9 signalosome cross-link diagram"></svg>
+          <svg id="sigSvg" viewBox="0 0 760 620" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Cross-links among six mapped COP9 subunits" hidden></svg>
+          <p class="viz-fallback" id="sigFallback">The interactive network requires JavaScript and Atlas data. The reference counts and a GPS1 network capture appear below. <a href="https://jing1312.github.io/aml3-pathway-explorer/" target="_blank" rel="noopener noreferrer">Explore the Cys network in the workbench</a>.</p>
         </div>
       </div>
       <div class="sig-readout">
-        <div class="card ro-card rv" style="--d:.08s" id="readout" aria-live="polite"></div>
+        <div class="card ro-card rv" style="--d:.08s" id="readout" aria-live="polite" hidden></div>
         <div class="card rv" style="--d:.14s">
-          <div class="card-t">Why a hexagon, not a hairball</div>
-          <p class="note" style="font-size:13.5px">The full Cys reference network is 419 proteins and 739 pairs — a dense core with a sparse halo. Within that subgraph the signalosome reads cleanly: <b style="color:var(--text)">14 of 15 possible pairs cross-linked</b>, only COPS3–COPS4 unobserved, and no observed Cys edges leaving the six subunits. Switch to <b style="color:var(--text)">Full atlas</b> to see the complex in the context of the whole reference network.</p>
+          <div class="card-t">How to read the network</div>
+          <p class="note" style="font-size:13.5px">In <b style="color:var(--text)">Complex</b>, the hexagon arranges the six mapped proteins for comparison. Bond widths reflect the site-pair counts. <b style="color:var(--text)">Full Cys network</b> places these six proteins in the full reference of 419 proteins and 739 protein pairs.</p>
         </div>
       </div>
     </div>
     <div class="sig-facts">
-      <div class="sig-fact rv"><div class="n">6</div><div class="l">Subunits in the complex</div></div>
+      <div class="sig-fact rv"><div class="n">6</div><div class="l">Mapped COP9 subunits</div></div>
       <div class="sig-fact rv" style="--d:.06s"><div class="n">14<small>/15</small></div><div class="l">Possible pairs cross-linked</div></div>
       <div class="sig-fact rv" style="--d:.12s"><div class="n" data-count="72">72</div><div class="l">Internal site connections</div></div>
-      <div class="sig-fact rv" style="--d:.18s"><div class="n">0</div><div class="l">External Cys edges in the displayed subgraph</div></div>
+      <div class="sig-fact rv" style="--d:.18s"><div class="n">0</div><div class="l">Observed edges from these six to other mapped proteins</div></div>
     </div>
-    <p class="sig-note rv">Edge thickness is the number of distinct cysteine–cysteine site connections observed for that pair. <b>71 of the 72</b> come from PXD014673 (BMSO chemistry); one COPS4–COPS6 connection comes from PXD037443 (DBrASO). The dashed COPS3–COPS4 edge marks the only pair with no observed cross-link. In <b>By chemistry</b> mode: amber = BMSO, cyan = DBrASO, amber→cyan gradient = both chemistries on one pair.</p>
-    <p class="sig-note rv" style="--d:.06s;margin-top:12px">Scope of these counts: the displayed Cys reference subgraph — 1,072 mapped site connections, endpoints matched by exact human UniProt accession, with the 10 ambiguous COPS7A|COPS7B records excluded from edges. <b>An absence of observed cross-links is not evidence of an absence of interactions:</b> BioGRID and DepMap record further physical and functional evidence for these proteins, shown separately in sections 06–07.</p>
+    <p class="sig-note rv"><b>71 of the 72</b> internal site pairs come from PXD014673 (BMSO). One COPS4–COPS6 site pair comes from PXD037443 (DBrASO). The dashed COPS3–COPS4 line marks the one unobserved pair among the six. In <b>By chemistry</b> mode, amber represents BMSO, cyan represents DBrASO, and a gradient indicates both.</p>
+    <p class="sig-note rv" style="--d:.06s;margin-top:12px">The outgoing-edge count uses the full mapped Cys reference, with endpoints matched by exact human UniProt accession. Ten unresolved COPS7A|COPS7B records were omitted from network edges. This count describes the available mapped observations. UniProt, BioGRID and DepMap provide additional context on subunits, interactions and functional associations.</p>
     <div class="rv" style="margin-top:26px">
       <div class="frame">
         <div class="frame-bar">
@@ -878,7 +913,6 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
     <div class="ch-head rv">
       <div class="ch-num">04</div>
       <div>
-        <div class="ch-eyebrow">Cys Interaction Evidence</div>
         <h2 class="ch-title">Evidence at <em>residue</em> resolution</h2>
         <p class="ch-lede">A Cys–Cys record is two cysteine residues — one from each protein — caught by a cross-linker. It is physical proximity pinned to exact positions in the sequence. Select a partner to read every GPS1 site pair, with its study and chemistry.</p>
       </div>
@@ -886,21 +920,23 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
     <div class="xl-grid">
       <div>
         <div class="card-t" style="margin-bottom:12px">GPS1 cross-link partners · 48 site connections</div>
-        <div class="xl-list" id="xlList" role="tablist" aria-label="GPS1 cross-link partners"></div>
+        <div class="xl-list" id="xlList" role="tablist" aria-label="GPS1 cross-link partners" aria-orientation="vertical" hidden></div>
+        <p class="note" id="xlFallback">The interactive residue table requires JavaScript and Atlas data. The five partner counts are listed in the GPS1 chapter.</p>
         <div class="honesty rv" style="margin-top:18px">
           <div class="ic"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="9" r="7.2"/><path d="M9 5.4v4.2M9 12.4v.2"/></svg></div>
           <div>
-            <h4>Reference evidence — not a measurement</h4>
-            <p>These cross-links come from published <b>human</b> XL-MS studies. They form a reference layer beside the OCIAML3 measurements and are <b>not derived from the OCIAML3 experiment</b>.</p>
+            <h3>Literature-derived reference</h3>
+            <p>Published human XL-MS studies supply the cross-links. The OCIAML3 experiment supplies the fold-change measurements.</p>
           </div>
         </div>
       </div>
-      <div class="card xl-detail rv" style="--d:.08s">
+      <div class="card xl-detail rv" id="xlPanel" role="tabpanel" style="--d:.08s" hidden>
         <div class="xl-head" id="xlHead"></div>
         <div class="xl-sites" id="xlSites"></div>
-        <div class="xl-table-wrap">
+        <p class="xl-scroll-hint" id="xlScrollHint">Scroll the table for all sites and study details.</p>
+        <div class="xl-table-wrap" tabindex="0" role="region" aria-label="GPS1 residue-pair table">
           <table class="xl-table">
-            <thead><tr><th>#</th><th>GPS1 site</th><th></th><th>Partner site</th><th>Chemistry</th><th>Study</th></tr></thead>
+            <thead><tr><th scope="col">#</th><th scope="col">GPS1 site</th><th scope="col">Partner site</th><th scope="col">Chemistry</th><th scope="col">Study</th></tr></thead>
             <tbody id="xlBody"></tbody>
           </table>
         </div>
@@ -910,18 +946,18 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
       <div class="evidence-compare">
         <div class="card ev-card ev-cys rv">
           <span class="k">Cys XL-MS reference</span>
-          <h4>Residue-level proximity</h4>
-          <p>1,072 site connections from two human cross-linking studies. Physical proximity at cysteine resolution — the reference layer in which the COP9 subgraph appears closed.</p>
+          <h3>Residue-level proximity</h3>
+          <p>1,072 mapped cysteine site pairs from two published human cross-linking studies.</p>
         </div>
         <div class="card ev-card ev-bg rv" style="--d:.07s">
           <span class="k">BioGRID curated record</span>
-          <h4>Gene-level interactions</h4>
+          <h3>Gene-level interactions</h3>
           <p>For GPS1: 266 interactors across 161 publications, physical and genetic. Curated from the literature — a different evidence type, kept separate and labeled in the atlas.</p>
         </div>
       </div>
       <div class="card capture-slim rv" style="--d:.12s">
         <img src="assets/img/redesign-partners.webp" width="666" height="512" alt="Page capture of the redesigned COUPLrMap Atlas protein panel showing the COPS2 cross-link partner card with its fold change, link count and cysteine site pairs labelled BMSO and PXD014673" loading="lazy">
-        <div class="cap"><span><b>PAGE CAPTURE</b> · REDESIGNED PROTEIN PANEL · PARTNER SITES</span><a href="assets/full/redesign-panel.png" target="_blank" rel="noopener">FULL RES ↗</a></div>
+        <div class="cap"><span><b>PAGE CAPTURE</b> · REDESIGNED PROTEIN PANEL · PARTNER SITES</span><a href="assets/full/redesign-panel.png" target="_blank" rel="noopener">VIEW FULL PROTEIN PANEL ↗</a></div>
       </div>
     </div>
   </div>
@@ -933,13 +969,12 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
     <div class="ch-head rv">
       <div class="ch-num">05</div>
       <div>
-        <div class="ch-eyebrow">Independent Convergence</div>
         <h2 class="ch-title">Two independent lines, <em>one agreement</em></h2>
-        <p class="ch-lede">DepMap measures something entirely different: how cell lines depend on a gene. Its RNAi co-dependency ranking for GPS1 lists the genes whose fitness profiles track GPS1 across hundreds of cell lines. <strong>Four of GPS1's five cross-link partners appear in that top five.</strong></p>
+        <p class="ch-lede">DepMap's RNAi co-dependency ranking uses correlations between gene-effect profiles across cell lines. <strong>Four of GPS1's five mapped cross-link partners appear in the top five</strong> in the DEMETER2 snapshot.</p>
       </div>
     </div>
     <div class="card conv-stage rv">
-      <div class="conv-cols" id="convCols">
+      <div class="conv-cols" id="convCols" hidden>
         <div class="conv-col" id="convLeft">
           <div class="conv-col-h"><b>XL-MS cross-link partners</b>site connections to GPS1</div>
         </div>
@@ -949,7 +984,7 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
         </div>
         <svg class="conv-svg" id="convSvg" aria-hidden="true"></svg>
       </div>
-      <div class="conv-mobile" id="convMobile"></div>
+      <div class="conv-mobile" id="convMobile" hidden></div>
       <div class="conv-stat">
         <div class="big">4<span style="font-size:.5em;color:var(--faint)">/5</span></div>
         <p><b>COPS2, COPS4, COPS5 and COPS6</b> appear in both lists. COPS3 has cross-links but no top-5 co-dependency; COPS8 co-depends but has no GPS1 cross-link in the reference. The overlap is a hypothesis-generating observation: the two assays measure different properties, and agreement between them prioritises follow-up rather than establishing a mechanism.</p>
@@ -958,8 +993,8 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
     <div class="disclaimer rv">
       <div class="ic">!</div>
       <div>
-        <h4>Co-dependency is not physical binding</h4>
-        <p>DepMap co-dependency is a <b>correlation of gene-effect profiles across cell lines</b> — shared essentiality, not contact. Cross-linking measures <b>physical proximity</b>. The two evidence types are independent: <b>neither proves the other</b>. COUPLrMap Atlas shows them side by side, labeled and separate, so agreement can be seen without being overclaimed.</p>
+        <h3>What each source measures</h3>
+        <p>DepMap reports <b>correlations in gene effects across cell lines</b>. The published cross-linking studies record <b>residue-level proximity</b>. The overlap identifies candidates for further study.</p>
       </div>
     </div>
   </div>
@@ -971,7 +1006,6 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
     <div class="ch-head rv">
       <div class="ch-num">06</div>
       <div>
-        <div class="ch-eyebrow">External Evidence · DepMap</div>
         <h2 class="ch-title">The dependency <em>landscape</em></h2>
         <p class="ch-lede">From the protein detail panel, one click opens the real DepMap gene page for GPS1 — gene identity, cell-line dependencies, co-dependencies, expression, copy number and mutations, all in the live resource.</p>
       </div>
@@ -979,30 +1013,30 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
     <div class="dep-grid">
       <div class="card gateway rv">
         <div class="gw-img">
-          <img src="assets/img/redesign-panel.webp" width="666" height="1212" alt="Page capture of the redesigned COUPLrMap Atlas GPS1 panel: fold changes, theoretical mass, peak gel band and the DepMap, BioGRID and UniProt handoff buttons, with DepMap highlighted" loading="lazy">
+          <img src="assets/img/redesign-panel.webp" width="666" height="1212" alt="GPS1 panel with pooled and individual fold changes, theoretical mass, experimental fraction and resource links, with DepMap highlighted" loading="lazy">
           <div class="ring" style="left:4.9%;top:94%;width:28.3%;height:4.7%"></div>
         </div>
         <div class="cap"><b>PAGE CAPTURE</b> · REDESIGNED COUPLrMap ATLAS · GPS1 PANEL</div>
-        <p class="arrow-note">Three handoffs leave the panel — DepMap, BioGRID and UniProt — each querying Homo sapiens records. Both fold changes, the canonical mass and the peak band stay in view.</p>
+         <p class="arrow-note">The panel links to human records in DepMap, BioGRID and UniProt and keeps both fold changes, the theoretical mass and the experimental fraction in view.</p>
       </div>
       <div class="rv" style="--d:.08s">
-        <div class="tabs" role="tablist" aria-label="DepMap GPS1 page tabs" id="depTabs">
+        <div class="tabs" role="tablist" aria-label="DepMap GPS1 page tabs" id="depTabs" hidden>
           <button role="tab" aria-selected="true" data-tab="overview">Overview</button>
           <button role="tab" aria-selected="false" data-tab="perturbation">Perturbation Effects</button>
           <button role="tab" aria-selected="false" data-tab="characterization">Characterization</button>
           <button role="tab" aria-selected="false" data-tab="predictability">Predictability</button>
         </div>
-        <div class="frame">
+        <div class="frame" id="depPanel">
           <div class="frame-bar">
             <div class="frame-dots"><i></i><i></i><i></i></div>
-            <div class="frame-url"><span class="lock">●</span><span id="depUrl">depmap.org/portal/gene/GPS1?tab=overview</span></div>
+            <div class="frame-url"><span class="lock" aria-hidden="true">●</span><a id="depUrl" class="source-link" href="https://depmap.org/portal/gene/GPS1?tab=overview" target="_blank" rel="noopener noreferrer">depmap.org/portal/gene/GPS1?tab=overview</a></div>
             <div class="frame-badge">PAGE CAPTURE</div>
           </div>
           <div class="frame-stage" id="depStage">
             <img src="assets/img/depmap-overview.webp" width="2400" height="1350" data-tab="overview" class="on" alt="Verified page capture of the DepMap GPS1 overview: dependent cell lines, top co-dependencies, expression and copy number, mutations, predictability and target tractability">
-            <img src="assets/img/depmap-perturbation.webp" width="2400" height="1350" data-tab="perturbation" alt="Verified page capture of the DepMap GPS1 Perturbation Effects tab: CRISPR Chronos gene-effect distribution and per-lineage boxplots" loading="lazy">
-            <img src="assets/img/depmap-characterization.webp" width="2400" height="1350" data-tab="characterization" alt="Verified page capture of the DepMap GPS1 Characterization tab: expression distribution across cell lines with lineage boxplots" loading="lazy">
-            <img src="assets/img/depmap-predictability.webp" width="2400" height="1350" data-tab="predictability" alt="Verified page capture of the DepMap GPS1 Predictability tab: CRISPR and RNAi dependency prediction models with feature importance" loading="lazy">
+            <img src="assets/img/depmap-perturbation.webp" width="2400" height="1350" data-tab="perturbation" alt="Verified page capture of the DepMap GPS1 Perturbation Effects tab: CRISPR Chronos gene-effect distribution and per-lineage boxplots" loading="lazy" hidden>
+            <img src="assets/img/depmap-characterization.webp" width="2400" height="1350" data-tab="characterization" alt="Verified page capture of the DepMap GPS1 Characterization tab: expression distribution across cell lines with lineage boxplots" loading="lazy" hidden>
+            <img src="assets/img/depmap-predictability.webp" width="2400" height="1350" data-tab="predictability" alt="Verified page capture of the DepMap GPS1 Predictability tab: CRISPR and RNAi dependency prediction models with feature importance" loading="lazy" hidden>
           </div>
           <div class="frame-cap">
             <span class="t" id="depCap">Overview — dependencies, co-dependencies, expression, copy number, mutations and tractability on one page.</span>
@@ -1013,7 +1047,7 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
     </div>
     <div class="dep-facts">
       <div class="card dep-fact rv">
-        <h4>Gene identity</h4>
+        <h3>Gene identity</h3>
         <div class="row"><span class="k">Name</span><span class="v">G protein pathway suppressor 1</span></div>
         <div class="row"><span class="k">Aliases</span><span class="v">CSN1 · COPS1</span></div>
         <div class="row"><span class="k">Location</span><span class="v">17q25.3</span></div>
@@ -1021,20 +1055,20 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
         <div class="row"><span class="k">Entrez</span><span class="v">2873</span></div>
       </div>
       <div class="card dep-fact rv" style="--d:.06s">
-        <h4>Cell-line dependency</h4>
-        <div class="row"><span class="k">CRISPR</span><span class="v">1334 / 1361</span></div>
+        <h3>Cell-line dependency</h3>
+        <div class="row"><span class="k">CRISPR · 26Q3+Score / Chronos</span><span class="v">1,334 / 1,361</span></div>
         <div class="row"><span class="k"></span><span class="v"><span class="badge-ess">COMMON ESSENTIAL</span></span></div>
-        <div class="row"><span class="k">RNAi</span><span class="v">590 / 711</span></div>
+        <div class="row"><span class="k">RNAi · DEMETER2</span><span class="v">590 / 711</span></div>
         <div class="row"><span class="k"></span><span class="v"><span class="badge-ess">COMMON ESSENTIAL</span></span></div>
       </div>
       <div class="card dep-fact rv" style="--d:.12s">
-        <h4>Predictability</h4>
-        <div class="row"><span class="k">CRISPR</span><span class="v">88.5th percentile</span></div>
-        <div class="row"><span class="k">RNAi</span><span class="v">96.1th percentile</span></div>
-        <div class="row"><span class="k" style="line-height:1.5">Dependency is highly predictable from omics features</span></div>
+        <h3>Prediction performance</h3>
+        <div class="row"><span class="k">CRISPR · 26Q3+Score / Chronos</span><span class="v">Percentile 88.5 · r = 0.310</span></div>
+        <div class="row"><span class="k">RNAi · DEMETER2</span><span class="v">Percentile 96.1 · r = 0.438</span></div>
+        <p class="note">Percentiles rank prediction performance within the corresponding DepMap model results.</p>
       </div>
       <div class="card dep-fact rv" style="--d:.18s">
-        <h4>Target tractability</h4>
+        <h3>Target tractability</h3>
         <div class="row"><span class="k">Bioactive compounds</span><span class="v no">No</span></div>
         <div class="row"><span class="k">Druggable structure</span><span class="v yes">Yes</span></div>
         <div class="row"><span class="k">Ligand-based</span><span class="v no">No</span></div>
@@ -1046,8 +1080,8 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
       <span>Expression</span><span>Copy number</span><span>Mutations</span>
     </div>
     <div class="module-cta rv">
-      <a class="btn" href="https://depmap.org/portal/gene/GPS1?tab=overview" target="_blank" rel="noopener noreferrer">Open GPS1 on DepMap <span class="ar">↗</span></a>
-      <p class="note">DepMap requires a verified browser session and cannot be embedded live here — the frames above are verified page captures of the real GPS1 pages. Open the live resource for interactive exploration.</p>
+      <a class="btn" id="depLive" href="https://depmap.org/portal/gene/GPS1?tab=overview" target="_blank" rel="noopener noreferrer"><span id="depLiveLabel">Open Overview on DepMap</span> <span class="ar">↗</span></a>
+      <p class="note">DepMap GPS1 captures verified 2026-12-05. The active tab opens the corresponding live view. DepMap may request browser verification.</p>
     </div>
   </div>
 </section>
@@ -1058,7 +1092,6 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
     <div class="ch-head rv">
       <div class="ch-num">07</div>
       <div>
-        <div class="ch-eyebrow">External Evidence · BioGRID</div>
         <h2 class="ch-title">The curated <em>interaction record</em></h2>
         <p class="ch-lede">The second handoff opens BioGRID — and it opens the <strong>human</strong> result page for GPS1, scoped to <strong>Homo sapiens</strong> (taxon 9606): the curated interaction record for this exact gene and organism.</p>
       </div>
@@ -1143,7 +1176,6 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
     <div class="ch-head rv">
       <div class="ch-num">08</div>
       <div>
-        <div class="ch-eyebrow">Cys Data Provenance</div>
         <h2 class="ch-title">Where the cross-links <em>come from</em></h2>
         <p class="ch-lede">The Cys layer is built from two published human cross-linking mass spectrometry studies and their ProteomeXchange datasets — extracted, mapped by exact accession, and aggregated into one reference network.</p>
       </div>
@@ -1154,16 +1186,18 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
         <h3>Structural dynamics of the human COP9 signalosome revealed by cross-linking mass spectrometry and integrative modeling</h3>
         <p class="auth">Gutierrez et al.</p>
         <p class="cite">PNAS 117(8): 4088–4098<br>DOI 10.1073/pnas.1915542117</p>
-        <div class="ds"><span><b>81</b> source records</span><span><b>71</b> mapped</span><span>BMSO chemistry</span><span>10 ambiguous · see below</span></div>
+        <div class="ds"><span><b>81</b> selected Cys records</span><span><b>71</b> mapped</span><span>BMSO chemistry</span><span>10 ambiguous · see below</span></div>
         <a class="btn btn-ghost btn-sm doi" href="https://doi.org/10.1073/pnas.1915542117" target="_blank" rel="noopener noreferrer">Read the paper <span class="ar">↗</span></a>
+        <div class="paper-links"><a class="source-link" href="https://pubmed.ncbi.nlm.nih.gov/32034103/" target="_blank" rel="noopener noreferrer">PubMed</a><a class="source-link" href="https://www.ebi.ac.uk/pride/archive/projects/PXD014673" target="_blank" rel="noopener noreferrer">PRIDE PXD014673</a></div>
       </div>
       <div class="card paper rv" style="--d:.08s">
         <span class="jr">Analytical Chemistry · 2023 · PXD037443</span>
         <h3>Exploring an Alternative Cysteine-Reactive Chemistry to Enable Proteome-Wide PPI Analysis by Cross-Linking Mass Spectrometry</h3>
         <p class="auth">Jiao et al.</p>
         <p class="cite">Analytical Chemistry 95(4): 2532–2539<br>DOI 10.1021/acs.analchem.2c04986</p>
-        <div class="ds"><span><b>1,001</b> source records</span><span><b>1,001</b> mapped</span><span>DBrASO chemistry</span></div>
+        <div class="ds"><span><b>1,001</b> mapped Cys records</span><span>DBrASO chemistry</span></div>
         <a class="btn btn-ghost btn-sm doi" href="https://doi.org/10.1021/acs.analchem.2c04986" target="_blank" rel="noopener noreferrer">Read the paper <span class="ar">↗</span></a>
+        <div class="paper-links"><a class="source-link" href="https://pubmed.ncbi.nlm.nih.gov/36652389/" target="_blank" rel="noopener noreferrer">PubMed</a><a class="source-link" href="https://www.ebi.ac.uk/pride/archive/projects/PXD037443" target="_blank" rel="noopener noreferrer">PRIDE PXD037443</a></div>
       </div>
     </div>
     <div class="pipeline">
@@ -1191,9 +1225,9 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
     <div class="csn7">
       <div class="card rv">
         <div class="card-t">The CSN7 ambiguity · kept honest</div>
-        <p style="font-size:14px;color:var(--muted)">Of the 81 PXD014673 source records, <b style="color:var(--text)">10 carry an unresolved <span class="mono">COPS7A|COPS7B</span> label</b>. They stay in the source table — but they are <b style="color:var(--text)">not drawn as confirmed network edges</b>.</p>
+        <p style="font-size:14px;color:var(--muted)">Of the 81 selected Cys records from PXD014673, <b style="color:var(--text)">10 carry an unresolved <span class="mono">COPS7A|COPS7B</span> label</b>. The mapped network includes the 71 records with resolved endpoints.</p>
         <div class="csn7-bar"><div class="csn7-ok">71 mapped</div><div class="csn7-amb">10</div></div>
-        <p class="note mono">81 SOURCE RECORDS = 71 CONFIRMED + 10 AMBIGUOUS · PXD037443: 1,001 / 1,001 MAPPED</p>
+        <p class="note mono">BMSO SELECTION · 71 MAPPED + 10 AMBIGUOUS</p>
       </div>
       <div class="honesty rv" style="--d:.08s;margin-top:0">
         <div class="ic"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 2 15.5 14.5H2.5z"/><path d="M9 7v3.4M9 12.6v.2"/></svg></div>
@@ -1219,7 +1253,7 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
     </div>
     <div class="open-stats rv" style="--d:.22s">
       <div class="os"><div class="n">7,021</div><div class="l">Proteins</div></div>
-      <div class="os"><div class="n">267</div><div class="l">Pathways</div></div>
+      <div class="os"><div class="n">267</div><div class="l">Enriched pathways · pooled FC &gt; 1</div></div>
       <div class="os"><div class="n">419</div><div class="l">Network proteins</div></div>
       <div class="os"><div class="n">739</div><div class="l">Cross-linked pairs</div></div>
       <div class="os"><div class="n">1,072</div><div class="l">Site connections</div></div>
@@ -1233,7 +1267,7 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
     <div class="foot-grid">
       <div>
         <h5>Provenance</h5>
-        <p class="mono-line">CELL · OCIAML3 · DW38 VS DMSO<br>ASSAY · DIA PROTEOMICS<br>FC METRIC · RATIO/EQUAL NORMALIZED (MIN-IMPUTED WORKBOOK)<br>BANDS · EXPERIMENTAL GEL SLICES (kDa)<br>PATHWAYS · ONLINE REACTOME ENRICHMENT · FDR &lt; 0.05<br>MASSES · UNIPROTKB 2026_04 CANONICAL<br>Cys REFERENCE · PXD014673 + PXD037443 (LITERATURE)<br>DATA GENERATED · 2026-12-03<br>CAPTURES VERIFIED · 2026-12-06</p>
+        <p class="mono-line">CELL · OCIAML3 · DW38 VS DMSO<br>ASSAY · DIA PROTEOMICS<br>FC METRIC · RATIO/EQUAL NORMALIZED (MIN-IMPUTED WORKBOOK)<br>BANDS · EXPERIMENTAL GEL SLICES (kDa)<br>PATHWAYS · ONLINE REACTOME 98 · 2026-12-06 · FDR &lt; 0.05<br>MASSES · UNIPROTKB 2026_04 CANONICAL<br>Cys REFERENCE · PXD014673 + PXD037443 (LITERATURE)<br>DATA GENERATED · 2026-12-03<br>CAPTURES VERIFIED · 2026-12-06</p>
       </div>
       <div>
         <h5>Navigate</h5>
@@ -1255,7 +1289,7 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-
   </div>
 </footer>
 
-<div class="sbar" id="sbar" aria-hidden="true">
+<div class="sbar" id="sbar" aria-hidden="true" hidden>
   <div class="sbar-track" id="sbarTrack">
     <div class="sbar-ticks" id="sbarTicks"></div>
     <div class="sbar-thumb" id="sbarThumb"></div>
@@ -1278,14 +1312,34 @@ const HUES = { GPS1:'#F5B840', COPS2:'#3BE8CD', COPS3:'#8F7BFF', COPS4:'#FF5C9E'
 const tickers = new Set();
 let rafId = null, lastT = 0;
 function loop(t){
-  rafId = requestAnimationFrame(loop);
+  rafId = null;
   const dt = Math.min(0.05, (t - lastT) / 1000 || 0.016); lastT = t;
   for (const fn of tickers) fn(t / 1000, dt);
+  if (tickers.size && !document.hidden) rafId = requestAnimationFrame(loop);
 }
-function startLoop(){ if (rafId == null){ lastT = performance.now(); rafId = requestAnimationFrame(loop); } }
-function stopLoop(){ if (rafId != null){ cancelAnimationFrame(rafId); rafId = null; } }
+function startLoop(){
+  if (rafId == null && tickers.size && !document.hidden){
+    lastT = performance.now();
+    rafId = requestAnimationFrame(loop);
+  }
+}
+function stopLoop(){
+  if (rafId != null) cancelAnimationFrame(rafId);
+  rafId = null;
+}
+function animateInView(element, draw){
+  if (RM) return;
+  new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting && entry.intersectionRatio > 0){
+      tickers.add(draw);
+      startLoop();
+    } else {
+      tickers.delete(draw);
+      if (!tickers.size) stopLoop();
+    }
+  }).observe(element);
+}
 document.addEventListener('visibilitychange', () => document.hidden ? stopLoop() : startLoop());
-startLoop();
 
 /* ---------- tooltip ---------- */
 const tip = $('#tip');
@@ -1295,32 +1349,19 @@ function showTip(html, x, y){
   let lx = x + 16, ly = y + 14;
   if (lx + r.width > innerWidth - 10) lx = x - r.width - 14;
   if (ly + r.height > innerHeight - 10) ly = y - r.height - 12;
-  tip.style.left = lx + 'px'; tip.style.top = ly + 'px';
+  tip.style.left = Math.max(8, lx) + 'px'; tip.style.top = Math.max(8, ly) + 'px';
 }
 function hideTip(){ tip.classList.remove('on'); }
 
-/* ---------- reveal (statistics are static; entrance is a focus settle, never a wrong number) ---------- */
+/* ---------- progressive entrance animation ---------- */
 const io = new IntersectionObserver(es => {
   for (const e of es) if (e.isIntersecting){
     e.target.classList.add('in');
-    if (e.target.id === 'atlas' || e.target.querySelector?.('#histCanvas')) drawHist(true);
+    if (e.target.classList.contains('hist-panel') && !$('#histCanvas').hidden) drawHist(true);
     io.unobserve(e.target);
   }
 }, { threshold: 0.18 });
 $$('.rv').forEach(el => io.observe(el));
-
-/* direction + fc bars trigger */
-const barIO = new IntersectionObserver(es => {
-  for (const e of es) if (e.isIntersecting){
-    $('#dirHi').style.width = (5359 / 7021 * 100) + '%';
-    $('#dirLo').style.width = (1662 / 7021 * 100) + '%';
-    $('#fcCalm').style.width = '11.5%';
-    $('#fcHot').style.width = '87.7%';
-    $$('.evi-fill').forEach(f => f.style.width = f.dataset.w);
-    barIO.unobserve(e.target);
-  }
-}, { threshold: 0.3 });
-['#dirHi', '#fcCalm', '#eviBars'].forEach(s => { const el = $(s); if (el) barIO.observe(el); });
 
 /* ---------- nav / scrollspy / progress ---------- */
 const sections = ['top','atlas','gps1','signalosome','crosslinks','evidence','depmap','biogrid','sources','open'];
@@ -1341,24 +1382,51 @@ addEventListener('scroll', () => {
 }, { passive: true });
 
 const menuBtn = $('#menuBtn'), mobileMenu = $('#mobileMenu');
-function closeMenu(){ mobileMenu.classList.remove('open'); mobileMenu.style.cssText = ''; menuBtn.setAttribute('aria-expanded','false'); document.body.style.overflow=''; }
-menuBtn.addEventListener('click', () => {
-  const open = mobileMenu.classList.toggle('open');
-  if (open) Object.assign(mobileMenu.style, { position:'fixed', top:'0', left:'0', width:'100%', height:'100%', padding:'82px 32px 40px', overflowY:'auto', justifyContent:'flex-start' });
-  else mobileMenu.style.cssText = '';
+const menuLinks = $$('#mobileMenu a');
+const menuBackground = $$('main, footer, .skip, .nav .brand, .nav-cta, #sbar');
+menuBtn.hidden = false;
+function setMenu(open, focusTarget = menuBtn){
+  mobileMenu.hidden = !open;
   menuBtn.setAttribute('aria-expanded', open);
-  document.body.style.overflow = open ? 'hidden' : '';
+  menuBtn.setAttribute('aria-label', open ? 'Close chapter menu' : 'Open chapter menu');
+  document.body.classList.toggle('menu-open', open);
+  menuBackground.forEach(element => { element.inert = open; });
+  (open ? menuLinks[0] : focusTarget).focus({ preventScroll: true });
+}
+menuBtn.addEventListener('click', () => setMenu(mobileMenu.hidden));
+mobileMenu.addEventListener('click', e => {
+  const link = e.target.closest('a');
+  if (!link) return;
+  const target = link.hash ? document.getElementById(link.hash.slice(1)) : null;
+  if (target) target.tabIndex = -1;
+  setMenu(false, target || menuBtn);
 });
-mobileMenu.addEventListener('click', e => { if (e.target.closest('a')) closeMenu(); });
+matchMedia('(max-width:1180px)').addEventListener('change', e => {
+  if (!e.matches && !mobileMenu.hidden) setMenu(false, $('.nav .brand'));
+});
 
 /* keyboard section navigation */
 addEventListener('keydown', e => {
-  if (e.target.matches('input,textarea,select') || mobileMenu.classList.contains('open')) return;
+  if (!mobileMenu.hidden){
+    if (e.key === 'Escape'){ e.preventDefault(); setMenu(false); }
+    if (e.key === 'Tab'){
+      const controls = [menuBtn, ...menuLinks];
+      const next = controls.indexOf(document.activeElement) + (e.shiftKey ? -1 : 1);
+      if (next < 0 || next >= controls.length){
+        e.preventDefault();
+        controls[next < 0 ? controls.length - 1 : 0].focus();
+      }
+    }
+    return;
+  }
+  if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey ||
+      e.target.closest?.('a, button, input, textarea, select, svg, [contenteditable], .xl-table-wrap')) return;
   if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
   const y = scrollY + innerHeight * 0.35;
   let idx = 0;
   sections.forEach((id, i) => { const el = document.getElementById(id); if (el && el.offsetTop <= y) idx = i; });
   const next = sections[Math.max(0, Math.min(sections.length - 1, idx + (e.key === 'ArrowRight' ? 1 : -1)))];
+  e.preventDefault();
   document.getElementById(next).scrollIntoView({ behavior: RM ? 'auto' : 'smooth' });
 });
 
@@ -1408,30 +1476,37 @@ addEventListener('keydown', e => {
   const endDrag = () => { dragging = false; thumb.classList.remove('drag'); };
   thumb.addEventListener('pointerup', endDrag);
   thumb.addEventListener('pointercancel', endDrag);
+  thumb.addEventListener('lostpointercapture', endDrag);
   track.addEventListener('pointerdown', e => {
     if (e.target === thumb) return;
     const r = track.getBoundingClientRect();
     const t = Math.max(0, Math.min(travel, (e.clientY - r.top) - thumbH / 2));
     scrollTo({ top: t / travel * range, behavior: RM ? 'instant' : 'smooth' });
   });
+  document.documentElement.classList.add('has-scrollbar');
+  bar.hidden = false;
   metrics();
 })();
 
 /* ---------- hero canvas ---------- */
 (function(){
   const cv = $('#heroCanvas'), ctx = cv.getContext('2d');
-  let W = 0, H = 0, dpr = 1, visible = true, hover = -1;
+  if (!ctx || !D?.cop9?.edges?.length) return;
+  cv.hidden = false;
+  $('#heroVizCaption').hidden = false;
+  $('#heroFallback').hidden = true;
+  let W = 0, H = 0, dpr = 1, hover = -1;
   let px = 0, py = 0, tx = 0, ty = 0;
   const genes = D.cop9.genes, edges = D.cop9.edges;
   const pulses = edges.map((e, i) => ({ e, t: Math.random(), sp: 0.10 + (i % 5) * 0.02 }));
   const dust = Array.from({ length: 42 }, () => ({ x: Math.random(), y: Math.random(), r: 0.6 + Math.random() * 1.5, s: 0.008 + Math.random() * 0.02, o: 0.12 + Math.random() * 0.3 }));
-  const spectrum = Array.from({ length: 96 }, (_, i) => ({ h: Math.pow(Math.random(), 2.4), hue: i % 7 === 0 ? '#F5B840' : (i % 5 === 0 ? '#FF5C9E' : '#3BE8CD') }));
   function resize(){
     const r = cv.getBoundingClientRect();
     dpr = Math.min(2, devicePixelRatio || 1);
     W = r.width; H = r.height;
     cv.width = W * dpr; cv.height = H * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    draw(performance.now() / 1000, 0);
   }
   new ResizeObserver(resize).observe(cv); resize();
   function nodePos(i, t){
@@ -1441,20 +1516,8 @@ addEventListener('keydown', e => {
     return { x: cx + R * Math.cos(ang), y: cy + R * Math.sin(ang) };
   }
   function draw(t, dt){
-    if (!visible) return;
     px += (tx - px) * 0.06; py += (ty - py) * 0.06;
     ctx.clearRect(0, 0, W, H);
-    // spectrum baseline
-    const baseY = H - 14, sw = W / spectrum.length;
-    for (let i = 0; i < spectrum.length; i++){
-      const s = spectrum[i];
-      const shimmer = RM ? 1 : 0.75 + 0.25 * Math.sin(t * 1.3 + i * 0.7);
-      const h = 4 + s.h * 52 * shimmer;
-      ctx.strokeStyle = s.hue; ctx.globalAlpha = 0.10 + s.h * 0.16;
-      ctx.lineWidth = 1.4;
-      ctx.beginPath(); ctx.moveTo(i * sw + sw / 2, baseY); ctx.lineTo(i * sw + sw / 2, baseY - h); ctx.stroke();
-    }
-    ctx.globalAlpha = 1;
     // dust
     for (const p of dust){
       if (!RM){ p.y -= p.s * dt * 6; if (p.y < -0.02) p.y = 1.02; }
@@ -1517,8 +1580,7 @@ addEventListener('keydown', e => {
       }
     });
   }
-  tickers.add(draw);
-  new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { threshold: 0.02 }).observe(cv);
+  animateInView(cv, draw);
   cv.addEventListener('pointermove', e => {
     const r = cv.getBoundingClientRect();
     const mx = e.clientX - r.left, my = e.clientY - r.top;
@@ -1527,20 +1589,24 @@ addEventListener('keydown', e => {
     let h = -1;
     genes.forEach((g, i) => { const p = nodePos(i, t); if (Math.hypot(mx - p.x, my - p.y) < 24) h = i; });
     hover = h;
-    cv.style.cursor = h >= 0 ? 'pointer' : 'default';
     if (h >= 0){
       const g = genes[h];
       const tot = D.cop9.edges.filter(e => e.a === g || e.b === g).reduce((s, e) => s + e.count, 0);
       showTip(`<span class="t1">${g}</span> · ${D.cop9.accessions[g]}<br><span class="t2">${tot} internal site connections</span>`, e.clientX, e.clientY);
     } else hideTip();
+    if (RM) draw(t, 0);
   });
-  cv.addEventListener('pointerleave', () => { hover = -1; tx = ty = 0; hideTip(); });
+  cv.addEventListener('pointerleave', () => {
+    hover = -1; tx = ty = 0; hideTip();
+    if (RM) draw(performance.now() / 1000, 0);
+  });
 })();
 
 /* ---------- histogram ---------- */
 let histAnimated = false;
 function drawHist(animate){
-  const cv = $('#histCanvas'); if (!cv) return;
+  const cv = $('#histCanvas');
+  if (cv.hidden) return;
   const ctx = cv.getContext('2d');
   const r = cv.parentElement.getBoundingClientRect();
   const dpr = Math.min(2, devicePixelRatio || 1);
@@ -1581,7 +1647,7 @@ function drawHist(animate){
     ctx.strokeStyle = '#F5B840'; ctx.lineWidth = 1.6;
     ctx.beginPath(); ctx.moveTo(gx, padT - 10); ctx.lineTo(gx, padT + ih); ctx.stroke();
     ctx.fillStyle = '#F5B840'; ctx.textAlign = 'left'; ctx.font = '600 10px "IBM Plex Mono"';
-    ctx.fillText('GPS1 · 0.92', gx + 6, padT - 12);
+    ctx.fillText(`GPS1 · ${D.gps1.ratioFc.toFixed(2)}`, gx + 6, padT - 12);
     ctx.fillStyle = '#7A8AA3'; ctx.textAlign = 'center'; ctx.font = '500 10px "IBM Plex Mono"';
     for (let v = -12; v <= 12; v += 4){
       const x = padL + ((v - min) / (bin * bins.length)) * iw;
@@ -1603,16 +1669,30 @@ function drawHist(animate){
     const i = Math.floor((mx - padL) / bw);
     if (i < 0 || i >= bins.length){ hideTip(); return; }
     const a = min + i * bin, b = a + bin;
-    showTip(`<span class="t1">${fmt(bins[i])} proteins</span><br><span class="t2">log2 FC ${a.toFixed(1)} to ${b.toFixed(1)} · FC ${Math.pow(2, a).toFixed(2)}–${Math.pow(2, b).toFixed(2)}</span>`, e.clientX, e.clientY);
+    const foldLabel = exponent => {
+      const value = 2 ** exponent;
+      return value < 0.01 ? value.toExponential(2) : value.toFixed(2);
+    };
+    const proteinLabel = bins[i] === 1 ? 'protein' : 'proteins';
+    showTip(`<span class="t1">${fmt(bins[i])} ${proteinLabel}</span><br><span class="t2">log₂ FC ${a.toFixed(1)} to ${b.toFixed(1)} · FC ${foldLabel(a)}–${foldLabel(b)}</span>`, e.clientX, e.clientY);
   };
   cv.onpointerleave = hideTip;
 }
-let histResizeT;
-new ResizeObserver(() => { clearTimeout(histResizeT); histResizeT = setTimeout(() => drawHist(false), 120); }).observe($('#histCanvas').parentElement);
+if (D?.histogram?.bins?.length && D.gps1 && $('#histCanvas').getContext('2d')){
+  const canvas = $('#histCanvas');
+  canvas.hidden = false;
+  $('#histFallback').hidden = true;
+  let histResizeT;
+  new ResizeObserver(() => {
+    clearTimeout(histResizeT);
+    histResizeT = setTimeout(() => drawHist(false), 120);
+  }).observe(canvas.parentElement);
+}
 
 /* ---------- signalosome ---------- */
 (function(){
   const svg = $('#sigSvg'), stage = $('#sigStage'), readout = $('#readout');
+  if (!D?.cop9?.edges?.length || !D?.network?.nodes?.length || !D.network.edges?.length) return;
   const NS = 'http://www.w3.org/2000/svg';
   const genes = D.cop9.genes;
   let mode = 'complex', labels = true, pulsesOn = !RM, minConn = 1, selected = null, hoverEl = null;
@@ -1631,6 +1711,47 @@ new ResizeObserver(() => { clearTimeout(histResizeT); histResizeT = setTimeout((
     if (parent) parent.appendChild(n);
     return n;
   }
+  function showComplexReadout(){
+    const target = hoverEl || selected;
+    if (target?.type === 'node') roNode(target.g);
+    else if (target?.type === 'edge') roEdge(target.e);
+    else if (target?.type === 'missing'){
+      readout.innerHTML = '<div class="card-t">Unobserved pair</div><div class="ro-gene">COPS3 – COPS4</div><p class="ro-hint">The mapped Cys reference contains no observed site pair for these two subunits.</p>';
+    } else roDefault();
+  }
+  function bindComplexTarget(element, target, label){
+    element.setAttribute('role', 'button');
+    element.setAttribute('tabindex', '0');
+    element.setAttribute('aria-label', label);
+    element.setAttribute('aria-pressed', 'false');
+    target.element = element;
+    element.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'touch' || selected) return;
+      hoverEl = target;
+      refreshComplex();
+      showComplexReadout();
+    });
+    element.addEventListener('pointerleave', () => {
+      if (hoverEl !== target) return;
+      hoverEl = null;
+      refreshComplex();
+      showComplexReadout();
+    });
+    function toggle(){
+      selected?.element.setAttribute('aria-pressed', 'false');
+      selected = selected === target ? null : target;
+      selected?.element.setAttribute('aria-pressed', 'true');
+      hoverEl = null;
+      refreshComplex();
+      showComplexReadout();
+    }
+    element.addEventListener('click', toggle);
+    element.addEventListener('keydown', event => {
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      event.preventDefault();
+      toggle();
+    });
+  }
   const defs = el('defs', {}, svg);
   D.cop9.edges.forEach((e, i) => {
     const g = el('linearGradient', { id: 'eg' + i, gradientUnits: 'userSpaceOnUse',
@@ -1645,40 +1766,38 @@ new ResizeObserver(() => { clearTimeout(histResizeT); histResizeT = setTimeout((
     }
   });
   const gComplex = el('g', { class: 'sig-layer' }, svg);
-  const gAtlas = el('g', { class: 'sig-layer', opacity: 0 }, svg);
+  const gAtlas = el('g', { class: 'sig-layer', hidden: '' }, svg);
   const pulseDots = [];
   // ----- complex layer -----
   const edgeEls = [];
   D.cop9.edges.forEach((e, i) => {
     const A = cPos[e.a], B = cPos[e.b];
     const line = el('line', { x1: A.x, y1: A.y, x2: B.x, y2: B.y, stroke: `url(#eg${i})`,
-      'stroke-width': 1.1 + e.count * 0.42, 'stroke-linecap': 'round', opacity: 0.5 }, gComplex);
+      'stroke-width': 1.1 + e.count * 0.42, 'stroke-linecap': 'round', 'pointer-events': 'none', opacity: 0.5 }, gComplex);
     line.dataset.a = e.a; line.dataset.b = e.b; line.dataset.count = e.count;
     const mx = (A.x + B.x) / 2, my = (A.y + B.y) / 2;
-    const badge = el('g', { class: 'edge-badge' }, gComplex);
+    const badge = el('g', { class: 'edge-badge', 'pointer-events': 'none' }, gComplex);
     el('rect', { x: mx - 13, y: my - 9, width: 26, height: 18, rx: 6, fill: '#0A101C', stroke: 'rgba(148,170,205,.3)', 'stroke-width': .8 }, badge);
     const txt = el('text', { x: mx, y: my + 3.5, 'text-anchor': 'middle', 'font-size': 10, 'font-weight': 600, fill: '#EAF0FA', 'font-family': 'IBM Plex Mono' }, badge);
     txt.textContent = e.count;
-    edgeEls.push({ e, line, badge, mx, my, i, baseW: 1.1 + e.count * 0.42 });
-    const dot = el('circle', { r: 2.6, fill: '#FFF6E0', opacity: 0.9 }, gComplex);
-    pulseDots.push({ dot, A, B, t: Math.random(), sp: 0.12 + (i % 4) * 0.025, e });
+    const dot = el('circle', { cx: mx, cy: my, r: 2.6, fill: '#FFF6E0', 'pointer-events': 'none' }, gComplex);
+    pulseDots.push({ dot, A, B, t: 0.5, sp: 0.12 + (i % 4) * 0.025, e });
     const hit = el('line', { x1: A.x, y1: A.y, x2: B.x, y2: B.y, stroke: 'transparent', 'stroke-width': 18, cursor: 'pointer' }, gComplex);
-    hit.addEventListener('pointerenter', ev => { hoverEl = { type: 'edge', e }; refreshComplex(); roEdge(e); });
-    hit.addEventListener('pointermove', ev => showTip(`<span class="t1">${e.a} — ${e.b}</span><br><span class="t2">${e.count} site connection${e.count > 1 ? 's' : ''}</span>`, ev.clientX, ev.clientY));
-    hit.addEventListener('pointerleave', () => { hoverEl = null; refreshComplex(); roDefault(); hideTip(); });
+    const target = { type: 'edge', e };
+    edgeEls.push({ e, line, badge, mx, my, i, hit, baseW: 1.1 + e.count * 0.42 });
+    bindComplexTarget(hit, target, e.a + ' to ' + e.b + ', ' + e.count + ' site connections');
   });
   // missing edge
   {
     const A = cPos['COPS3'], B = cPos['COPS4'];
-    el('line', { x1: A.x, y1: A.y, x2: B.x, y2: B.y, stroke: '#7A8AA3', 'stroke-width': 1.2, 'stroke-dasharray': '5 6', opacity: 0.5 }, gComplex);
+    el('line', { x1: A.x, y1: A.y, x2: B.x, y2: B.y, stroke: '#7A8AA3', 'stroke-width': 1.2, 'stroke-dasharray': '5 6', 'pointer-events': 'none', opacity: 0.5 }, gComplex);
     const mx = (A.x + B.x) / 2, my = (A.y + B.y) / 2;
-    const b = el('g', {}, gComplex);
+    const b = el('g', { 'pointer-events': 'none' }, gComplex);
     el('rect', { x: mx - 13, y: my - 9, width: 26, height: 18, rx: 6, fill: '#0A101C', stroke: 'rgba(122,138,163,.5)', 'stroke-width': .8, 'stroke-dasharray': '3 3' }, b);
     const t = el('text', { x: mx, y: my + 3.5, 'text-anchor': 'middle', 'font-size': 10, fill: '#7A8AA3', 'font-family': 'IBM Plex Mono' }, b);
     t.textContent = '0';
     const hit = el('line', { x1: A.x, y1: A.y, x2: B.x, y2: B.y, stroke: 'transparent', 'stroke-width': 18, cursor: 'pointer' }, gComplex);
-    hit.addEventListener('pointermove', ev => showTip('<span class="t1">COPS3 — COPS4</span><br><span class="t2">No cross-link observed — the only unconnected pair</span>', ev.clientX, ev.clientY));
-    hit.addEventListener('pointerleave', hideTip);
+    bindComplexTarget(hit, { type: 'missing' }, 'COPS3 to COPS4, unobserved in the mapped Cys reference');
   }
   const nodeEls = [];
   genes.forEach(g => {
@@ -1691,25 +1810,20 @@ new ResizeObserver(() => { clearTimeout(histResizeT); histResizeT = setTimeout((
     t.textContent = g;
     const acc = el('text', { x: p.x, y: p.y + 50, 'text-anchor': 'middle', 'font-size': 10, fill: '#7A8AA3', 'font-family': 'IBM Plex Mono', 'pointer-events': 'none', class: 'acc-lab' }, grp);
     acc.textContent = D.cop9.accessions[g];
-    nodeEls.push({ g, grp, c, glow, t, acc });
-    grp.addEventListener('pointerenter', () => { hoverEl = { type: 'node', g }; refreshComplex(); roNode(g); });
-    grp.addEventListener('pointerleave', () => { hoverEl = null; refreshComplex(); selected ? roNode(selected) : roDefault(); hideTip(); });
-    grp.addEventListener('pointermove', ev => {
-      const tot = D.cop9.edges.filter(e => e.a === g || e.b === g).reduce((s, e) => s + e.count, 0);
-      showTip(`<span class="t1">${g}</span> · ${D.cop9.accessions[g]}<br><span class="t2">${tot} internal site connections · click to pin</span>`, ev.clientX, ev.clientY);
-    });
-    grp.addEventListener('click', () => { selected = selected === g ? null : g; refreshComplex(); selected ? roNode(selected) : roDefault(); });
+    nodeEls.push({ g, grp, c, glow, acc });
+    bindComplexTarget(grp, { type: 'node', g }, g + ', ' + D.cop9.accessions[g]);
   });
   function refreshComplex(){
-    const focus = hoverEl?.type === 'node' ? hoverEl.g : (hoverEl?.type === 'edge' ? null : selected);
-    const fe = hoverEl?.type === 'edge' ? hoverEl.e : null;
-    edgeEls.forEach(({ e, line, badge, i, baseW }) => {
+    const target = hoverEl || selected;
+    const focus = target?.g;
+    const fe = target?.e;
+    edgeEls.forEach(({ e, line, badge, i, hit, baseW }) => {
       const pass = e.count >= minConn;
       let op = 0.5;
       if (fe) op = (e === fe) ? 1 : 0.08;
       else if (focus) op = (e.a === focus || e.b === focus) ? 0.95 : 0.08;
-      if (!pass) op = Math.min(op, 0.06);
-      line.setAttribute('opacity', op);
+      line.setAttribute('opacity', pass ? op : 0);
+      hit.toggleAttribute('hidden', !pass);
       line.setAttribute('stroke-width', baseW * P.w);
       line.setAttribute('stroke', P.color === 'chem'
         ? ((e.studies.PXD014673 || 0) > 0 && (e.studies.PXD037443 || 0) > 0 ? `url(#mix${i})` : chemColor(e.studies.PXD014673 || 0, e.studies.PXD037443 || 0))
@@ -1729,14 +1843,17 @@ new ResizeObserver(() => { clearTimeout(histResizeT); histResizeT = setTimeout((
     });
     pulseDots.forEach(p => {
       const pass = p.e.count >= minConn;
-      p.dot.setAttribute('opacity', pulsesOn && pass ? 0.9 : 0);
+      p.dot.setAttribute('opacity', pulsesOn && P.motion > 0 && pass ? 0.9 : 0);
     });
   }
   // ----- atlas layer -----
   const atlasNodes = D.network.nodes, atlasEdges = D.network.edges;
+  const atlasNodeCounts = atlasNodes.map(() => []);
   const aEdgeEls = [];
   atlasEdges.forEach(([a, b, c, bm, db], ei) => {
     const A = atlasNodes[a], B = atlasNodes[b];
+    atlasNodeCounts[a].push(c);
+    if (a !== b) atlasNodeCounts[b].push(c);
     const isC = A.c && B.c;
     const baseW = isC ? 1 + c * 0.3 : 0.7;
     let mixId = null;
@@ -1754,42 +1871,104 @@ new ResizeObserver(() => { clearTimeout(histResizeT); histResizeT = setTimeout((
   // COP9 halo
   const hc = { x: 800, y: 350 };
   const haloC = el('circle', { cx: hc.x, cy: hc.y, r: 150, fill: 'rgba(245,184,64,.045)', stroke: 'rgba(245,184,64,.5)', 'stroke-width': 1, 'stroke-dasharray': '4 6' }, gAtlas);
-  const haloT = el('text', { x: hc.x, y: hc.y + 178, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 600, fill: '#F5B840', 'font-family': 'IBM Plex Mono', class: 'halo-lab' }, gAtlas);
-  haloT.textContent = 'COP9 · 0 EXTERNAL Cys EDGES IN SUBGRAPH';
+  const haloT = el('text', { x: hc.x, y: hc.y + 178, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 600, fill: '#F5B840', 'font-family': 'IBM Plex Mono', class: 'atlas-overview-label' }, gAtlas);
+  haloT.textContent = 'SIX MAPPED COP9 SUBUNITS';
   const aNodeEls = [];
+  const atlasQuery = $('#networkQuery'), atlasResults = $('#networkResults'), zoomButton = $('#networkZoom');
+  let atlasSelected = null, zoomed = false;
   const HUB_OFF = { RPL9: [18, -16, 'start'], GAPDH: [0, 28, 'middle'], RPL23: [-16, -2, 'end'], RPL3: [18, 14, 'start'], RPS16: [-8, -26, 'middle'] };
   atlasNodes.forEach((n, i) => {
     const isC = !!n.c;
     const r = isC ? 13 : 1.6 + Math.sqrt(n.d) * 0.7;
-    const grp = el('g', { cursor: 'pointer' }, gAtlas);
+    const grp = el('g', { cursor: 'pointer', 'data-accession': n.a }, gAtlas);
     const c = el('circle', { cx: n.x, cy: n.y, r, fill: isC ? '#0D1424' : '#5E7BA6',
       stroke: isC ? HUES[n.g] : 'none', 'stroke-width': isC ? 2 : 0, opacity: isC ? 1 : 0.75 }, grp);
     if (isC){
-      const t = el('text', { x: n.x, y: n.y + 1, 'text-anchor': 'middle', 'dominant-baseline': 'middle', 'font-size': 9.5, 'font-weight': 600, fill: '#EAF0FA', 'font-family': 'IBM Plex Mono', 'pointer-events': 'none' }, grp);
+      const t = el('text', { x: n.x, y: n.y + 1, 'text-anchor': 'middle', 'dominant-baseline': 'middle', 'font-size': 9.5, 'font-weight': 600, fill: '#EAF0FA', 'font-family': 'IBM Plex Mono', 'pointer-events': 'none', class: 'atlas-overview-label' }, grp);
       t.textContent = n.g.replace('COPS', 'C');
     }
     const off = HUB_OFF[n.g];
-    let lab = null;
     if (off){
-      el('line', { x1: n.x, y1: n.y, x2: n.x + off[0] * 0.8, y2: n.y + off[1] * 0.8, stroke: 'rgba(154,168,191,.4)', 'stroke-width': .7, class: 'hub-lab' }, grp);
-      lab = el('text', { x: n.x + off[0], y: n.y + off[1], 'text-anchor': off[2], 'font-size': 11.5, 'font-weight': 600, fill: '#9AA8BF', 'font-family': 'IBM Plex Mono', 'pointer-events': 'none', class: 'hub-lab' }, grp);
+      el('line', { x1: n.x, y1: n.y, x2: n.x + off[0] * 0.8, y2: n.y + off[1] * 0.8, stroke: 'rgba(154,168,191,.4)', 'stroke-width': .7, 'pointer-events': 'none', class: 'atlas-overview-label' }, grp);
+      const lab = el('text', { x: n.x + off[0], y: n.y + off[1], 'text-anchor': off[2], 'font-size': 11.5, 'font-weight': 600, fill: '#9AA8BF', 'font-family': 'IBM Plex Mono', 'pointer-events': 'none', class: 'atlas-overview-label' }, grp);
       lab.textContent = `${n.g} · ${n.d}`;
     }
-    aNodeEls.push({ n, c, grp, lab, isC, r0: r });
+    aNodeEls.push({ c, r0: r });
+    grp.addEventListener('pointerup', event => {
+      if (event.pointerType === 'touch') selectAtlasNode(i);
+    });
+    grp.addEventListener('click', event => {
+      if (event.pointerType !== 'touch') selectAtlasNode(i);
+    });
+    grp.addEventListener('pointerenter', ev => {
+      if (ev.pointerType === 'mouse' && atlasSelected === null) roAtlasNode(i);
+    });
     grp.addEventListener('pointermove', ev => {
-      c.setAttribute('fill', isC ? '#16203A' : '#F5B840'); c.setAttribute('opacity', 1);
-      showTip(`<span class="t1">${n.g}</span> · ${n.a}<br><span class="t2">${n.d} partners · ${D.network.edges.reduce((s, e) => s + ((e[0] === i || e[1] === i) ? e[2] : 0), 0)} site connections</span>`, ev.clientX, ev.clientY);
-      roAtlasNode(n, i);
+      if (ev.pointerType === 'mouse') showTip(`<span class="t1">${n.g}</span> · ${n.a}`, ev.clientX, ev.clientY);
     });
-    grp.addEventListener('pointerleave', () => {
-      c.setAttribute('fill', isC ? '#0D1424' : '#5E7BA6'); c.setAttribute('opacity', isC ? 1 : 0.75);
-      hideTip(); roAtlasDefault();
+    grp.addEventListener('pointerleave', ev => {
+      hideTip();
+      if (ev.pointerType === 'mouse' && atlasSelected === null && mode === 'atlas') roAtlasDefault();
     });
+  });
+  const overviewLabels = [...gAtlas.querySelectorAll('.atlas-overview-label')];
+  const atlasPick = el('g', { 'pointer-events': 'none', 'aria-hidden': 'true', hidden: '' }, gAtlas);
+  const pickOutline = el('circle', { fill: 'none', stroke: '#FFD37A', 'stroke-width': 2, 'vector-effect': 'non-scaling-stroke' }, atlasPick);
+  const pickLabel = el('text', { class: 'atlas-picked-label', 'text-anchor': 'middle', 'font-weight': 600, fill: '#FFD37A', 'font-family': 'IBM Plex Mono' }, atlasPick);
+  const sortedNodes = atlasNodes.map((n, i) => ({ n, i })).sort((a, b) => a.n.g.localeCompare(b.n.g) || a.n.a.localeCompare(b.n.a));
+  function updateAtlasResults(){
+    const query = atlasQuery.value.trim().toUpperCase();
+    const matches = sortedNodes.filter(({ n }) => n.g.toUpperCase().includes(query) || n.a.includes(query));
+    const prompt = matches.length ? fmt(matches.length) + ' proteins · select one' : 'No matching proteins';
+    const placeholder = new Option(prompt, '');
+    placeholder.disabled = true;
+    atlasResults.replaceChildren(placeholder, ...matches.map(({ n, i }) => new Option(n.g + ' · ' + n.a, i)));
+    atlasResults.value = matches.some(({ i }) => i === atlasSelected) ? atlasSelected : '';
+    atlasResults.disabled = !matches.length;
+  }
+  function paintAtlasSelection(){
+    atlasPick.toggleAttribute('hidden', atlasSelected === null);
+    if (atlasSelected === null) return;
+    const n = atlasNodes[atlasSelected];
+    const radius = aNodeEls[atlasSelected].r0 * P.n + 5;
+    atlasPick.setAttribute('transform', 'translate(' + n.x + ' ' + n.y + ')');
+    pickOutline.setAttribute('r', radius);
+    pickLabel.setAttribute('y', -radius - 10);
+    pickLabel.textContent = n.g;
+  }
+  function updateAtlasViewBox(){
+    svg.toggleAttribute('data-zoomed', zoomed);
+    if (zoomed){
+      const n = atlasNodes[atlasSelected];
+      const x = Math.max(0, Math.min(720, n.x - 140));
+      const y = Math.max(0, Math.min(504, n.y - 98));
+      svg.setAttribute('viewBox', [x, y, 280, 196].join(' '));
+    } else svg.setAttribute('viewBox', '0 0 1000 700');
+    zoomButton.disabled = atlasSelected === null;
+    zoomButton.textContent = zoomed ? 'Show full graph' : 'Zoom to protein';
+  }
+  function selectAtlasNode(index){
+    atlasSelected = index;
+    if (![...atlasResults.options].some(option => option.value === String(index))){
+      atlasQuery.value = '';
+      updateAtlasResults();
+    }
+    atlasResults.value = index;
+    hideTip();
+    paintAtlasSelection();
+    updateAtlasViewBox();
+    roAtlasNode(index);
+  }
+  atlasQuery.addEventListener('input', updateAtlasResults);
+  atlasResults.addEventListener('change', () => selectAtlasNode(Number(atlasResults.value)));
+  zoomButton.addEventListener('click', () => {
+    zoomed = !zoomed;
+    updateAtlasViewBox();
   });
   function refreshAtlas(){
     aEdgeEls.forEach(({ line, c, isC, baseW, bm, db, mixId }) => {
       const pass = c >= minConn;
-      line.setAttribute('opacity', pass ? (isC ? 0.85 : 0.2) : 0.02);
+      line.setAttribute('opacity', pass ? (isC ? 0.85 : 0.2) : 0);
       line.setAttribute('stroke-width', baseW * P.w);
       if (P.color === 'chem'){
         line.setAttribute('stroke', mixId ? `url(#${mixId})` : (isC ? chemColor(bm, db) : (bm >= db ? 'rgba(245,184,64,.55)' : 'rgba(59,232,205,.55)')));
@@ -1797,34 +1976,44 @@ new ResizeObserver(() => { clearTimeout(histResizeT); histResizeT = setTimeout((
         line.setAttribute('stroke', isC ? '#F5B840' : 'rgba(122,150,200,.6)');
       }
     });
-    aNodeEls.forEach(({ c, isC, r0 }) => c.setAttribute('r', r0 * P.n));
-    gAtlas.querySelectorAll('.hub-lab').forEach(l => l.setAttribute('opacity', labels ? 1 : 0));
-    haloT.setAttribute('opacity', labels ? 1 : 0);
+    aNodeEls.forEach(({ c, r0 }) => c.setAttribute('r', r0 * P.n));
+    overviewLabels.forEach(l => l.setAttribute('opacity', labels ? 1 : 0));
+    paintAtlasSelection();
+  }
+  const countsByMode = { complex: edgeEls.map(({ e }) => e.count), atlas: atlasEdges.map(edge => edge[2]) };
+  function filterSummary(){
+    const counts = countsByMode[mode];
+    const visible = counts.filter(count => count >= minConn);
+    const sites = visible.reduce((sum, count) => sum + count, 0);
+    return `Min. ${minConn} site pairs per edge · ${fmt(visible.length)} of ${fmt(counts.length)} observed pairs · ${fmt(sites)} site connections shown`;
   }
   // ----- readout -----
   function roDefault(){
     readout.innerHTML = `
-      <div class="card-t">Complex readout</div>
-      <div class="ro-gene">COP9 signalosome</div>
-      <div class="ro-acc">6 SUBUNITS · CLOSED COMPLEX</div>
-      <div class="ro-big">72</div><div class="ro-big-l">Internal site connections</div>
+      <div class="card-t">Unfiltered reference totals</div>
+      <div class="ro-gene">COP9 subgraph</div>
+      <div class="ro-acc">${genes.length} MAPPED SUBUNITS</div>
+      <div class="ro-big">${D.cop9.internal}</div><div class="ro-big-l">Internal site connections</div>
       <div class="ro-rows">
-        <div class="ro-row"><span class="g">Pairs cross-linked</span><span class="c">14 / 15</span></div>
-        <div class="ro-row"><span class="g">External Cys edges (subgraph)</span><span class="c">0</span></div>
+        <div class="ro-row"><span class="g">Pairs cross-linked</span><span class="c">${edgeEls.length} / ${genes.length * (genes.length - 1) / 2}</span></div>
+        <div class="ro-row"><span class="g">Edges to other mapped proteins</span><span class="c">${D.cop9.external}</span></div>
         <div class="ro-row"><span class="g">Unobserved pair</span><span class="c">COPS3–COPS4</span></div>
       </div>
-      <p class="ro-hint">Hover or tap a subunit or a bond to inspect it. Click a subunit to pin it. Switch to Full atlas to see the complex in the whole network.</p>`;
+      <p class="ro-hint">Select a subunit or bond to keep its details here. Select it again to return to the summary.</p>`;
   }
   function roNode(g){
     const mine = D.cop9.edges.filter(e => e.a === g || e.b === g).sort((a, b) => b.count - a.count);
     const tot = mine.reduce((s, e) => s + e.count, 0);
+    const visible = mine.filter(e => e.count >= minConn);
+    const visibleSites = visible.reduce((s, e) => s + e.count, 0);
     readout.innerHTML = `
       <div class="card-t">Subunit</div>
       <div class="ro-gene" style="color:${HUES[g]}">${g}</div>
       <div class="ro-acc">${D.cop9.accessions[g]}${g === 'GPS1' ? ' · CSN1 / COPS1' : ''}</div>
-      <div class="ro-big">${tot}</div><div class="ro-big-l">Internal site connections</div>
-      <div class="ro-rows">${mine.map(e => `<div class="ro-row"><span class="g">${e.a === g ? e.b : e.a}</span><span class="c">${e.count}</span></div>`).join('')}</div>
-      <p class="ro-hint">${g === 'GPS1' ? 'The launch protagonist: pooled FC 0.92, individual max FC 70.39.' : 'Cross-link partner of GPS1 within the closed complex.'}</p>`;
+      <div class="ro-big">${visibleSites}</div><div class="ro-big-l">Internal site connections shown</div>
+      <div class="ro-rows">${visible.map(e => `<div class="ro-row"><span class="g">${e.a === g ? e.b : e.a}</span><span class="c">${e.count}</span></div>`).join('')}</div>
+      ${minConn > 1 ? `<p class="ro-hint">Unfiltered total · ${tot} site connections across ${mine.length} partners.</p>` : ''}
+      ${g === 'GPS1' ? `<p class="ro-hint">Ratio/Equal FC ${D.gps1.ratioFc.toFixed(2)}× · Individual Max FC ${D.gps1.individualMaxFc.toFixed(2)}×.</p>` : ''}`;
   }
   function roEdge(e){
     const chips = Object.entries(e.studies).map(([s, c]) =>
@@ -1839,28 +2028,30 @@ new ResizeObserver(() => { clearTimeout(histResizeT); histResizeT = setTimeout((
   }
   function roAtlasDefault(){
     readout.innerHTML = `
-      <div class="card-t">Full cross-link network</div>
-      <div class="ro-gene">419 proteins</div>
-      <div class="ro-acc">739 PAIRS · 1,072 SITE CONNECTIONS</div>
+      <div class="card-t">Unfiltered reference totals</div>
+      <div class="ro-gene">${fmt(atlasNodes.length)} proteins</div>
+      <div class="ro-acc">${fmt(atlasEdges.length)} PAIRS · ${fmt(D.stats.cysRecords)} SITE CONNECTIONS</div>
       <div class="ro-rows">${D.hubs.map(h => `<div class="ro-row"><span class="g">${h.gene}</span><span class="c">${h.partners} partners</span></div>`).join('')}</div>
-      <p class="ro-hint">Network hubs by unique partner count. At right, the COP9 subgraph shows no observed Cys edges leaving its six subunits. Hover any node.</p>`;
+      <p class="ro-hint">Network hubs by unique partner count. Select a node or find a protein by gene or accession.</p>`;
   }
-  function roAtlasNode(n, i){
-    const sites = D.network.edges.reduce((s, e) => s + ((e[0] === i || e[1] === i) ? e[2] : 0), 0);
+  function roAtlasNode(i){
+    const n = atlasNodes[i], counts = atlasNodeCounts[i];
+    const visible = counts.filter(count => count >= minConn);
+    const sites = visible.reduce((sum, count) => sum + count, 0);
     readout.innerHTML = `
       <div class="card-t">Network protein</div>
       <div class="ro-gene" style="color:${n.c ? HUES[n.g] : 'var(--text)'}">${n.g}</div>
       <div class="ro-acc">${n.a}</div>
-      <div class="ro-big">${n.d}</div><div class="ro-big-l">Unique partners</div>
-      <div class="ro-rows"><div class="ro-row"><span class="g">Site connections</span><span class="c">${sites}</span></div>
-      <div class="ro-row"><span class="g">In COP9 complex</span><span class="c">${n.c ? 'Yes' : 'No'}</span></div></div>`;
+      <div class="ro-big">${visible.length}</div><div class="ro-big-l">Unique partners shown</div>
+      <div class="ro-rows"><div class="ro-row"><span class="g">Site connections shown</span><span class="c">${sites}</span></div>
+      <div class="ro-row"><span class="g">In the displayed COP9 subgraph</span><span class="c">${n.c ? 'Yes' : 'No'}</span></div></div>
+      ${minConn > 1 ? `<p class="ro-hint">Unfiltered total · ${counts.reduce((sum, count) => sum + count, 0)} site connections across ${counts.length} partners.</p>` : ''}`;
   }
   // ----- pulses -----
   let haloDash = 0;
-  tickers.add((t, dt) => {
-    if (RM || P.motion === 0) return;
+  animateInView(stage, (t, dt) => {
+    if (!pulsesOn || P.motion === 0) return;
     if (mode === 'complex'){
-      if (!pulsesOn) return;
       for (const p of pulseDots){
         if (p.e.count < minConn) continue;
         p.t += p.sp * dt * P.motion; if (p.t > 1) p.t -= 1;
@@ -1874,22 +2065,31 @@ new ResizeObserver(() => { clearTimeout(histResizeT); histResizeT = setTimeout((
   });
   // ----- controls -----
   function setMode(m){
+    selected?.element.setAttribute('aria-pressed', 'false');
     mode = m; selected = null; hoverEl = null; hideTip();
     $('#modeComplex').classList.toggle('on', m === 'complex');
     $('#modeAtlas').classList.toggle('on', m === 'atlas');
     $('#modeComplex').setAttribute('aria-pressed', m === 'complex');
     $('#modeAtlas').setAttribute('aria-pressed', m === 'atlas');
-    if (m === 'complex'){
+    const complex = m === 'complex';
+    $('#networkFind').hidden = complex;
+    $('#glow').disabled = !complex;
+    gComplex.toggleAttribute('hidden', !complex);
+    gAtlas.toggleAttribute('hidden', complex);
+    svg.setAttribute('aria-label', complex ? 'Cross-links among six mapped COP9 subunits' : 'Full mapped human Cys reference network');
+    if (complex){
+      svg.removeAttribute('data-zoomed');
       svg.setAttribute('viewBox', '0 0 760 620');
-      gAtlas.setAttribute('opacity', 0); gComplex.setAttribute('opacity', 1);
-      gAtlas.style.pointerEvents = 'none'; gComplex.style.pointerEvents = 'auto';
       refreshComplex(); roDefault();
     } else {
-      svg.setAttribute('viewBox', '0 0 1000 700');
-      gComplex.setAttribute('opacity', 0); gAtlas.setAttribute('opacity', 1);
-      gComplex.style.pointerEvents = 'none'; gAtlas.style.pointerEvents = 'auto';
+      atlasSelected = null;
+      zoomed = false;
+      atlasQuery.value = '';
+      updateAtlasResults();
+      updateAtlasViewBox();
       refreshAtlas(); roAtlasDefault();
     }
+    $('#sigFilter').textContent = filterSummary();
   }
   $('#modeComplex').addEventListener('click', () => setMode('complex'));
   $('#modeAtlas').addEventListener('click', () => setMode('atlas'));
@@ -1899,8 +2099,9 @@ new ResizeObserver(() => { clearTimeout(histResizeT); histResizeT = setTimeout((
   });
   $('#tglPulses').addEventListener('click', function(){
     pulsesOn = !pulsesOn; this.setAttribute('aria-pressed', pulsesOn);
-    refreshComplex();
+    if (mode === 'complex') refreshComplex();
   });
+  let exportFeedback;
   function exportPNG(){
     const complex = mode === 'complex';
     const VW = complex ? 760 : 1000, VH = complex ? 620 : 700;
@@ -1908,26 +2109,27 @@ new ResizeObserver(() => { clearTimeout(histResizeT); histResizeT = setTimeout((
     const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
     const c = cv.getContext('2d');
     c.fillStyle = '#05080F'; c.fillRect(0, 0, W, H);
-    const s = Math.min((W - 80) / VW, (H - 150) / VH);
-    const ox = (W - VW * s) / 2, oy = 96;
+    const s = Math.min((W - 80) / VW, (H - 200) / VH);
+    const ox = (W - VW * s) / 2, oy = 116;
     const X = x => ox + x * s, Y = y => oy + y * s;
     c.font = '600 26px "IBM Plex Mono"'; c.fillStyle = '#F5B840'; c.textAlign = 'left'; c.textBaseline = 'alphabetic';
-    c.fillText(complex ? 'COUPLrMap ATLAS · COP9 SIGNALOSOME' : 'COUPLrMap ATLAS · FULL CYS CROSS-LINK NETWORK', 40, 52);
+    c.fillText(complex ? 'COUPLrMap ATLAS · SIX MAPPED COP9 SUBUNITS' : 'COUPLrMap ATLAS · FULL CYS REFERENCE NETWORK', 40, 49);
     c.font = '500 17px "IBM Plex Mono"'; c.fillStyle = '#9AA8BF';
-    c.fillText(complex ? '6 subunits · 14/15 pairs · 72 internal site connections · 0 external Cys edges in subgraph'
-      : '419 proteins · 739 pairs · 1,072 site connections · COP9 subgraph at right', 40, 78);
+    c.fillText(filterSummary(), 40, 79);
+    c.fillText('Mapped human Cys reference · PXD014673 / PXD037443', 40, 105);
     const edgeDraw = (A, B, w, col, op) => {
       c.strokeStyle = col; c.globalAlpha = op; c.lineWidth = w * s; c.lineCap = 'round';
       c.beginPath(); c.moveTo(X(A.x), Y(A.y)); c.lineTo(X(B.x), Y(B.y)); c.stroke(); c.globalAlpha = 1;
     };
     if (complex){
-      edgeEls.forEach(({ e, i, baseW }) => {
+      edgeEls.forEach(({ e, baseW }) => {
         if (e.count < minConn) return;
         const b = e.studies.PXD014673 || 0, d = e.studies.PXD037443 || 0;
-        let col = P.color === 'chem' ? chemColor(b, d) : HUES[e.a];
-        if (P.color === 'chem' && b > 0 && d > 0){
+        let col = chemColor(b, d);
+        if (P.color !== 'chem' || (b > 0 && d > 0)){
           col = c.createLinearGradient(X(cPos[e.a].x), Y(cPos[e.a].y), X(cPos[e.b].x), Y(cPos[e.b].y));
-          col.addColorStop(0, '#F5B840'); col.addColorStop(1, '#3BE8CD');
+          col.addColorStop(0, P.color === 'chem' ? '#F5B840' : HUES[e.a]);
+          col.addColorStop(1, P.color === 'chem' ? '#3BE8CD' : HUES[e.b]);
         }
         edgeDraw(cPos[e.a], cPos[e.b], baseW * P.w, col, 0.65);
       });
@@ -1983,7 +2185,7 @@ new ResizeObserver(() => { clearTimeout(histResizeT); histResizeT = setTimeout((
       });
       if (labels){
         c.fillStyle = '#F5B840'; c.font = `600 ${12 * s}px "IBM Plex Mono"`; c.textAlign = 'center';
-        c.fillText('COP9 · 0 EXTERNAL Cys EDGES IN SUBGRAPH', X(hc.x), Y(hc.y) + 178 * s);
+        c.fillText('SIX MAPPED COP9 SUBUNITS', X(hc.x), Y(hc.y) + 178 * s);
         c.fillStyle = '#9AA8BF'; c.font = `600 ${11.5 * s}px "IBM Plex Mono"`;
         D.hubs.forEach(h => {
           const n = atlasNodes.find(x => x.g === h.gene);
@@ -1993,8 +2195,12 @@ new ResizeObserver(() => { clearTimeout(histResizeT); histResizeT = setTimeout((
         });
       }
     }
+    c.textAlign = 'left'; c.textBaseline = 'alphabetic'; c.font = '500 16px "IBM Plex Mono"';
+    if (complex){
+      c.fillStyle = '#9AA8BF';
+      c.fillText('Dashed line: COPS3–COPS4 unobserved in the mapped reference', 40, H - 58);
+    }
     if (P.color === 'chem'){
-      c.textAlign = 'left'; c.textBaseline = 'alphabetic'; c.font = '500 16px "IBM Plex Mono"';
       c.fillStyle = '#F5B840'; c.fillText('— BMSO (PXD014673)', 40, H - 30);
       c.fillStyle = '#3BE8CD'; c.fillText('— DBrASO (PXD037443)', 300, H - 30);
       c.fillStyle = '#9AA8BF'; c.fillText('— amber→cyan = both chemistries', 580, H - 30);
@@ -2003,14 +2209,28 @@ new ResizeObserver(() => { clearTimeout(histResizeT); histResizeT = setTimeout((
     a.download = complex ? 'couplrmap-cop9-signalosome.png' : 'couplrmap-cys-network.png';
     a.href = cv.toDataURL('image/png');
     a.click();
-    const btn = $('#sigExport'), old = btn.textContent;
+    const btn = $('#sigExport');
+    clearTimeout(exportFeedback);
     btn.textContent = 'Exported ✓';
-    setTimeout(() => { btn.textContent = old; }, 1400);
+    exportFeedback = setTimeout(() => { btn.textContent = 'Export PNG'; }, 1400);
   }
   $('#sigExport').addEventListener('click', exportPNG);
   $('#minConn').addEventListener('input', function(){
     minConn = +this.value; $('#minConnOut').textContent = this.value;
-    mode === 'complex' ? refreshComplex() : refreshAtlas();
+    if (mode === 'complex'){
+      if (selected?.e?.count < minConn){
+        selected.element.setAttribute('aria-pressed', 'false');
+        selected = null;
+      }
+      if (hoverEl?.e?.count < minConn) hoverEl = null;
+      refreshComplex();
+      showComplexReadout();
+    } else {
+      refreshAtlas();
+      if (atlasSelected !== null) roAtlasNode(atlasSelected);
+      else roAtlasDefault();
+    }
+    $('#sigFilter').textContent = filterSummary();
   });
   $('#wScale').addEventListener('input', function(){
     P.w = +this.value / 100; $('#wOut').textContent = P.w.toFixed(1) + '×';
@@ -2026,6 +2246,7 @@ new ResizeObserver(() => { clearTimeout(histResizeT); histResizeT = setTimeout((
   });
   $('#motion').addEventListener('input', function(){
     P.motion = +this.value / 100; $('#mOut').textContent = P.motion.toFixed(1) + '×';
+    if (mode === 'complex') refreshComplex();
   });
   $('#bondColor').addEventListener('change', function(){
     P.color = this.value;
@@ -2042,42 +2263,84 @@ new ResizeObserver(() => { clearTimeout(histResizeT); histResizeT = setTimeout((
     pulsesOn = !RM; $('#tglPulses').setAttribute('aria-pressed', pulsesOn);
     setMode('complex');
   });
-  if (RM) $('#tglPulses').setAttribute('aria-pressed', 'false');
+  if (RM){
+    $('#tglPulses').setAttribute('aria-pressed', 'false');
+    $('#tglPulses').disabled = true;
+    $('#motion').disabled = true;
+  }
+  svg.removeAttribute('hidden');
+  $('#sigControls').hidden = false;
+  $('#sigFallback').hidden = true;
+  readout.hidden = false;
   setMode('complex');
 })();
 
+function setupTabs(list, panel, render){
+  const tabs = [...list.querySelectorAll('[role="tab"]')];
+  const vertical = list.getAttribute('aria-orientation') === 'vertical';
+  function select(tab){
+    tabs.forEach(item => {
+      item.tabIndex = item === tab ? 0 : -1;
+      item.setAttribute('aria-selected', item === tab);
+      item.classList.toggle('on', item === tab);
+    });
+    panel.setAttribute('aria-labelledby', tab.id);
+    render(tab);
+  }
+  tabs.forEach((tab, index) => {
+    tab.id = list.id + '-tab-' + (index + 1);
+    tab.setAttribute('aria-controls', panel.id);
+    tab.addEventListener('click', () => select(tab));
+    tab.addEventListener('keydown', event => {
+      let next;
+      if (event.key === 'Home') next = 0;
+      if (event.key === 'End') next = tabs.length - 1;
+      if (event.key === (vertical ? 'ArrowUp' : 'ArrowLeft')) next = (index - 1 + tabs.length) % tabs.length;
+      if (event.key === (vertical ? 'ArrowDown' : 'ArrowRight')) next = (index + 1) % tabs.length;
+      if (next === undefined) return;
+      event.preventDefault();
+      select(tabs[next]);
+      tabs[next].focus();
+    });
+  });
+  panel.setAttribute('role', 'tabpanel');
+  select(tabs[0]);
+  list.hidden = false;
+  panel.hidden = false;
+}
+
 /* ---------- partner explorer ---------- */
 (function(){
+  if (!D?.partners?.length) return;
   const list = $('#xlList'), head = $('#xlHead'), sites = $('#xlSites'), body = $('#xlBody');
-  let active = D.partners[0].gene;
   D.partners.forEach(p => {
     const b = document.createElement('button');
+    b.type = 'button';
     b.className = 'xl-item'; b.setAttribute('role', 'tab');
-    b.innerHTML = `<span><span class="g">${p.gene}</span><span class="a">${p.accession} · ${p.study}</span></span><span class="fc ${p.ratioFc > 1 ? 'up' : 'down'}">${p.ratioFc.toFixed(2)}×</span><span class="n">${p.sites.length} links</span>`;
-    b.addEventListener('click', () => { active = p.gene; render(); });
+    const fc = p.ratioFc == null ? '' : `<span class="fc ${p.ratioFc > 1 ? 'up' : 'down'}">${p.ratioFc.toFixed(2)}×</span>`;
+    b.innerHTML = `<span><span class="g">${p.gene}</span><span class="a">${p.accession} · ${p.study}</span></span>${fc}<span class="n">${p.sites.length} links</span>`;
     b.dataset.gene = p.gene;
     list.appendChild(b);
   });
-  function render(){
-    $$('.xl-item').forEach(b => {
-      const on = b.dataset.gene === active;
-      b.classList.toggle('on', on); b.setAttribute('aria-selected', on);
-    });
-    const p = D.partners.find(x => x.gene === active);
+  setupTabs(list, $('#xlPanel'), tab => {
+    const p = D.partners.find(x => x.gene === tab.dataset.gene);
+    const fc = p.ratioFc == null ? 'pooled FC unavailable' : `pooled FC ${p.ratioFc.toFixed(2)}×`;
     head.innerHTML = `<span class="t">GPS1 <span>↔</span> ${p.gene}</span>
-      <span class="m">${p.sites.length} SITE CONNECTIONS · ${p.study} · ${p.crosslinker} · ${p.gene} ${p.ratioFc.toFixed(2)}× IN OCIAML3</span>`;
+      <span class="m">${p.sites.length} site connections · ${p.study} · ${p.crosslinker} · ${p.gene} ${fc}</span>`;
     const uniq = [...new Set(p.sites.map(s => s.gps1))].sort((a, b) => parseInt(a.slice(1)) - parseInt(b.slice(1)));
     sites.innerHTML = `<span class="lab">GPS1 cysteines engaged</span>` + uniq.map(s => `<span class="site-chip">${s}</span>`).join('');
     body.innerHTML = p.sites.map((s, i) => `<tr>
       <td class="idx">${String(i + 1).padStart(2, '0')}</td>
-      <td class="sA">${s.gps1}</td><td class="bond">—</td><td class="sB">${s.partner}</td>
+      <td class="sA">${s.gps1}</td><td class="sB">${s.partner}</td>
       <td>${p.crosslinker}</td><td>${p.study}</td></tr>`).join('');
-  }
-  render();
+    body.closest('.xl-table-wrap').scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  });
+  $('#xlFallback').hidden = true;
 })();
 
 /* ---------- convergence ---------- */
 (function(){
+  if (!D?.partners?.length) return;
   const rnai = [
     { g: 'COPS8', v: 0.51 }, { g: 'COPS4', v: 0.50 }, { g: 'COPS6', v: 0.47 },
     { g: 'COPS5', v: 0.47 }, { g: 'COPS2', v: 0.46 }
@@ -2102,9 +2365,9 @@ new ResizeObserver(() => { clearTimeout(histResizeT); histResizeT = setTimeout((
   // mobile merged rows
   const mob = $('#convMobile');
   const merged = [...left.map(x => ({ g: x.g, l: x.v + ' links', r: rnai.find(y => y.g === x.g)?.v.toFixed(2) })),
-    { g: 'COPS8', l: 'no cross-link', r: '0.51' }];
+    ...rnai.filter(x => !matches.has(x.g)).map(x => ({ g: x.g, l: 'No link in reference', r: x.v.toFixed(2) }))];
   merged.forEach(x => {
-    const m = x.r != null && x.l !== 'no cross-link';
+    const m = matches.has(x.g);
     const d = document.createElement('div');
     d.className = 'conv-m-row' + (m ? ' match' : ' dim');
     d.innerHTML = `<span class="g">${x.g}</span><span class="x">${x.l}${x.r ? ' · RNAi ' + x.r : ''}</span>${m ? '<span class="b">BOTH</span>' : ''}`;
@@ -2131,15 +2394,19 @@ new ResizeObserver(() => { clearTimeout(histResizeT); histResizeT = setTimeout((
       p.setAttribute('d', `M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}`);
       p.setAttribute('stroke', 'url(#convG)');
       p.setAttribute('opacity', '0.75');
-      const len = p.getTotalLength ? 400 : 400;
-      p.style.strokeDasharray = len; p.style.strokeDashoffset = RM ? 0 : len;
       svg.appendChild(p);
-      requestAnimationFrame(() => { p.style.transition = 'stroke-dashoffset 1.4s cubic-bezier(.2,.7,.2,1) .2s'; p.style.strokeDashoffset = 0; });
+      if (!RM){
+        const len = p.getTotalLength();
+        p.animate([{ strokeDasharray: len, strokeDashoffset: len }, { strokeDasharray: len, strokeDashoffset: 0 }],
+          { duration: 1000, easing: 'ease-out' });
+      }
     });
   }
   const convIO = new IntersectionObserver(es => {
     if (es[0].isIntersecting){ drawLinks(); convIO.disconnect(); }
   }, { threshold: 0.3 });
+  $('#convCols').hidden = false;
+  mob.hidden = false;
   convIO.observe($('#convCols'));
   let ct; addEventListener('resize', () => { clearTimeout(ct); ct = setTimeout(drawLinks, 150); });
 })();
@@ -2158,7 +2425,7 @@ new ResizeObserver(() => { clearTimeout(histResizeT); histResizeT = setTimeout((
     const row = document.createElement('div');
     row.className = 'evi-row';
     row.innerHTML = `<span class="lab">${d.lab}</span>
-      <div class="evi-track"><div class="evi-fill" data-w="${(d.n / 193 * 100).toFixed(1)}%" style="background:${d.col}"></div></div>
+      <div class="evi-track" aria-hidden="true"><div class="evi-fill" style="width:${(d.n / 193 * 100).toFixed(1)}%;background:${d.col}"></div></div>
       <span class="n">${d.n}</span>`;
     host.appendChild(row);
   });
@@ -2176,15 +2443,20 @@ new ResizeObserver(() => { clearTimeout(histResizeT); histResizeT = setTimeout((
     predictability: { url: 'depmap.org/portal/gene/GPS1?tab=predictability', full: 'assets/full/depmap-predictability.png',
       cap: 'Predictability — CRISPR and RNAi dependency-prediction models with feature importance and accuracy.' }
   };
-  const tabs = $$('#depTabs button'), imgs = $$('#depStage img');
-  tabs.forEach(b => b.addEventListener('click', () => {
+  const imgs = $$('#depStage img');
+  setupTabs($('#depTabs'), $('#depPanel'), b => {
     const k = b.dataset.tab;
-    tabs.forEach(x => x.setAttribute('aria-selected', x === b));
-    imgs.forEach(im => im.classList.toggle('on', im.dataset.tab === k));
+    imgs.forEach(im => {
+      im.hidden = im.dataset.tab !== k;
+      im.classList.toggle('on', !im.hidden);
+    });
     $('#depUrl').textContent = meta[k].url;
+    $('#depUrl').href = 'https://' + meta[k].url;
+    $('#depLive').href = $('#depUrl').href;
+    $('#depLiveLabel').textContent = 'Open ' + b.textContent + ' on DepMap';
     $('#depCap').textContent = meta[k].cap;
     $('#depFull').href = meta[k].full;
-  }));
+  });
 })();
 </script>
 </body>
